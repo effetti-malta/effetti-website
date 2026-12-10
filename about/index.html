@@ -168,6 +168,12 @@
     }
     @keyframes fadeInOrb { from{opacity:0} to{opacity:1} }
 
+    /* Phones: keep the soft glow but skip the expensive blur + constant drifting (caused scroll stutter) */
+    @media (max-width:768px) {
+      .orb { filter:none !important; animation:fadeInOrb .8s ease .2s both !important; will-change:auto; }
+    }
+
+
     .bg-grid {
       position:fixed; inset:0; pointer-events:none; z-index:0;
       opacity:.04;
