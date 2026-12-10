@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add("js")</script>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZGREGRBHN"></script>
@@ -40,13 +41,13 @@
   <meta name="twitter:description" content="See real AV setups delivered by Effetti Malta - weddings, club nights, boat parties, corporate events and celebrations across Malta.">
   <meta name="twitter:image" content="https://effetti.mt/images/logos/og-image.jpg">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <style>
-    @font-face { font-family:'Korbin'; src:url('/fonts/fonnts.com-Korbin_Light.otf') format('opentype'); font-weight:300; }
-    @font-face { font-family:'Korbin'; src:url('/fonts/fonnts.com-Korbin_Book.otf') format('opentype'); font-weight:400; }
-    @font-face { font-family:'Korbin'; src:url('/fonts/fonnts.com-Korbin_Medium.otf') format('opentype'); font-weight:500; }
-    @font-face { font-family:'Korbin'; src:url('/fonts/fonnts.com-Korbin_Bold.otf') format('opentype'); font-weight:700; }
-    @font-face { font-family:'Korbin'; src:url('/fonts/fonnts.com-Korbin_Black.otf') format('opentype'); font-weight:900; } 
+    /* Korbin @font-face rules removed: /fonts was never uploaded, so they only caused 404s.
+       To restore the brand font, upload Korbin .woff2 files to /fonts and re-add the rules. */
 
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
@@ -270,6 +271,8 @@
     }
 
     /* ── EVENT CARD ── */
+    .js .static-index { display:none; }
+    .static-index article { margin-bottom:2rem; }
     .event-card {
       background:rgba(255,255,255,.025);
       border:1px solid rgba(123,179,216,.08);
@@ -588,11 +591,28 @@
 
   <!-- ── STATUS BAR ── -->
   <div class="status-bar reveal">
-    <span class="status-text" id="statusText">Showing <span>0</span> of <span>0</span> events</span>
+    <span class="status-text" id="statusText">Showing <span>13</span> events</span>
   </div>
 
   <!-- ── EVENTS GRID ── -->
-  <div class="events-grid" id="eventsGrid"></div>
+  <div class="events-grid" id="eventsGrid">
+  <!-- Plain list for search engines / no-JS readers. Hidden when JS runs (JS renders the styled cards). Regenerate when events change. -->
+  <div class="static-index">
+    <article><h3>Frat - Spring Break</h3><p>April 2026 · Montekristo, Malta · Client: ELSA Malta</p><p>Full-scale setup for ELSA Malta's Frat event at Montekristo. We handled the complete AV setup - lighting, audio, smoke machines, DJ equipment, staging, trussing, and power distribution. A high-energy student event demanding a professional, end-to-end equipment.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
+    <article><h3>Archives - White Party</h3><p>April 2026 · Surfside, Malta · Client: Archives</p><p>Summer opening White Party for Archives at Surfside. We provided the full AV package - audio, lighting, and DJ equipment - tailored for an open-air beach venue. A clean, high-impact setup designed to match the energy of a season-opening event.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Archoholics - Liquid Club</h3><p>April 2026 · Liquid Club, Malta · Client: SACES</p><p>Custom lighting show for SACES's Archoholics event at Liquid Club. The production featured lasers, moving heads, strobes, and FX panels - all programmed and operated to create a visually immersive club experience tailored to the event's identity.</p><p>Services: Lighting, Effects</p></article>
+    <article><h3>Rakii - Boiler Room Edition</h3><p>March 2026 · Mawest, Valletta · Client: Rakii</p><p>Red-themed atmosphere for Rakii's Boiler Room edition at Mawest in Valletta. The DJ was positioned centrally, with full lighting and audio provision built around that focal point.</p><p>Services: Lighting, Audio, Effects</p></article>
+    <article><h3>Levi's Influencer Exclusive</h3><p>March 2026 · The Point Malta · Client: Levi's Malta</p><p>Exclusive social event for the Levi's store reopening at The Point. We provided professional lighting, audio, and a premium DJ setup. The lighting was designed to complement and match Levi's visual identity.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Raided - Wild West Edition</h3><p>March 2026 · Private Farmhouse · Client: Raided</p><p>A full outdoor production running entirely on generator power. We handled everything from power distribution upwards - staging, trussing, a complete PA system, CDJ 3000s, and custom-programmed lighting. Every element of the show, from power to programming, was Effetti.</p><p>Services: Audio, Lighting, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
+    <article><h3>Strip - Debate hosted by SACES</h3><p>March 2026 · Malta · Client: SACES</p><p>AV support and livestreaming for a live debate event. We handled lighting and audio setup alongside a professional livestream broadcast - delivering a broadcast-quality results.</p><p>Services: Lighting, Audio, Live Streaming</p></article>
+    <article><h3>SDG Champions Event</h3><p>March 2026 · Design Cluster, Valletta · Client: SDG Champions</p><p>A refined setup for a sustainability-themed event at the Design Cluster in Valletta. DJ and audio equipment was integrated to blend seamlessly with the surrounding artwork and creative space - minimal footprint, maximum impact.</p><p>Services: Audio, DJ Equipment</p></article>
+    <article><h3>Ballo di Signori - ASCS × GHSL Christmas Ball</h3><p>December 2025 · Eden Lodge, Malta · Client: ASCS × GHSL</p><p>An elegant Christmas ball requiring a sophisticated multi-discipline AV setup - staging, trussing, live band configuration, multiple DJ slots, and custom-programmed DMX lighting tailored to a more formal setting. A full-scale production for a prestigious event.</p><p>Services: Audio, Lighting, DJ Equipment, Staging &amp; Trussing, Effects, Live Bands</p></article>
+    <article><h3>Raided - Halloween Party</h3><p>October 2025 · Malta · Client: Raided</p><p>Full production for a Halloween-themed night - custom atmospheric lighting, smoke machines, trussing, and a powerful sound system designed for the occasion. Every element was calibrated to the theme.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
+    <article><h3>ASCS Boat Party</h3><p>August 2025 · At Sea, Malta · Client: ASCS Malta</p><p>Full AV provision for ASCS’s boat party, including speakers, DJ equipment, and lighting configured for an open-air marine environment, with equipment safely secured for operation on the moving boat.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Rakii - Barracuda Rooftop</h3><p>July 2025 · Barracuda Rooftop, Malta · Client: Rakii</p><p>Sunset DJ event on a rooftop venue. We provided the full AV package - lighting, audio, and DJ equipment - for an outdoor experience, coordinating seamless DJ transitions from sunset through to the night.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Art Exhibition Opening &amp; Panel Discussion</h3><p>April 2025 · Ta' Qali National Park, Malta · Client: Private</p><p>Audio setup for an art exhibition opening and panel discussion at Ta' Qali National Park. Microphones and a clear PA system configured for a cultured audience.</p><p>Services: Audio</p></article>
+  </div>
+  </div>
 
   <!-- No results -->
   <div class="no-results" id="noResults">
@@ -629,6 +649,9 @@
     </a>
     <a href="https://www.facebook.com/p/Effetti-Malta-61568374137968/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/133864018/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
     </a>
   </div>
 </footer>
