@@ -279,9 +279,12 @@
       position:relative; overflow:hidden;
       display:flex; flex-direction:column;
       opacity:0; transform:translateY(24px);
-      transition:opacity .3s ease, transform .3s ease, background .4s, border-color .35s;
+      transition:opacity .6s ease, transform .6s ease, background .4s, border-color .35s;
     }
     .event-card.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:768px) {
+      .event-card { transition:opacity .3s ease, transform .3s ease, background .4s, border-color .35s; }
+    }
     .event-card:hover {
       background:rgba(255,255,255,.045);
       border-color:rgba(123,179,216,.18);
@@ -920,7 +923,7 @@ function placeholderSlide(title) {
 function buildCard(event, globalIndex) {
   const card = document.createElement('div');
   card.className = 'event-card';
-  card.style.transitionDelay = ((globalIndex % 2) * 0.05) + 's';
+  card.style.transitionDelay = (window.matchMedia('(max-width:768px)').matches ? 0 : (globalIndex % 2) * 0.1) + 's';
 
   /* ── Photo area ── */
   const photoArea = document.createElement('div');
@@ -1064,6 +1067,7 @@ function render() {
   }
 
   // Observe cards for scroll reveal
+  const isPhone = window.matchMedia('(max-width:768px)').matches;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -1071,10 +1075,11 @@ function render() {
         observer.unobserve(e.target);
       }
     });
-  }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
-  // First card is shown straight away; the rest fade in just before they scroll into view
+  }, isPhone ? { threshold: 0, rootMargin: '0px 0px 120px 0px' } : { threshold: 0.08 });
+  // Phones: first card shown straight away, the rest fade in just before they scroll into view.
+  // Computers: original behaviour.
   grid.querySelectorAll('.event-card').forEach((c, i) => {
-    if (i === 0) { c.style.transition = 'none'; c.classList.add('visible'); }
+    if (isPhone && i === 0) { c.style.transition = 'none'; c.classList.add('visible'); }
     else observer.observe(c);
   });
 
