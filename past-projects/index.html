@@ -153,6 +153,12 @@
     }
     @keyframes orbFloat { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(40px,50px) scale(1.06)} }
     @keyframes fadeInOrb { from{opacity:0} to{opacity:1} }
+
+    /* Phones: keep the soft glow but skip the expensive blur + constant drifting (caused scroll stutter) */
+    @media (max-width:768px) {
+      .orb { filter:none !important; animation:fadeInOrb .8s ease .2s both !important; will-change:auto; }
+    }
+
     .bg-grid {
       position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.035;
       background-image:linear-gradient(45deg,rgba(123,179,216,1) 1px,transparent 1px),linear-gradient(-45deg,rgba(123,179,216,1) 1px,transparent 1px);
@@ -282,8 +288,13 @@
       transition:opacity .6s ease, transform .6s ease, background .4s, border-color .35s;
     }
     .event-card.visible { opacity:1; transform:translateY(0); }
+    /* Phones: same slide-up + fade as the homepage service cards */
     @media (max-width:768px) {
-      .event-card { transition:opacity .3s ease, transform .3s ease, background .4s, border-color .35s; }
+      .event-card {
+        transform:translateY(55px);
+        transition:opacity 1.1s cubic-bezier(.25,.46,.45,.94), transform 1.2s cubic-bezier(.25,.46,.45,.94), background .4s, border-color .35s;
+        will-change:transform, opacity;
+      }
     }
     .event-card:hover {
       background:rgba(255,255,255,.045);
@@ -1075,7 +1086,7 @@ function render() {
         observer.unobserve(e.target);
       }
     });
-  }, isPhone ? { threshold: 0, rootMargin: '0px 0px 120px 0px' } : { threshold: 0.08 });
+  }, isPhone ? { threshold: 0.15 } : { threshold: 0.08 });
   // Phones: first card shown straight away, the rest fade in just before they scroll into view.
   // Computers: original behaviour.
   grid.querySelectorAll('.event-card').forEach((c, i) => {
@@ -1377,9 +1388,16 @@ render();
     // Floor
     drawFloorLine();
 
-    requestAnimationFrame(frame);
+    if (onScreen) requestAnimationFrame(frame); else running = false;
   }
 
+  // Only animate while the spotlight is on screen (saves phone battery and keeps scrolling smooth)
+  let onScreen = true, running = false;
+  new IntersectionObserver(entries => {
+    onScreen = entries[0].isIntersecting;
+    if (onScreen && !running) { running = true; requestAnimationFrame(frame); }
+  }).observe(canvas);
+  running = true;
   frame();
 })();
 
