@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wedding Lighting - Effetti Malta</title>
+  <title>Wedding Lighting Packages | Effetti Malta</title>
+  <!-- Private portfolio page: shared directly with selected clients, kept out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Wedding lighting packages by Effetti Malta - uplighting, LED bars, wash lights, trussing and fully custom lighting design for weddings across Malta.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wedding Lighting Packages | Effetti Malta">
+  <meta property="og:description" content="Uplighting, LED bars, wash lights, trussing and custom lighting design for weddings across Malta.">
+  <meta property="og:image" content="https://effetti.mt/images/logos/og-image.jpg">
+  <meta property="og:url" content="https://effetti.mt/weddings.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logos/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
@@ -508,11 +518,11 @@
 
 <!-- Nav -->
 <nav id="nav">
-  <div class="nav-logo">
+  <a href="/" class="nav-logo">
     <img src="images/logos/Effetti Logo.webp" alt="Effetti Malta"
       onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
     <span class="nav-logo-fallback" style="display:none">Effetti<span>.</span></span>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="#packages">Packages</a></li>
     <li><a href="#contact">Get a Quote</a></li>
@@ -773,7 +783,7 @@
             <span class="pkg-price-custom">Let's talk →</span>
           </div>
           <div style="margin-top:1.25rem; display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="https://www.facebook.com/p/Effetti-Malta-61568374137968/" target="_blank" rel="noopener" style="
+            <a href="/contact/" style="
               display:inline-flex; align-items:center; gap:8px;
               padding:12px 28px; background:var(--gold); color:var(--navy);
               text-decoration:none; font-size:11px; font-weight:700;
@@ -783,15 +793,15 @@
               Message Us
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href="https://wa.me/35699065655" target="_blank" rel="noopener" style="
+            <a href="https://www.instagram.com/effetti.mt/" target="_blank" rel="noopener" style="
               display:inline-flex; align-items:center; gap:8px;
               padding:12px 28px; border:1px solid rgba(201,168,76,.4); color:var(--gold);
               text-decoration:none; font-size:11px; font-weight:500;
               letter-spacing:.2em; text-transform:uppercase;
               transition:border-color .3s, color .3s;
             ">
-              WhatsApp
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              Instagram DM
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
         </div>
@@ -807,7 +817,7 @@
     <p class="section-label">Ready to Book?</p>
     <h2 class="cta-title">Let's light up<br>your wedding.</h2>
     <p class="cta-sub">Get in touch and we'll help you choose the right package for your venue, your vision, and your budget.</p>
-    <a href="https://www.facebook.com/p/Effetti-Malta-61568374137968/" target="_blank" rel="noopener" class="cta-btn">
+    <a href="/contact/" class="cta-btn">
       Get in Touch
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -912,33 +922,44 @@
   const TRANSITION_MS  = 1000;  // must match CSS transition
   const MAX_EXTRA      = 20;    // max additional images to probe
 
+  // Explicit photo list (no filename guessing = no errors). Add new photos here.
+  const WEDDING_PHOTOS = {
+      "images/weddings/uplighters-4": [
+          "images/weddings/uplighters-4.webp",
+          "images/weddings/uplighters-4 2.webp",
+          "images/weddings/uplighters-4 3.webp"
+      ],
+      "images/weddings/uplighters-8": [
+          "images/weddings/uplighters-8.webp"
+      ],
+      "images/weddings/led-bars": [
+          "images/weddings/led-bars.webp"
+      ],
+      "images/weddings/tripod-wash": [
+          "images/weddings/tripod-wash.webp"
+      ],
+      "images/weddings/tripod-wash-moving": [
+          "images/weddings/tripod-wash-moving.webp"
+      ],
+      "images/weddings/truss-basic": [
+          "images/weddings/truss-basic.webp",
+          "images/weddings/truss-basic 2.webp"
+      ],
+      "images/weddings/truss-premium": [
+          "images/weddings/truss-premium.webp",
+          "images/weddings/truss-premium 2.webp",
+          "images/weddings/truss-premium 3.webp"
+      ],
+      "images/weddings/custom": [
+          "images/weddings/custom.webp",
+          "images/weddings/custom 2.webp",
+          "images/weddings/custom 3.webp"
+      ]
+  };
   function probeImages(base, ext) {
-    // Returns a Promise that resolves with an array of confirmed src strings
-    const candidates = [`${base}.${ext}`];
-    for (let i = 2; i <= MAX_EXTRA + 1; i++) {
-      candidates.push(`${base} ${i}.${ext}`);
-    }
-    const checks = candidates.map(src =>
-      new Promise(resolve => {
-        const img = new Image();
-        img.onload  = () => resolve(src);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      })
-    );
-    return Promise.all(checks).then(results => {
-      // Keep only confirmed images, and stop at first gap after index 0
-      const confirmed = [];
-      for (let i = 0; i < results.length; i++) {
-        if (results[i]) {
-          confirmed.push(results[i]);
-        } else if (i > 0) {
-          break; // stop at first missing numbered image
-        }
-      }
-      return confirmed;
-    });
+    return Promise.resolve(WEDDING_PHOTOS[base] || []);
   }
+
 
   function buildSlideshow(container, srcs, altText) {
     const placeholder = container.querySelector('.pkg-photo-placeholder');
