@@ -22,3 +22,11 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Homepage equipment photos come from the `PHOTOS` list in `index.html` — add new files there.
 - Keep `images/logos/og-image.jpg` as JPEG (social link previews) and `Effetti Logo.png` (Google business info).
 - Past Projects: when editing the `events` array, also update the plain-text `static-index` list in the same file (it's what Google/AI readers see).
+
+## Performance lessons (proven on this site)
+- **Phone scroll stutter = big blurred, moving backgrounds.** The `.orb` glows (up to 700px, `filter:blur(90px)`, endlessly animated) made About, Contact and Past Projects pause/stutter while scrolling on phones; the homepage (no orbs) was smooth. Fix that worked (Dec 2026): inside `@media (max-width:768px)` set `.orb { filter:none; animation: fade-in only }`. The radial-gradient already looks soft, so the glow looks the same. Laptop keeps the full effect. Don't add new blurred/animated background layers without the same phone override.
+- **Headless test browsers can't reproduce this kind of GPU jank**: frame-rate tests looked fine before the fix. Trust Kyle's real-phone check; have him test in a private tab after going live.
+- Canvas animations (e.g. Past Projects spotlight) should pause when off screen (IntersectionObserver).
+- Homepage phone card animation (slide up 55px, 1.1s fade, threshold .15) is the reference Kyle likes; reuse it for new card lists.
+- Images: load below-the-fold photos only when scrolled near (lazy); never guess filenames in JS (causes 404s) — use explicit lists.
+- Laptop behaviour is the reference Kyle is happy with: change phone behaviour inside phone-only media queries.
