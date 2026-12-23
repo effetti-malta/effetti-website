@@ -226,7 +226,7 @@
     .phone-svg { display:none; }
     .phone-svg .ring-line, .phone-svg .phone-aura { opacity:0; }
     .no-webgl .phone-svg { display:block; width:100%; height:100%; }
-    .no-webgl .phone-canvas, .no-webgl .phone-dock { display:none; }
+    .no-webgl .phone-canvas { display:none; }
     .pickup-hint {
       position:absolute; left:50%; top:13%; transform:translateX(-50%);
       display:flex; flex-direction:column; align-items:center; gap:2px;
@@ -235,13 +235,6 @@
     }
     .pickup-hint::after { content:''; width:8px; height:8px; margin-top:1px; border:solid var(--coral); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
     .phone-wrap.up .pickup-hint { visibility:hidden; }
-    /* small copy that keeps you company beside the form */
-    .phone-dock {
-      position:fixed; right:0; bottom:18px; width:150px; height:140px; z-index:5; padding:0; border:0; background:none;
-      visibility:hidden; opacity:0; transition:opacity .4s;
-    }
-    .phone-dock.on { visibility:visible; opacity:1; }
-    .phone-dock .phone-canvas { left:-120px; top:-30px; width:calc(100% + 120px); height:calc(100% + 40px); transform:none; }
     .success-phone { position:relative; width:260px; height:220px; margin-bottom:2.6rem; }
     .success-phone .phone-canvas { left:-40px; top:-30px; width:calc(100% + 80px); height:calc(100% + 58px); transform:none; }
     .success-phone:has(.phone-canvas) + .success-icon { display:none; }
@@ -993,8 +986,6 @@
 
 </div><!-- /contact-page -->
 
-<button type="button" class="phone-dock" id="phoneDock" aria-label="Phone" tabindex="-1"></button>
-
 <!-- Footer -->
 <footer>
   <a href="/" class="footer-logo">
@@ -1151,7 +1142,7 @@
       if (res.ok) {
         document.getElementById('contactForm').style.display = 'none';
         document.getElementById('formSuccess').classList.add('show');
-        messageSent = true; movePhone('sent'); if (tel) setTimeout(() => tel.done(), 350);
+        messageSent = true; phoneToThanks(); if (tel) setTimeout(() => tel.done(), 350);
       } else {
         submitBtn.disabled = false;
         submitBtn.querySelector('span').textContent = 'Send Enquiry';
@@ -1180,17 +1171,14 @@
 
   /* ── PHONE: pick it up to go to the form, it dials as the form fills in, and hangs up once the message is sent ── */
   const phoneHero = document.getElementById('contactHero'), phoneCanvas = document.getElementById('phoneCanvas'), phoneBtn = document.getElementById('phoneWrap');
-  const phoneDock = document.getElementById('phoneDock'), enquiry = document.getElementById('contactForm');
+  const enquiry = document.getElementById('contactForm');
   const tel = window.EffettiPhone ? EffettiPhone(phoneHero, phoneCanvas, phoneBtn) : null;
   if (!tel) phoneHero.classList.add('no-webgl');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let phoneAt = 'hero', messageSent = false;
-  function movePhone(to) {
-    if (!tel || phoneAt === to) return; phoneAt = to;
-    const home = { hero: phoneHero, dock: phoneDock, sent: document.getElementById('successPhone') }[to];
-    phoneDock.classList.toggle('on', to === 'dock');
-    if (to === 'hero') phoneHero.prepend(phoneCanvas); else home.append(phoneCanvas);
-    tel.place(to === 'hero' ? phoneBtn : home);
+  let messageSent = false;
+  function phoneToThanks() {                                   // once the message is sent, the phone hangs up beside the thank you
+    if (!tel) return; const home = document.getElementById('successPhone');
+    home.append(phoneCanvas); tel.place(home);
   }
   function pickUp(v) { if (tel) tel.pick(v); phoneBtn.classList.toggle('up', v && !!tel); }
   phoneBtn.addEventListener('click', () => {
@@ -1201,12 +1189,6 @@
       if (matchMedia('(hover: hover) and (pointer: fine)').matches && !messageSent) setTimeout(() => document.getElementById('fname').focus({ preventScroll: true }), calm ? 0 : 800);
     }, tel && !calm ? 1500 : 0);
   });
-  phoneDock.addEventListener('click', () => pickUp(!tel.up));
-  // wide screens: once the big phone has scrolled away, a small one sits in the margin beside the form
-  new IntersectionObserver(e => {
-    if (messageSent) return; const seen = e[e.length - 1].isIntersecting;
-    movePhone(!seen && innerWidth >= 1400 ? 'dock' : 'hero');
-  }, { rootMargin: '-140px 0px 0px 0px' }).observe(phoneBtn);
   // every answer dials one number
   const answered = new Set();
   enquiry.addEventListener('focusin', () => { if (tel && !tel.up && !messageSent) pickUp(true); });
