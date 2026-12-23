@@ -1,6 +1,6 @@
 /* Effetti live light show: hand-written WebGL2, no libraries.
-   Usage: EffettiStage(sectionElement, canvasElement) */
-function EffettiStage(section, canvas) {
+   Usage: EffettiStage(sectionElement, canvasElement, (scene, progress) => {}) */
+function EffettiStage(section, canvas, onScene = () => {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { section.classList.add('no-webgl'); return null; }
 
@@ -17,7 +17,8 @@ function EffettiStage(section, canvas) {
     wedding:   { colors: [[1, .56, .22], [1, .72, .46], [1, .44, .36]], floor: [[1, .50, .24]],                spread: .105, soft: .9,  power: .95,  gobo: 0,   speed: .5 },
     corporate: { colors: [[.62, .82, 1]],                               floor: [[.08, .36, 1]],                spread: .060, soft: .4,  power: .85,  gobo: 0,   speed: .6 },
   };
-  let look = LOOKS.club;
+  const SHOW = [LOOKS.club, LOOKS.wedding, LOOKS.corporate], STAY = 8, MELT = 2.6;   // the scenes take turns: seconds each one runs, seconds to melt into the next
+  let look = LOOKS.club, before = LOOKS.club, sceneAge = 1e3, turn = 0;
 
   /* ── Shaders ── */
   const COMMON = `#version 300 es
@@ -344,7 +345,11 @@ function EffettiStage(section, canvas) {
   }
 
   /* ── What the lights do when nobody is steering ── */
-  function idle(f, t) {
+  function idle(f, t) {                        // while scenes change, movement slides from the old pattern to the new one
+    const m = Math.min(sceneAge / MELT, 1), to = pattern(look, f, t); if (m >= 1) return to;
+    const from = pattern(before, f, t), e = m * m * (3 - 2 * m); return to.map((v, k) => from[k] + (v - from[k]) * e);
+  }
+  function pattern(look, f, t) {
     const w = halfW, s = t * look.speed, i = f.i, u = f.u, bias = small ? 0 : w * .10;
     if (look === LOOKS.wedding) return f.low
       ? [f.x + Math.sin(s * .5 + i) * .8, 6.5, .4]
@@ -426,7 +431,8 @@ function EffettiStage(section, canvas) {
     const since = performance.now() - ptr.last, want = since < 2600 ? 1 : 0, ease = k => 1 - Math.exp(-dt * k);
     ptr.weight += (want - ptr.weight) * ease(want ? 7 : 1.6);
 
-    for (const k in cur) cur[k] += (look[k] - cur[k]) * ease(3);
+    sceneAge += dt; if (live && sceneAge > STAY) { before = look; turn = (turn + 1) % SHOW.length; look = SHOW[turn]; sceneAge = 0; }
+    for (const k in cur) cur[k] += (look[k] - cur[k]) * ease(1.5);
     flash *= Math.exp(-dt * 4.2);
     const tgt = target3D(camera());
     for (const f of fixtures) {
@@ -438,9 +444,9 @@ function EffettiStage(section, canvas) {
       }
       const dl = Math.hypot(...f.d); f.d = f.d.map(v => v / dl);
       const set = f.low ? look.floor : look.colors, col = set[f.i % set.length];
-      f.c = f.c.map((v, i) => v + (col[i] - v) * ease(4));
+      f.c = f.c.map((v, i) => v + (col[i] - v) * ease(1.7));
       const wave = look === LOOKS.club ? .80 + .20 * Math.sin(clock * 1.6 + f.i * 1.3) : 1;
-      f.power += (look.power * wave * (f.low ? .55 : 1) * (small ? .66 : 1) - f.power) * ease(3);
+      f.power += (look.power * wave * (f.low ? .55 : 1) * (small ? .66 : 1) - f.power) * ease(2);
     }
   }
 
@@ -518,12 +524,12 @@ function EffettiStage(section, canvas) {
   }
 
   /* ── Loop: runs only while visible, and lowers haze detail if the device struggles ── */
-  let running = false, visible = false, prev = 0, slow = 0, frames = 0, tried = 0, settled = false;
+  let live = false, running = false, visible = false, prev = 0, slow = 0, frames = 0, tried = 0, settled = false;
   function frame(now) {
     if (!visible || document.hidden) { running = false; return; }
     const ms = now - prev; prev = now;
     for (let left = Math.min(ms / 1000, .05); left > 0; left -= .0167) step(Math.min(left, .0167));
-    draw();
+    draw(); onScene(turn, Math.min(sceneAge / STAY, 1));
     if (!settled && ms < 200 && ++frames > 20) {
       slow = frames < 22 ? ms : slow * .95 + ms * .05;
       if (frames > 80) {                       // phones in battery saver run at 30 fps whatever we do, so undo a cut that didn't help
@@ -542,7 +548,6 @@ function EffettiStage(section, canvas) {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; section.classList.add('no-webgl'); });
 
   resize(); settle(2.4); draw();
-  return {
-    setLook(name) { look = LOOKS[name]; if (still) { settle(2); draw(); } },
-  };
+  sceneAge = MELT; live = !still;              // visitors who switch off animations keep the first scene
+  return true;
 }

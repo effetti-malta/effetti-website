@@ -508,21 +508,25 @@
       display:flex; flex-direction:column; align-items:flex-end; gap:.6rem;
     }
     .stage-hint { font-size:15px; color:rgba(255,255,255,.82); text-shadow:0 0 8px rgba(9,18,44,.95); }
-    .stage-looks { display:flex; gap:.5rem; }
-    .stage-looks button {
-      min-height:44px; padding:0 18px;
-      border:1px solid rgba(123,179,216,.28); background:rgba(9,18,44,.62); color:rgba(255,255,255,.78);
-      font:500 12px 'Korbin','Cormorant Garamond',serif; letter-spacing:.16em; text-transform:uppercase;
-      transition:border-color .25s, color .25s, background .25s;
+
+    /* names of the scenes: they light up by themselves, nothing to press */
+    .stage-scenes { display:flex; gap:1.6rem; }
+    .stage-scenes[hidden] { display:none; }
+    .stage-scenes span {
+      position:relative; padding-bottom:9px;
+      font:500 13px 'Korbin','Cormorant Garamond',serif; letter-spacing:.16em; text-transform:uppercase;
+      color:rgba(255,255,255,.5); text-shadow:0 0 8px rgba(9,18,44,.95); transition:color .8s;
     }
-    .stage-looks button:hover { color:var(--white); border-color:rgba(123,179,216,.6); }
-    .stage-looks button[aria-pressed=true] { color:var(--white); border-color:var(--coral); background:rgba(232,116,122,.2); }
-    .stage-looks button:focus-visible { outline:2px solid var(--white); outline-offset:2px; }
+    .stage-scenes span.on { color:var(--white); }
+    .stage-scenes i { position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,.16); }
+    .stage-scenes i::after { content:''; position:absolute; inset:0; background:var(--coral); transform:scaleX(var(--done,0)); transform-origin:left; opacity:0; transition:opacity .5s; }
+    .stage-scenes .on i::after { opacity:1; }
 
     @media (max-width:768px) {
+      .stage-scenes { gap:.8rem; }
+      .stage-scenes span { flex:1; text-align:center; letter-spacing:.12em; }
       .stage::after { background:linear-gradient(180deg, rgba(9,18,44,.22), rgba(9,18,44,.50) 18% 72%, rgba(9,18,44,.12) 88%); -webkit-mask:none; mask:none; }
       .stage-controls { left:1.5rem; right:1.5rem; bottom:1.6rem; align-items:stretch; }
-      .stage-looks button { flex:1; padding:0 6px; letter-spacing:.1em; }
       nav { padding:1rem 1.5rem; }
       nav.scrolled { padding:.8rem 1.5rem; }
       .nav-links { display:none; }
@@ -593,11 +597,7 @@
     </section>
     <div class="stage-controls">
       <p class="stage-hint" id="stageHint">Move your mouse to steer the lights. Click for effects.</p>
-      <div class="stage-looks" role="group" aria-label="Lighting look">
-        <button type="button" data-look="club" aria-pressed="true">Club</button>
-        <button type="button" data-look="wedding" aria-pressed="false">Wedding</button>
-        <button type="button" data-look="corporate" aria-pressed="false">Corporate</button>
-      </div>
+      <div class="stage-scenes" id="stageScenes" aria-hidden="true"><span>Club<i></i></span><span>Wedding<i></i></span><span>Corporate<i></i></span></div>
     </div>
   </div>
 
@@ -1149,14 +1149,14 @@ render();
 (function() {
   const stage = document.getElementById('stage');
   const hint  = document.getElementById('stageHint');
-  const show  = window.EffettiStage ? EffettiStage(stage, document.getElementById('stageCanvas')) : null;
+  const scenes = [...document.querySelectorAll('#stageScenes span')]; let playing = -1;
+  const onScene = (n, done) => {
+    if (n !== playing) { playing = n; scenes.forEach((x, i) => x.classList.toggle('on', i === n)); }
+    scenes[n].style.setProperty('--done', done.toFixed(3));
+  };
+  const show  = window.EffettiStage ? EffettiStage(stage, document.getElementById('stageCanvas'), onScene) : null;
   if (!show) { stage.classList.add('no-webgl'); return; }
-  const looks = stage.querySelectorAll('[data-look]');
-  looks.forEach(btn => btn.addEventListener('click', () => {
-    looks.forEach(x => x.setAttribute('aria-pressed', x === btn));
-    show.setLook(btn.dataset.look);
-  }));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) hint.hidden = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) hint.hidden = document.getElementById('stageScenes').hidden = true;
   else if (matchMedia('(hover: none)').matches) hint.textContent = 'Drag to steer the lights. Tap for effects.';
 })();
 
