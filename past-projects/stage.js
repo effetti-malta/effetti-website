@@ -518,15 +518,19 @@ function EffettiStage(section, canvas) {
   }
 
   /* ── Loop: runs only while visible, and lowers haze detail if the device struggles ── */
-  let running = false, visible = false, prev = 0, slow = 0, frames = 0;
+  let running = false, visible = false, prev = 0, slow = 0, frames = 0, tried = 0, settled = false;
   function frame(now) {
     if (!visible || document.hidden) { running = false; return; }
     const ms = now - prev; prev = now;
     for (let left = Math.min(ms / 1000, .05); left > 0; left -= .0167) step(Math.min(left, .0167));
     draw();
-    if (ms < 200 && ++frames > 20) {
-      slow = slow * .95 + ms * .05;
-      if (slow > 24 && hazeScale > .28) { hazeScale *= .8; sizeHaze(); frames = 0; slow = 0; }
+    if (!settled && ms < 200 && ++frames > 20) {
+      slow = frames < 22 ? ms : slow * .95 + ms * .05;
+      if (frames > 80) {                       // phones in battery saver run at 30 fps whatever we do, so undo a cut that didn't help
+        if (tried && slow > tried * .85) { hazeScale /= .8; settled = true; sizeHaze(); }
+        else if (slow > 24 && hazeScale > .3) { tried = slow; hazeScale *= .8; frames = 0; sizeHaze(); }
+        else settled = true;
+      }
     }
     requestAnimationFrame(frame);
   }
