@@ -214,125 +214,48 @@
       align-items:center;
     }
 
-    /* ── ROTARY PHONE ── */
+    /* ── PHONE ── drawn by phone.js; the old drawing stays as a fallback for browsers without 3D */
+    .phone-canvas { position:absolute; left:50%; top:-70px; width:100vw; height:calc(100% + 70px); transform:translateX(-50%); pointer-events:none; z-index:0; display:block; }
+    .hero-left { position:relative; z-index:1; }
     .phone-wrap {
-      display:flex; align-items:center; justify-content:center;
-      position:relative;
-      width:280px; height:340px;
-      justify-self:center;
+      position:relative; z-index:1; justify-self:center;
+      width:380px; height:350px; margin:-16px 0 16px; padding:0; border:0; background:none; color:inherit; font:inherit;
+      -webkit-tap-highlight-color:transparent; touch-action:manipulation;
     }
-    .phone-svg { width:100%; height:100%; overflow:visible; display:block; }
-
-    .handset {
-      transform-origin:120px 132px;
-      transform:translateY(0) rotate(0deg);
-      transition:transform .9s cubic-bezier(.34,1.2,.64,1);
-      will-change:transform;
-    }
-    .phone-wrap.lifted .handset {
-      transform:translateY(-46px) rotate(-9deg);
-      transition:transform .65s cubic-bezier(.34,1.4,.64,1);
-    }
-
-    .cord-path {
-      transform-origin:54px 152px;
-      transition:transform .9s cubic-bezier(.34,1.2,.64,1);
-    }
-    .phone-wrap.lifted .cord-path {
-      animation:cordSway 1.6s ease-in-out infinite alternate;
-    }
-    @keyframes cordSway {
-      from { transform:translate(0,0) rotate(0deg); }
-      to   { transform:translate(-2px,-3px) rotate(-3deg); }
-    }
-
-    .phone-body-grp {
-      transform-origin:120px 195px;
-      transition:transform .4s ease;
-    }
-    .phone-wrap.lifted .phone-body-grp {
-      animation:phoneRing .35s ease-in-out 3;
-    }
-    @keyframes phoneRing {
-      0%,100% { transform:translateX(0) rotate(0deg); }
-      25%      { transform:translateX(-1.5px) rotate(-.6deg); }
-      75%      { transform:translateX(1.5px) rotate(.6deg); }
-    }
-
-    .dial-rotate {
-      transform-origin:120px 200px;
-      animation:dialSpin 10s cubic-bezier(.45,.05,.55,.95) infinite;
-    }
-    @keyframes dialSpin {
-      0%   { transform:rotate(0deg); }
-      35%  { transform:rotate(216deg); }
-      55%  { transform:rotate(216deg); }
-      85%  { transform:rotate(0deg); }
-      100% { transform:rotate(0deg); }
-    }
-
-    .phone-aura {
-      opacity:0;
-      transition:opacity .6s ease;
-    }
-    .phone-wrap.lifted .phone-aura {
-      opacity:1;
-      animation:auraPulse 1.4s ease-in-out infinite;
-    }
-    @keyframes auraPulse {
-      0%,100% { opacity:.35; transform:scale(1); }
-      50%     { opacity:.7;  transform:scale(1.06); }
-    }
-
-    .ring-line {
-      opacity:0;
-      stroke-dasharray:6 8;
-      transition:opacity .4s ease;
-    }
-    .phone-wrap.lifted .ring-line {
-      opacity:1;
-      animation:ringPulse 1.4s ease-out infinite;
-    }
-    .phone-wrap.lifted .ring-line.delay-1 { animation-delay:.2s; }
-    .phone-wrap.lifted .ring-line.delay-2 { animation-delay:.4s; }
-    @keyframes ringPulse {
-      0%   { opacity:0; transform:scale(.85); }
-      40%  { opacity:.55; }
-      100% { opacity:0; transform:scale(1.18); }
-    }
-    .ring-line-grp { transform-origin:120px 132px; transform-box:fill-box; }
-
+    .phone-wrap:focus-visible { outline:2px solid var(--blue-light); outline-offset:4px; border-radius:12px; }
+    .phone-svg { display:none; }
+    .phone-svg .ring-line, .phone-svg .phone-aura { opacity:0; }
+    .no-webgl .phone-svg { display:block; width:100%; height:100%; }
+    .no-webgl .phone-canvas, .no-webgl .phone-dock { display:none; }
     .pickup-hint {
-      position:absolute;
-      bottom:8px; left:50%;
-      transform:translateX(-50%) translateY(6px);
-      font-size:9.5px; letter-spacing:.32em; text-transform:uppercase;
-      color:var(--coral); opacity:0;
-      transition:opacity .4s ease, transform .4s ease;
-      white-space:nowrap;
-      pointer-events:none;
-      font-weight:500;
+      position:absolute; left:50%; top:13%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:2px;
+      font-size:17px; letter-spacing:.04em; color:var(--white); white-space:nowrap; pointer-events:none;
+      animation:fadeIn .8s ease 1s both; transition:opacity .25s;
     }
-    .phone-wrap.near .pickup-hint { opacity:.9; transform:translateX(-50%) translateY(0); }
-    .pickup-hint::before, .pickup-hint::after {
-      content:''; display:inline-block; width:18px; height:1px;
-      background:var(--coral); vertical-align:middle; margin:0 10px;
-      opacity:.5;
+    .pickup-hint::after { content:''; width:8px; height:8px; margin-top:1px; border:solid var(--coral); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+    .phone-wrap.up .pickup-hint { visibility:hidden; }
+    /* small copy that keeps you company beside the form */
+    .phone-dock {
+      position:fixed; right:0; bottom:18px; width:150px; height:140px; z-index:5; padding:0; border:0; background:none;
+      visibility:hidden; opacity:0; transition:opacity .4s;
     }
+    .phone-dock.on { visibility:visible; opacity:1; }
+    .phone-dock .phone-canvas { left:-120px; top:-30px; width:calc(100% + 120px); height:calc(100% + 40px); transform:none; }
+    .success-phone { position:relative; width:260px; height:220px; margin-bottom:2.6rem; }
+    .success-phone .phone-canvas { left:-40px; top:-30px; width:calc(100% + 80px); height:calc(100% + 58px); transform:none; }
+    .success-phone:has(.phone-canvas) + .success-icon { display:none; }
+    .success-phone:not(:has(.phone-canvas)) { display:none; }
+    .form-heading { scroll-margin-top:120px; }
 
     @media(max-width:900px){
-      .contact-hero { grid-template-columns:1fr 220px; gap:1.5rem; padding:3rem 2rem 1.5rem; }
-      .phone-wrap { width:200px; height:260px; }
+      .contact-hero { grid-template-columns:1fr 280px; gap:1rem; padding:3rem 2rem 2.5rem; }
+      .phone-wrap { width:280px; height:280px; }
     }
     @media(max-width:768px){
-      .contact-hero { grid-template-columns:1fr 150px; gap:1rem; padding:2.5rem 1.2rem 1.2rem; align-items:start; }
-      .phone-wrap { display:flex; width:140px; height:185px; margin-top:-24px; }
-      .phone-wrap svg { width:140px !important; height:185px !important; }
-    }
-    @media(max-width:480px){
-      .contact-hero { grid-template-columns:1fr 110px; gap:.6rem; }
-      .phone-wrap { width:105px; height:140px; margin-top:-18px; }
-      .phone-wrap svg { width:105px !important; height:140px !important; }
+      .contact-hero { display:block; }
+      .phone-wrap { position:absolute; right:6px; top:9px; margin:0; width:min(206px, 53vw); height:188px; }
+      .pickup-hint { top:12%; font-size:15px; }
     }
 
     .contact-label {
@@ -664,7 +587,8 @@
       nav { padding:1rem 1.5rem; }
       .nav-links { display:none; }
       .hamburger { display:flex; }
-      .contact-hero { padding:4rem 1.5rem 2rem; }
+      .contact-hero { padding:4rem 1.5rem 2.5rem; }
+      .contact-sub { margin-top:3rem; }
       .contact-grid { padding:0 1.5rem 4rem; }
       .contact-channels, .contact-form-wrap { padding:2rem 1.5rem; }
       .contact-info-strip { padding:0 1.5rem 3rem; }
@@ -746,7 +670,7 @@
 <div class="contact-page">
 
   <!-- Hero -->
-  <div class="contact-hero">
+  <div class="contact-hero" id="contactHero">
     <div class="hero-left">
       <p class="contact-label">Get in touch</p>
       <h1 class="contact-title">
@@ -758,7 +682,8 @@
     </div>
 
     <!-- Rotary telephone illustration -->
-    <div class="phone-wrap" id="phoneWrap">
+    <canvas class="phone-canvas" id="phoneCanvas" aria-hidden="true"></canvas>
+    <button type="button" class="phone-wrap" id="phoneWrap" aria-label="Pick up the phone and go to the enquiry form">
       <svg class="phone-svg" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -884,7 +809,7 @@
         </g>
       </svg>
       <span class="pickup-hint">Pick up</span>
-    </div>
+    </button>
   </div>
 
   <!-- Main grid: channels + form -->
@@ -1055,6 +980,7 @@
       </form>
 
       <div class="form-success" id="formSuccess">
+        <div class="success-phone" id="successPhone"></div>
         <div class="success-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>
         </div>
@@ -1066,6 +992,8 @@
 
 
 </div><!-- /contact-page -->
+
+<button type="button" class="phone-dock" id="phoneDock" aria-label="Phone" tabindex="-1"></button>
 
 <!-- Footer -->
 <footer>
@@ -1088,6 +1016,7 @@
   </div>
 </footer>
 
+<script src="/contact/phone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.11/dist/js/intlTelInputWithUtils.min.js"></script>
 <script>
   /* ── EMAIL — assembled via JS so bots can't scrape it ── */
@@ -1222,6 +1151,7 @@
       if (res.ok) {
         document.getElementById('contactForm').style.display = 'none';
         document.getElementById('formSuccess').classList.add('show');
+        messageSent = true; movePhone('sent'); if (tel) setTimeout(() => tel.done(), 350);
       } else {
         submitBtn.disabled = false;
         submitBtn.querySelector('span').textContent = 'Send Enquiry';
@@ -1240,36 +1170,47 @@
   const orb2 = document.querySelector('.orb-2');
   const orb3 = document.querySelector('.orb-3');
 
-  /* ── PHONE PROXIMITY ── */
-  const phoneWrap = document.getElementById('phoneWrap');
-  let phoneRect = null;
-  function updatePhoneRect() {
-    if (phoneWrap) phoneRect = phoneWrap.getBoundingClientRect();
-  }
-  updatePhoneRect();
-  window.addEventListener('resize', updatePhoneRect);
-  window.addEventListener('scroll', updatePhoneRect, { passive:true });
-
-  const NEAR_DIST = 280;
-  const LIFT_DIST = 180;
-
   document.addEventListener('mousemove', e => {
     const x = (e.clientX / window.innerWidth  - 0.5) * 30;
     const y = (e.clientY / window.innerHeight - 0.5) * 30;
     if (orb1) orb1.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px) scale(1)`;
     if (orb2) orb2.style.transform = `translate(${-x * 0.4}px, ${-y * 0.4}px) scale(1)`;
     if (orb3) orb3.style.transform = `translate(${x * 0.8}px, ${y * 0.8}px) scale(1)`;
-
-    if (phoneWrap && phoneRect) {
-      const cx = phoneRect.left + phoneRect.width  / 2;
-      const cy = phoneRect.top  + phoneRect.height / 2;
-      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-      phoneWrap.classList.toggle('near',   dist < NEAR_DIST);
-      phoneWrap.classList.toggle('lifted', dist < LIFT_DIST);
-    }
   });
 
-  window.addEventListener('load', updatePhoneRect);
+  /* ── PHONE: pick it up to go to the form, it dials as the form fills in, and hangs up once the message is sent ── */
+  const phoneHero = document.getElementById('contactHero'), phoneCanvas = document.getElementById('phoneCanvas'), phoneBtn = document.getElementById('phoneWrap');
+  const phoneDock = document.getElementById('phoneDock'), enquiry = document.getElementById('contactForm');
+  const tel = window.EffettiPhone ? EffettiPhone(phoneHero, phoneCanvas, phoneBtn) : null;
+  if (!tel) phoneHero.classList.add('no-webgl');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let phoneAt = 'hero', messageSent = false;
+  function movePhone(to) {
+    if (!tel || phoneAt === to) return; phoneAt = to;
+    const home = { hero: phoneHero, dock: phoneDock, sent: document.getElementById('successPhone') }[to];
+    phoneDock.classList.toggle('on', to === 'dock');
+    if (to === 'hero') phoneHero.prepend(phoneCanvas); else home.append(phoneCanvas);
+    tel.place(to === 'hero' ? phoneBtn : home);
+  }
+  function pickUp(v) { if (tel) tel.pick(v); phoneBtn.classList.toggle('up', v && !!tel); }
+  phoneBtn.addEventListener('click', () => {
+    if (tel && tel.up) { pickUp(false); return; }
+    pickUp(true);
+    setTimeout(() => {
+      document.querySelector('.form-heading').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !messageSent) setTimeout(() => document.getElementById('fname').focus({ preventScroll: true }), calm ? 0 : 800);
+    }, tel && !calm ? 1500 : 0);
+  });
+  phoneDock.addEventListener('click', () => pickUp(!tel.up));
+  // wide screens: once the big phone has scrolled away, a small one sits in the margin beside the form
+  new IntersectionObserver(e => {
+    if (messageSent) return; const seen = e[e.length - 1].isIntersecting;
+    movePhone(!seen && innerWidth >= 1400 ? 'dock' : 'hero');
+  }, { rootMargin: '-140px 0px 0px 0px' }).observe(phoneBtn);
+  // every answer dials one number
+  const answered = new Set();
+  enquiry.addEventListener('focusin', () => { if (tel && !tel.up && !messageSent) pickUp(true); });
+  enquiry.addEventListener('change', e => { const f = e.target; if (!tel || !f.value || answered.has(f)) return; answered.add(f); tel.dial(answered.size); });
 
   /* ── READING PROGRESS ── */
   const progressBar = document.getElementById('readingProgress');
