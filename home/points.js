@@ -262,7 +262,7 @@ function EffettiPoints(section, canvas) {
     resize(w, h, d) {
       W = w; H = h; dpr = d; const was = small; small = W <= 768; words = FX.words(section); title = FX.words(section, '.hero-tagline'); para = FX.words(section, '.hero-sub,.hero-cta');
       if (small) {                                               // phones: whole pieces of gear, each fitted into the gap between the border and the headline
-        const y = (title.t + title.b) / 2, gap = title.l - 1, put = (half, dy, most, out = 0) => { const k = Math.min(gap / 2 / half, (para.t - 74) / most); return [W / 2 - 3 - half * k + out * k, y + dy * k, k]; };
+        const y = (title.t + title.b) / 2, gap = title.l - 1, put = (half, dy, most, out = 0) => { const f = Math.min(gap / 2 / half, (para.t - 74) / most), k = f * .9; return [W / 2 - 3 - half * f + out * k, y + dy * k, k]; };   // .9: a little smaller than the gap, centred in it
         spots = [put(.80, -.30, 2.3, .10), put(.70, -.42, 2.0), put(.56, -.10, 1.5)]; desk = [0, 0];
         const hz = words.b + 20; sea = [1.036 - (1.036 * H - hz) / .88 / H, (1.036 * H - hz) / .88 / H];
       }
