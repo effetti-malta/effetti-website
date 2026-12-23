@@ -211,25 +211,37 @@
     .about-title .accent { color:var(--coral); }
     .about-title .blue { color:var(--blue-light); }
     .about-sub {
-      font-size:15px; font-weight:300; color:var(--soft);
+      font-size:15px; font-weight:300; color:rgba(255,255,255,.76);
       max-width:480px; line-height:1.85; margin-top:1.2rem;
+      text-shadow:0 0 10px rgba(13,26,58,.95);
       opacity:0; animation:slideUp .7s ease .35s both;
     }
 
     /* Founded badge */
-    .hero-right {
-      display:flex; flex-direction:column; align-items:stretch;
-      opacity:0; animation:slideUp .8s ease .5s both;
-    }
-    .hero-right .wf-widget {
-      flex:1;
-      display:flex; flex-direction:column;
-    }
-    .hero-right .wf-stage {
-      flex:1;
-      height:auto !important;
-      min-height:200px;
-    }
+    /* 3D speaker section */
+    .sound [hidden] { display:none !important; }
+    .sound{position:relative;overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+    .sound canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .sound::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,26,58,1) 34%,rgba(13,26,58,0) 58%)}
+    @media (min-width:769px) { .sound canvas, .sound::after { -webkit-mask:linear-gradient(#000 84%,transparent); mask:linear-gradient(#000 84%,transparent); } }
+    .sound.no-webgl canvas,.sound.no-webgl .sound-controls{display:none}
+    .sound-labels{position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity .25s}
+    .sound-labels span{position:absolute;left:0;top:0;font-size:15px;color:rgba(255,255,255,.86);white-space:nowrap;text-shadow:0 0 8px rgba(9,18,44,.9)}
+    .sound-labels span::before{content:'';position:absolute;left:0;width:1px;height:30px;background:rgba(123,179,216,.65)}
+    .sound-labels .up{margin-top:-50px;padding-left:7px}.sound-labels .up::before{top:4px;height:42px}
+    .sound-labels .down{margin-top:34px;padding-left:7px}.sound-labels .down::before{bottom:4px;height:46px}
+    .sound-side{display:flex;flex-direction:column;gap:.6rem;margin-left:-50px;margin-right:calc(-1*min(3.5rem,max(0px,(100vw - 1200px)/2)))}
+    .sound-spot{flex:1;min-height:350px}
+    .sound-controls{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+    .sound-hint{min-height:1.25em;line-height:1.25;font-size:15px;color:rgba(255,255,255,.82);text-shadow:0 0 8px rgba(9,18,44,.95)}
+    .sound-buttons{display:flex;gap:.5rem}
+    .sound-buttons button{min-height:44px;padding:0 20px;border:1px solid rgba(123,179,216,.28);background:rgba(9,18,44,.62);color:#fff;font:500 12px 'Korbin','Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;transition:border-color .25s,background .25s}
+    .sound-buttons button:hover{border-color:rgba(123,179,216,.65)}
+    .sound-buttons .main{border-color:var(--coral);background:rgba(232,116,122,.22)}.sound-buttons .main:hover{background:rgba(232,116,122,.36)}
+    .sound-buttons button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .sound-buttons svg{width:13px;height:13px;fill:currentColor}
+    #soundMute{padding:0 13px}#soundMute svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;fill:none}
+
     .founded-badge {
       border:1px solid rgba(123,179,216,.2);
       padding:2rem 2.5rem;
@@ -678,8 +690,10 @@
 
     /* RESPONSIVE */
     @media (max-width:1024px) {
-      .about-hero { grid-template-columns:1fr; gap:2.5rem; }
-      .hero-right { align-items:flex-start; }
+      .about-hero { grid-template-columns:1fr; gap:1rem; }
+      .sound-side { margin:0; }
+      .sound-spot { min-height:420px; }
+      .sound::after { background:linear-gradient(180deg,rgba(13,26,58,.82) 45%,transparent 62%); }
       .founded-badge { text-align:left; }
       .story-grid { grid-template-columns:1fr 1fr; }
       .vision-grid { grid-template-columns:1fr; }
@@ -692,7 +706,17 @@
       nav.scrolled { padding:.8rem 1.5rem; }
       .nav-links { display:none; }
       .hamburger { display:flex; }
-      .about-hero { padding:4rem 1.5rem 3rem; }
+      /* speaker beside the title; the canvas covers only that part, so it can run at full sharpness */
+      .sound canvas{height:305px}
+      .sound::after{height:305px;bottom:auto;background:linear-gradient(90deg,rgba(13,26,58,.88) 26%,transparent 52%)}
+      .about-page{padding-top:88px}
+      .about-hero{padding:3rem 1.5rem 2rem;grid-template-columns:148px minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;grid-template-areas:"label spot" "title spot" "play spot" "hint hint" "sub sub";gap:0}
+      .hero-left,.sound-side,.sound-controls{display:contents}
+      .about-label{grid-area:label;margin-top:.3rem}.about-title{grid-area:title}
+      .sound-spot{grid-area:spot;min-height:212px;margin:0 -10px 0 -14px}
+      .sound-buttons{grid-area:play;margin-top:1.3rem;align-self:start}.sound-buttons button{padding:0 14px}#soundMute{padding:0 12px}
+      .sound-hint{grid-area:hint;margin-top:.5rem;text-align:center}
+      .about-sub{grid-area:sub;max-width:none}
       .section-divider { padding:0 1.5rem; }
       .section-marker { padding:0 1.5rem; }
       .stats-strip { grid-template-columns:1fr 1fr; padding:0 1.5rem; }
@@ -755,7 +779,10 @@
 
 <div class="about-page">
 
-  <!-- ── HERO ── -->
+  <!-- ── HERO: 3D speaker (drawn by speaker.js, beat made by sound.js) ── -->
+  <div class="sound" id="sound">
+    <canvas id="soundCanvas" aria-hidden="true"></canvas>
+    <div class="sound-labels" id="soundLabels" aria-hidden="true"></div>
   <section class="about-hero">
     <div class="hero-left">
       <p class="about-label">Who we are</p>
@@ -769,286 +796,23 @@
         Effetti Malta was born in 2024 with a clear purpose: to bring engineered, fully customised AV solutions to events across Malta - at every scale. Beyond the technical side, our real purpose is to be the reliable long-term partner clients can depend on, so they can focus on their event with complete peace of mind.
       </p>
     </div>
-    <div class="hero-right">
-      <div class="wf-widget" id="wfWidget">
-
-        <!-- Top bar -->
-        <div class="wf-topbar">
-          <span class="wf-label">EFFETTI · AUDIO</span>
-          <span class="wf-status" id="wfStatus">
-            <span class="wf-dot" id="wfDot"></span>
-            <span id="wfStatusText">IDLE</span>
-          </span>
+    <div class="sound-side">
+      <div class="sound-spot" id="soundSpot"></div>
+      <div class="sound-controls">
+        <p class="sound-hint" id="soundHint"></p>
+        <div class="sound-buttons">
+          <button type="button" class="main" id="soundPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l16 10L5 22z"/></svg><span>Play</span></button>
+          <button type="button" id="soundMute" aria-label="Mute" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
         </div>
-
-        <!-- Waveform canvas area -->
-        <div class="wf-stage">
-          <canvas id="wfCanvas" class="wf-canvas"></canvas>
-          <!-- Play button overlay -->
-          <div class="wf-play-wrap" id="wfPlayWrap">
-            <button class="wf-play-btn" id="wfPlayBtn" aria-label="Play waveform">
-              <div class="wf-play-ring wf-ring-1"></div>
-              <div class="wf-play-ring wf-ring-2"></div>
-              <div class="wf-play-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-                  <polygon points="6,3 20,12 6,21"/>
-                </svg>
-              </div>
-            </button>
-            <div class="wf-play-hint">press to activate</div>
-          </div>
-        </div>
-
-        <!-- Bottom bar -->
-        <div class="wf-bottombar">
-          <span class="wf-freq">48kHz · 24bit · STEREO</span>
-          <span class="wf-time" id="wfTime">00:00</span>
-        </div>
-
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Divider -->
   <div class="section-divider" style="margin-top:3rem;">
     <div class="section-divider-line"></div>
   </div>
-
-  <style>
-    /* ── WAVEFORM WIDGET ── */
-    .wf-widget {
-      width: 100%;
-      border: 1px solid rgba(123,179,216,.15);
-      background: rgba(6,12,32,.95);
-      position: relative;
-      overflow: hidden;
-    }
-    .wf-widget::before {
-      content: '';
-      position: absolute; top:0; left:0;
-      width:24px; height:24px;
-      border-top: 1.5px solid var(--coral);
-      border-left: 1.5px solid var(--coral);
-      pointer-events:none; z-index:5;
-    }
-    .wf-widget::after {
-      content: '';
-      position: absolute; bottom:0; right:0;
-      width:24px; height:24px;
-      border-bottom: 1.5px solid rgba(123,179,216,.5);
-      border-right: 1.5px solid rgba(123,179,216,.5);
-      pointer-events:none; z-index:5;
-    }
-    /* scanlines */
-    .wf-widget .wf-scan {
-      position:absolute; inset:0; pointer-events:none; z-index:4;
-      background: repeating-linear-gradient(0deg,
-        transparent, transparent 3px,
-        rgba(0,0,0,.06) 3px, rgba(0,0,0,.06) 4px);
-    }
-
-    .wf-topbar, .wf-bottombar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: .6rem 1rem;
-      border-bottom: 1px solid rgba(123,179,216,.08);
-    }
-    .wf-bottombar { border-bottom: none; border-top: 1px solid rgba(123,179,216,.08); }
-    .wf-label, .wf-freq {
-      font-size: 8px; letter-spacing: .35em; text-transform: uppercase;
-      color: rgba(123,179,216,.4); font-family: monospace;
-    }
-    .wf-status {
-      display: flex; align-items: center; gap: .4rem;
-      font-size: 8px; letter-spacing: .3em; text-transform: uppercase;
-      color: rgba(255,255,255,.3); font-family: monospace;
-      transition: color .4s;
-    }
-    .wf-widget.playing .wf-status { color: var(--coral); }
-    .wf-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(255,255,255,.2);
-      transition: background .4s;
-    }
-    .wf-widget.playing .wf-dot {
-      background: var(--coral);
-      animation: dotBlink 1s ease-in-out infinite;
-    }
-    @keyframes dotBlink { 0%,100%{opacity:1} 50%{opacity:.2} }
-    .wf-time {
-      font-size: 8px; letter-spacing: .2em; font-family: monospace;
-      color: rgba(255,255,255,.25);
-    }
-
-    /* Stage */
-    .wf-stage {
-      position: relative; width: 100%; height: 180px;
-    }
-    .wf-canvas {
-      width: 100%; height: 100%; display: block;
-    }
-
-    /* Play button */
-    .wf-play-wrap {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: .8rem;
-      transition: opacity .5s;
-      z-index: 10;
-    }
-    .wf-widget.playing .wf-play-wrap { opacity: 0; pointer-events: none; }
-
-    .wf-play-btn {
-      position: relative; width: 64px; height: 64px;
-      background: none; border: none; cursor: none;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .wf-play-ring {
-      position: absolute; inset: 0; border-radius: 50%;
-      border: 1.5px solid rgba(232,116,122,.5);
-      animation: ringPulse 2s ease-in-out infinite;
-    }
-    .wf-ring-2 { animation-delay: 1s; border-color: rgba(123,179,216,.3); }
-    @keyframes ringPulse {
-      0%   { transform: scale(.9); opacity: .8; }
-      50%  { transform: scale(1.35); opacity: 0; }
-      100% { transform: scale(.9); opacity: .8; }
-    }
-    .wf-play-icon {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: rgba(232,116,122,.12);
-      border: 1.5px solid rgba(232,116,122,.7);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--coral);
-      transition: background .3s, border-color .3s, transform .2s;
-      position: relative; z-index: 2;
-    }
-    .wf-play-btn:hover .wf-play-icon {
-      background: rgba(232,116,122,.25);
-      border-color: var(--coral);
-      transform: scale(1.08);
-    }
-    .wf-play-icon svg { margin-left: 3px; } /* optical centre for play arrow */
-
-    .wf-play-hint {
-      font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
-      color: rgba(255,255,255,.28); font-family: 'Korbin', serif;
-      animation: hintFade 2.5s ease-in-out infinite;
-    }
-    @keyframes hintFade { 0%,100%{opacity:.28} 50%{opacity:.7} }
-  </style>
-
-  <script>
-  (function(){
-    const widget    = document.getElementById('wfWidget');
-    const canvas    = document.getElementById('wfCanvas');
-    const playBtn   = document.getElementById('wfPlayBtn');
-    const statusTxt = document.getElementById('wfStatusText');
-    const timeEl    = document.getElementById('wfTime');
-    const ctx       = canvas.getContext('2d');
-
-    let playing  = false;
-    let phase    = 0;
-    let rafId    = null;
-    let seconds  = 0;
-    let clockId  = null;
-
-    // Build a pseudo-random but stable waveform profile
-    const BAR_COUNT = 60;
-    const profile = Array.from({length: BAR_COUNT}, (_, i) => {
-      const t = i / BAR_COUNT;
-      const env = Math.sin(t * Math.PI) * 0.85 + 0.15;
-      return env * (0.4 + Math.random() * 0.6);
-    });
-
-    function resize() {
-      canvas.width  = canvas.offsetWidth  * window.devicePixelRatio;
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      if (!playing) draw();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    // Re-run after layout settles (flex column height may not be final at first paint)
-    window.addEventListener('load', resize);
-    requestAnimationFrame(resize);
-
-    function draw() {
-      const W = canvas.width, H = canvas.height;
-      const dpr = window.devicePixelRatio || 1;
-      ctx.clearRect(0, 0, W, H);
-
-      const barW   = W / BAR_COUNT;
-      const gap    = barW * 0.28;
-      const bw     = barW - gap;
-      const midY   = H / 2;
-
-      for (let i = 0; i < BAR_COUNT; i++) {
-        const base = profile[i];
-        // When playing, bars animate with a travelling wave
-        const animated = playing
-          ? base * (0.55 + 0.45 * Math.sin(phase + i * 0.38))
-          : base * 0.35; // idle - short, dim
-
-        const barH = animated * (H * 0.82);
-        const x    = i * barW + gap / 2;
-
-        // Colour: coral for high bars, blue-light for low, blend in between
-        const t = animated / base;
-        const r = Math.round(123 + (232-123) * t);
-        const g = Math.round(179 + (116-179) * t);
-        const b = Math.round(216 + (122-216) * t);
-
-        const alpha = playing ? (0.5 + 0.5 * t) : 0.22;
-
-        // Gradient per bar
-        const grad = ctx.createLinearGradient(0, midY - barH/2, 0, midY + barH/2);
-        grad.addColorStop(0,   `rgba(${r},${g},${b},${alpha * 0.4})`);
-        grad.addColorStop(0.5, `rgba(${r},${g},${b},${alpha})`);
-        grad.addColorStop(1,   `rgba(${r},${g},${b},${alpha * 0.4})`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect
-          ? ctx.roundRect(x, midY - barH/2, bw, barH, 2)
-          : ctx.rect(x, midY - barH/2, bw, barH);
-        ctx.fill();
-      }
-
-      // Centre line
-      ctx.strokeStyle = `rgba(123,179,216,${playing ? .18 : .08})`;
-      ctx.lineWidth = 1 * dpr;
-      ctx.beginPath();
-      ctx.moveTo(0, midY); ctx.lineTo(W, midY);
-      ctx.stroke();
-
-      if (playing) {
-        phase += 0.055;
-        rafId = requestAnimationFrame(draw);
-      }
-    }
-
-    // Initial idle draw
-    draw();
-
-    // Clock
-    function startClock() {
-      clockId = setInterval(() => {
-        seconds++;
-        const m = String(Math.floor(seconds/60)).padStart(2,'0');
-        const s = String(seconds % 60).padStart(2,'0');
-        timeEl.textContent = `${m}:${s}`;
-      }, 1000);
-    }
-
-    playBtn.addEventListener('click', () => {
-      playing = true;
-      widget.classList.add('playing');
-      statusTxt.textContent = 'LIVE';
-      cancelAnimationFrame(rafId);
-      draw();
-      startClock();
-    });
-  })();
-  </script>
 
   <!-- Section marker -->
   <div class="section-marker">
@@ -1495,7 +1259,22 @@ From AV equipment to event planning support and a network of trusted specialists
   </div>
 </footer>
 
+<script src="/about/sound.js"></script>
+<script src="/about/speaker.js"></script>
 <script>
+/* ── 3D SPEAKER ── */
+{
+  const $ = id => document.getElementById(id), section = $('sound'), player = EffettiPlayer();
+  const speaker = EffettiSpeaker(section, $('soundCanvas'), $('soundSpot'), player, $('soundLabels'));
+  const play = $('soundPlay'), mute = $('soundMute'), touch = matchMedia('(hover: none)').matches; let muted = false;
+  play.addEventListener('click', () => {
+    if (!speaker) return; const on = speaker.toggle();
+    play.querySelector('span').textContent = on ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', on ? 'M4 4h16v16H4z' : 'M5 2l16 10L5 22z'); mute.hidden = !on;
+    $('soundHint').textContent = !on ? '' : touch ? 'Drag left for bass, right for highs. Tap for a bass hit.' : 'Move left for bass, right for highs. Click for a bass hit.';
+  });
+  mute.addEventListener('click', () => { muted = !muted; player.mute(muted); mute.setAttribute('aria-pressed', muted); mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute'); mute.querySelector('path').setAttribute('d', muted ? 'M3 9v6h4l6 5V4L7 9zM16 9l6 6M22 9l-6 6' : 'M3 9v6h4l6 5V4L7 9zM16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13'); });
+}
+
   /* ── CURSOR ── */
   const cursor = document.getElementById('cursor');
   const ring   = document.getElementById('cursorRing');
