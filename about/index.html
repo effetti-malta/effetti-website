@@ -401,59 +401,11 @@
       max-width:1200px; margin:7rem auto 0;
       padding:0 4rem;
     }
-    .values-header {
-      display:flex; align-items:flex-end; justify-content:space-between;
-      margin-bottom:3rem;
-    }
     .values-heading {
       font-size:clamp(30px,4vw,52px);
       font-weight:900; line-height:1.1;
     }
     .values-heading .accent { color:var(--coral); }
-    .values-sub {
-      font-size:14px; font-weight:300; color:var(--soft);
-      max-width:320px; line-height:1.7; text-align:right;
-    }
-    .values-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:2px;
-      background:rgba(123,179,216,.06);
-      border:1px solid rgba(123,179,216,.08);
-    }
-    .value-card {
-      padding:3rem 2.5rem;
-      background:var(--navy);
-      position:relative; overflow:hidden;
-      transition:background .4s;
-    }
-    .value-card::after {
-      content:''; position:absolute;
-      inset:0;
-      background:linear-gradient(135deg, rgba(232,116,122,.06) 0%, transparent 60%);
-      opacity:0; transition:opacity .4s;
-    }
-    .value-card:hover { background:rgba(26,43,94,.6); }
-    .value-card:hover::after { opacity:1; }
-    .value-number {
-      font-size:11px; letter-spacing:.25em;
-      color:var(--muted); font-weight:300;
-      margin-bottom:1.5rem; display:block;
-    }
-    .value-title {
-      font-size:20px; font-weight:700; letter-spacing:.03em;
-      margin-bottom:1rem; line-height:1.2;
-    }
-    .value-bar {
-      width:32px; height:2px; background:var(--coral);
-      margin-bottom:1.2rem;
-      transition:width .4s ease;
-    }
-    .value-card:hover .value-bar { width:56px; }
-    .value-body {
-      font-size:13px; font-weight:300; color:var(--soft);
-      line-height:1.85;
-    }
 
     /* ── VISION SECTION ── */
     .vision-section {
@@ -657,7 +609,6 @@
     @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
     /* TILT CARD EFFECT */
-    .tilt-card { transform-style:preserve-3d; will-change:transform; }
 
     /* PROGRESS BAR */
     .reading-progress {
@@ -724,9 +675,6 @@
       .story-section { padding:0 1.5rem; margin-top:4rem; }
       .story-grid { grid-template-columns:1fr; }
       .values-section { padding:0 1.5rem; margin-top:5rem; }
-      .values-header { flex-direction:column; align-items:flex-start; gap:1rem; }
-      .values-sub { text-align:left; max-width:none; }
-      .values-grid { grid-template-columns:1fr; }
       .vision-section { padding:0 1.5rem; margin-top:5rem; }
       .vision-left { padding:2.5rem 2rem; }
       .vision-right { padding:2.5rem 2rem; }
@@ -740,36 +688,78 @@
       .about-page .about-sub { font-size:16px; line-height:1.75; color:rgba(255,255,255,.84); }
       .about-page .section-label, .about-page .vision-eyebrow { font-size:12px; letter-spacing:.26em; font-weight:500; }
       .about-page .section-marker-num { font-size:12px; letter-spacing:.24em; font-weight:400; color:var(--quiet); }
-      .about-page .values-sub { font-size:16px; line-height:1.6; color:var(--read); max-width:360px; }
-      .about-page .value-tagline { font-size:12px; letter-spacing:.14em; color:var(--quiet); }
-      .about-page .value-number { font-size:12px; color:var(--quiet); }
-      .about-page .value-body, .about-page .vision-pillar-body, .about-page .cta-body { font-size:15px; line-height:1.7; color:var(--read); }
+      .about-page .vision-pillar-body, .about-page .cta-body { font-size:15px; line-height:1.7; color:var(--read); }
       .about-page .vision-pillar-title { font-size:15px; }
       .about-page .cta-label { font-size:12px; letter-spacing:.24em; color:var(--quiet); }
       .about-page .cta-link { font-size:12px; }
       .about-page .join-email { font-size:14px; letter-spacing:.03em; color:var(--read); }
-      .about-page .value-card::before { bottom:auto; top:2rem; }          /* the big faint number sits beside the icon, not behind the words */
     }    /* STORY: the words light up as you scroll while the empty room behind them fills with people */
     .story-live { position:relative; z-index:2; margin-top:3rem; }
     .room { position:sticky; top:0; height:100vh; overflow:hidden; background:var(--navy); }
     .room img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; }
     .room .full { opacity:var(--crowd,0); transition:opacity .5s linear; }
     .room::after { content:''; position:absolute; inset:0;
-      background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 24%,rgba(13,26,58,0) 74%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.84) 0%,rgba(13,26,58,.70) 44%,rgba(13,26,58,.10) 80%); }
+      background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 20%,rgba(13,26,58,0) 82%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.80) 0%,rgba(13,26,58,.70) 44%,rgba(13,26,58,0) 74%); }
     .story-words { position:relative; max-width:1200px; margin:-34vh auto 0; padding:0 4rem 46vh; }
-    .story-words p { max-width:760px; font-size:clamp(30px,2.9vw,42px); line-height:1.36; font-weight:400; color:#fff; text-shadow:0 0 18px rgba(13,26,58,.8); }
-    .story-words .c { color:#F08C91; } .story-words .b { color:#9CCBEA; }
+    .story-words p { max-width:760px; font-size:clamp(30px,2.9vw,42px); line-height:1.36; font-weight:400; color:#fff; text-shadow:0 1px 3px rgba(9,17,40,.75),0 0 22px rgba(9,17,40,.95); }
+    .story-words .c { color:#FF9DA1; font-weight:500; } .story-words .b { color:#A9D8F7; font-weight:500; }
     .story-words.ready span { opacity:.2; transition:opacity .35s; } .story-words.ready span.on { opacity:1; }
-    @media (max-width:768px) {
-      .story-live { margin-top:1.5rem; }
-      .room { top:70px; height:40vh; height:40svh; z-index:2; }                 /* phone: the photo stays under the menu and the words pass below it */
-      .room img { object-position:50% 30%; }
-      .room::after { background:linear-gradient(180deg,rgba(13,26,58,.35),rgba(13,26,58,0) 30%,rgba(13,26,58,0) 68%,var(--navy) 100%); }
-      .story-words { margin:0; padding:1.4rem 1.5rem 16vh; }
-      .story-words .section-label { font-size:12px; letter-spacing:.24em; }
-      .story-words p { font-size:25px; line-height:1.4; text-shadow:none; }
+    @media (min-width:769px) and (max-width:1300px) {     /* tablets and small laptops: the words reach further across, so the dark side does too */
+      .story-words p { max-width:640px; font-size:30px; }
+      .room::after { background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 20%,rgba(13,26,58,0) 82%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.80) 0%,rgba(13,26,58,.70) 60%,rgba(13,26,58,.10) 94%); }
+    }
+    .story-pin { display:contents; }
+    @media (max-width:768px) {                       /* phone: photo and words stay still together while the words light up, so nothing is cut off */
+      .story-live { margin-top:-2.6rem; height:215vh; height:215svh; }
+      .story-pin { position:sticky; top:0; height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; }
+      .room { position:absolute; top:56px; left:0; right:0; height:64vh; height:64svh; background:none; -webkit-mask:linear-gradient(#000 74%,transparent); mask:linear-gradient(#000 74%,transparent); }
+      .room img { object-position:50% 45%; }
+      .room::after { display:none; }
+      .story-words { flex:none; margin:auto .9rem 1rem; padding:1rem 1.1rem 1.1rem; background:linear-gradient(rgba(9,17,40,.60),rgba(9,17,40,.84) 55%); border-top:2px solid var(--coral); }
+      .story-words .section-label { font-size:12px; letter-spacing:.24em; margin-bottom:.6rem; }
+      .story-words p { font-size:clamp(16.5px,min(5vw,2.9vh),24px); font-size:clamp(16.5px,min(5vw,2.9svh),24px); line-height:1.36; text-shadow:0 1px 8px rgba(9,17,40,.7); }
     }
     @media (prefers-reduced-motion:reduce) { .room .full, .story-words span { transition:none !important; } }
+    @media (prefers-reduced-motion:reduce) and (max-width:768px) { .story-live { height:auto; } }
+    /* WHAT DRIVES US: a 3D mixing desk (desk.js). Each principle pushes up its own fader as you scroll */
+    .values-section.drives { max-width:none; padding:0; margin-top:3rem; height:340vh; }
+    .drives-pin { position:sticky; top:0; height:100vh; overflow:hidden; }
+    .drives-in { position:relative; z-index:2; height:100%; max-width:1200px; margin:0 auto; padding:calc(74px + 7vh) 4rem 5vh; display:flex; flex-direction:column; pointer-events:none; }
+    .drives-words { display:grid; flex:1; align-items:center; max-width:min(430px,30.5vw); }
+    .drives-words article { grid-area:1/1; opacity:0; transform:translateY(22px); transition:opacity .3s, transform .5s; }
+    .drives-words article.on { opacity:1; transform:none; transition-delay:.12s; }
+    .drives-words h3 { font-size:clamp(32px,3.2vw,46px); font-weight:700; line-height:1.1; }
+    .drives-tag { font-size:19px; color:var(--coral); margin:.5rem 0 .9rem; }
+    .drives-text { font-size:18px; font-weight:300; line-height:1.62; color:rgba(255,255,255,.86); text-wrap:pretty; }
+    .drives-desk { position:absolute; top:0; bottom:0; right:0; width:66%; }
+    .drives-desk canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:pointer; }
+    .drives-desk::before { content:''; position:absolute; inset:0; background:radial-gradient(closest-side at 52% 58%,rgba(56,108,190,.30),rgba(56,108,190,0)); }
+    .desk-spot { position:absolute; left:7%; right:5%; top:13%; bottom:4%; pointer-events:none; }
+    @media (min-width:769px) and (max-width:1100px) { .drives-words h3 { font-size:28px; } .drives-text { font-size:16.5px; line-height:1.5; } }
+    /* no 3D, or motion turned off: a plain list */
+    .values-section.drives.plain { height:auto; } .drives.plain .drives-pin { position:static; height:auto; } .drives.plain .drives-desk { display:none; }
+    .drives.plain .drives-in { padding-top:4rem; height:auto; } .drives.plain .drives-words { max-width:none; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:3rem; margin-top:2.5rem; align-items:start; } .drives.plain article { grid-area:auto; opacity:1; transform:none; } .drives.plain h3 { font-size:27px; }
+    @media (max-width:768px) {
+      .values-section.drives { padding:0; margin-top:1.5rem; height:360vh; height:360svh; }
+      .drives-pin { height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; overflow:visible; }
+      .drives-in { height:auto; flex:none; width:100%; padding:1rem 1.5rem 0; }
+      .drives-head .section-label { margin-bottom:.3rem; } .drives-head .values-heading { font-size:27px; }
+      .drives-words { max-width:none; margin-top:.9rem; align-items:start; }
+      .drives-words h3 { font-size:25px; } .drives-tag { font-size:17px; margin:.15rem 0 .45rem; } .drives-text { font-size:clamp(16px,2.6vh,18px); font-size:clamp(16px,2.6svh,18px); font-weight:400; line-height:1.45; color:#fff; }
+      .drives-desk { position:relative; top:auto; bottom:auto; right:auto; width:100%; flex:1; min-height:0; }
+      .drives-desk { margin-top:10px; }
+      .desk-spot { left:0; right:0; top:12px; bottom:0; }
+      .drives.plain .drives-pin { padding-top:0; } .drives.plain .drives-in { padding-top:0; }
+      .about-page .section-label, .about-page .section-marker-num { font-size:12px; letter-spacing:.24em; color:rgba(255,255,255,.62); }
+      .about-page .section-label { color:var(--coral); }
+      /* even spacing around the opening text */
+      .about-page .about-hero { padding-bottom:0; }
+      .about-page .about-sub { margin-top:2.4rem; }
+      .about-page .sound canvas { -webkit-mask:linear-gradient(#000 78%,transparent); mask:linear-gradient(#000 78%,transparent); }
+      .about-page .sound::after { -webkit-mask:linear-gradient(#000 78%,transparent); mask:linear-gradient(#000 78%,transparent); }
+      .about-page .section-divider { margin-top:2.4rem !important; }
+      .about-page .section-divider + .section-marker { margin-top:2.4rem; }
+    }
   </style>
 </head>
 <body>
@@ -858,13 +848,15 @@
 
   <!-- ── STORY SECTION (Change 6: restyled to match values, new copy) ── -->
   <section class="story-live" id="story">
+    <div class="story-pin" id="storyPin">
     <div class="room" aria-hidden="true">
-      <img loading="lazy" src="/images/about/room-empty.webp" alt="" width="1330" height="886">
-      <img loading="lazy" class="full" src="/images/about/room-full.webp" alt="" width="1330" height="886">
+      <img loading="lazy" src="/images/about/room-empty.webp?v=2" alt="" width="1500" height="1016">
+      <img loading="lazy" class="full" src="/images/about/room-full.webp?v=2" alt="" width="1500" height="1016">
     </div>
     <div class="story-words">
       <h2 class="section-label">About Effetti</h2>
       <p id="storyWords"><span>It</span> <span>began</span> <span>with</span> <span>a</span> <span>passion</span> <span>for</span> <span>organising</span> <span>events</span> <span>and</span> <span class="c">bringing</span> <span class="c">people</span> <span class="c">together,</span> <span>until</span> <span>those</span> <span>people</span> <span>became</span> <span>a</span> <span>community.</span> <span>We</span> <span>saw</span> <span>how</span> <span>the</span> <span>right</span> <span>set-up</span> <span>can</span> <span>turn</span> <span>any</span> <span>venue</span> <span>into</span> <span class="b">the</span> <span class="b">place</span> <span class="b">you</span> <span class="b">pictured.</span> <span>So</span> <span>we</span> <span>set</span> <span>out</span> <span>to</span> <span>do</span> <span>audio</span> <span>visual</span> <span class="c">properly,</span> <span>with</span> <span>every</span> <span>detail</span> <span>engineered.</span> <span>And</span> <span>we</span> <span>made</span> <span>it</span> <span>simple</span> <span>for</span> <span>everyone:</span> <span class="b">one</span> <span class="b">partner,</span> <span>from</span> <span>the</span> <span>first</span> <span>idea</span> <span>to</span> <span>the</span> <span>end</span> <span>of</span> <span>the</span> <span>event.</span></p>
+    </div>
     </div>
   </section>
 
@@ -875,149 +867,25 @@
   </div>
 
   <!-- ── VALUES SECTION ── -->
-  <section class="values-section reveal">
-    <div class="values-header">
-      <div>
-        <span class="section-label">What drives us</span>
-        <h2 class="values-heading">Our core<br><span class="accent">principles.</span></h2>
-      </div>
-      <p class="values-sub">The values that shape every decision, every setup, every relationship.</p>
-    </div>
-    <div class="values-grid">
-      <div class="value-card reveal reveal-delay-1 tilt-card" data-num="01" style="--card-accent:var(--coral);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+  <section class="values-section drives" id="drives">
+    <div class="drives-pin" id="drivesPin">
+      <div class="drives-in">
+        <div class="drives-head">
+          <span class="section-label">What drives us</span>
+          <h2 class="values-heading">Our core <span class="accent">principles.</span></h2>
         </div>
-        <span class="value-number">01</span>
-        <div class="value-title">Client Peace of Mind</div>
-        <div class="value-bar"></div>
-        <div class="value-tagline">Peace of mind, guaranteed</div>
-        <div class="value-body">
-          Your event is one of the most important moments for your audience. From the first call to the final pack-down, you're never left worrying - we've got it handled.
+        <div class="drives-words">
+          <article class="on"><h3>Client Peace of Mind</h3><p class="drives-tag">Relax, it's in good hands</p><p class="drives-text">From the first call, your mind is at rest. Tell us what you need and we take it from there. No chasing, no second-guessing, just people you can trust, so you can enjoy your own event.</p></article>
+          <article><h3>True Customisation</h3><p class="drives-tag">Built around you, not a template</p><p class="drives-text">No one-size-fits-all set-ups. Every event starts with a conversation about your vision, space and audience. Then we engineer a solution built exactly around that.</p></article>
+          <article><h3>Reliability, Always</h3><p class="drives-tag">The show always goes on</p><p class="drives-text">In live events, failure is not an option. We maintain our equipment to high standards, build in redundancy and show up with qualified engineers, so the show always goes on.</p></article>
+          <article><h3>Technical Excellence</h3><p class="drives-tag">Science meets craft</p><p class="drives-text">Our team includes warranted engineers and experienced designers who understand the science behind great sound and light. We invest in the equipment and knowledge to use it fully.</p></article>
+          <article><h3>Lasting Partnerships</h3><p class="drives-tag">We're in it for the long run</p><p class="drives-text">We're not here for one event and then gone. We want to be the partner you can always rely on. We follow up, refine our approach and get to know you better every time.</p></article>
+          <article><h3>Full-Service Thinking</h3><p class="drives-tag">One call covers everything</p><p class="drives-text">From AV equipment to event planning support, plus our network of artists and trusted specialists. We bring everything together, so your event is fully covered.</p></article>
         </div>
       </div>
-      <div class="value-card reveal reveal-delay-2 tilt-card" data-num="02" style="--card-accent:var(--blue-light);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap" style="color:var(--blue-light);border-color:rgba(123,179,216,.25);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <span class="value-number">02</span>
-        <div class="value-title">True Customisation</div>
-        <div class="value-bar" style="background:var(--blue-light);"></div>
-        <div class="value-tagline">Built around you, not a template</div>
-        <div class="value-body">
-          No one-size-fits-all setups. Every event starts with a conversation about your vision, space, and audience - then we engineer a solution built exactly around that.
-        </div>
-      </div>
-      <div class="value-card reveal reveal-delay-3 tilt-card" data-num="03" style="--card-accent:var(--coral);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <span class="value-number">03</span>
-        <div class="value-title">Reliability, Always</div>
-        <div class="value-bar"></div>
-        <div class="value-tagline">The show always goes on</div>
-        <div class="value-body">
-          In live events, failure is not an option. We maintain equipment to high standards, build in redundancy, and show up with qualified engineers - so the show always goes on.
-        </div>
-      </div>
-      <div class="value-card reveal reveal-delay-1 tilt-card" data-num="04" style="--card-accent:var(--blue-light);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap" style="color:var(--blue-light);border-color:rgba(123,179,216,.25);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <span class="value-number">04</span>
-        <div class="value-title">Technical Excellence</div>
-        <div class="value-bar" style="background:var(--blue-light);"></div>
-        <div class="value-tagline">Science meets craft</div>
-        <div class="value-body">
-          Our team includes warranted engineers and experienced designers who understand the science behind great sound and light - and we invest in the equipment and knowledge to use it fully.
-        </div>
-      </div>
-      <div class="value-card reveal reveal-delay-2 tilt-card" data-num="05" style="--card-accent:var(--coral);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <span class="value-number">05</span>
-        <div class="value-title">Lasting Partnerships</div>
-        <div class="value-bar"></div>
-        <div class="value-tagline">We're in it for the long run</div>
-        <div class="value-body">
-Our work doesn’t end when the event does. We follow up, refine our approach, and build lasting partnerships.
-        </div>
-      </div>
-      <div class="value-card reveal reveal-delay-3 tilt-card" data-num="06" style="--card-accent:var(--blue-light);">
-        <div class="value-card-top-bar"></div>
-        <div class="value-icon-wrap" style="color:var(--blue-light);border-color:rgba(123,179,216,.25);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="5" y2="17"/><line x1="12" y1="7" x2="19" y2="17"/><line x1="7" y1="19" x2="17" y2="19"/></svg>
-        </div>
-        <span class="value-number">06</span>
-        <div class="value-title">Full-Service Thinking</div>
-        <div class="value-bar" style="background:var(--blue-light);"></div>
-        <div class="value-tagline">One call covers everything</div>
-        <div class="value-body">
-From AV equipment to event planning support and a network of trusted specialists - we bring everything together so your event is fully covered.
-        </div>
-      </div>
+      <div class="drives-desk" id="drivesDesk" aria-hidden="true"><canvas id="deskCanvas"></canvas><div class="desk-spot" id="deskSpot"></div></div>
     </div>
   </section>
-
-  <style>
-    .value-card-top-bar {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--card-accent, var(--coral));
-      transform: scaleX(0); transform-origin: left;
-      transition: transform .5s cubic-bezier(.4,0,.2,1);
-    }
-    .value-card:hover .value-card-top-bar { transform: scaleX(1); }
-
-    /* Big ghost number watermark */
-    .value-card::before {
-      content: attr(data-num);
-      position: absolute;
-      bottom: 1.2rem; right: 1.2rem;
-      font-size: 7rem; font-weight: 900;
-      line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(255,255,255,.04);
-      pointer-events: none;
-      transition: -webkit-text-stroke .4s;
-      letter-spacing: -.04em;
-    }
-    .value-card:hover::before {
-      -webkit-text-stroke: 1px rgba(255,255,255,.09);
-    }
-
-    .value-icon-wrap {
-      width: 44px; height: 44px;
-      border: 1px solid rgba(232,116,122,.22);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--coral);
-      margin-bottom: 1.2rem;
-      transition: border-color .3s, background .3s, transform .3s;
-    }
-    .value-card:hover .value-icon-wrap {
-      border-color: rgba(232,116,122,.55);
-      background: rgba(232,116,122,.06);
-      transform: scale(1.08) rotate(-4deg);
-    }
-
-    /* Short punchy tagline under the title */
-    .value-tagline {
-      font-size: 10px; letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      transition: color .3s;
-    }
-    .value-card:hover .value-tagline { color: rgba(255,255,255,.4); }
-  </style>
 
   <!-- Section marker -->
   <div class="section-marker">
@@ -1173,10 +1041,32 @@ From AV equipment to event planning support and a network of trusted specialists
     const story = document.getElementById('story'), box = story.querySelector('.story-words'), text = document.getElementById('storyWords'), words = [...text.children], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const from = words.findIndex(w => w.textContent === 'We'), to = words.findIndex(w => w.textContent === 'pictured.'); let tick = 0, was = -1;
     box.classList.add('ready');
-    const read = () => { tick = 0; const r = text.getBoundingClientRect(), h = innerHeight, n = still ? words.length : Math.max(0, Math.min(words.length, Math.round((h * .84 - r.top) / (r.height + h * .20) * words.length)));
+    const pin = document.getElementById('storyPin'), phone = matchMedia('(max-width:768px)');
+    const part = () => { const r = text.getBoundingClientRect(), h = innerHeight; if (!phone.matches) return (h * .84 - r.top) / (r.height + h * .20);
+      const s = story.getBoundingClientRect(), p = pin.offsetHeight; return (p * .12 - s.top) / ((s.height - p) * .86 + p * .12); };       // phone: how far through the pinned stretch
+    const read = () => { tick = 0; const n = still ? words.length : Math.max(0, Math.min(words.length, Math.round(part() * words.length)));
       if (n === was) return; was = n; words.forEach((w, i) => w.classList.toggle('on', i < n)); story.style.setProperty('--crowd', Math.max(0, Math.min(1, (n - from) / (to + 1 - from))).toFixed(2)); };
     const ask = () => { if (!tick) tick = requestAnimationFrame(read); };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); read();
+  }
+
+  /* ── WHAT DRIVES US: scrolling pushes the faders up, one for each principle ── */
+  {
+    const sec = document.getElementById('drives'), pin = document.getElementById('drivesPin'), cv = document.getElementById('deskCanvas'), notes = [...sec.querySelectorAll('.drives-words article')], n = notes.length;
+    let desk = null, tick = 0, now = 0; const ease = x => x * x * (3 - 2 * x), lead = () => innerHeight * .12, span = () => (sec.offsetHeight - pin.offsetHeight) * .94 + lead();
+    const read = () => { tick = 0; if (sec.classList.contains('plain')) return; const p = Math.max(0, Math.min(1, (lead() - sec.getBoundingClientRect().top) / span())) * n, i = Math.min(n - 1, Math.floor(p));
+      if (i !== now) { notes[now].classList.remove('on'); notes[i].classList.add('on'); now = i; }
+      if (desk) desk.set(notes.map((_, k) => .02 + .90 * ease(Math.max(0, Math.min(1, (p - k) / .6)))), i); };
+    const plain = () => sec.classList.add('plain');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) plain();
+    else {
+      new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect();             // fetch the desk only when the reader gets near it
+        const s = document.createElement('script'); s.src = '/about/desk.js?v=2'; s.onerror = plain;
+        s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|design', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
+      }, { rootMargin: '1200px 0px' }).observe(sec);
+      cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });
+      addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(read); }, { passive: true }); addEventListener('resize', read); read();
+    }
   }
 
   /* ── CURSOR ── */
@@ -1193,7 +1083,7 @@ From AV equipment to event planning support and a network of trusted specialists
     })();
 
     /* Magnetic cursor on interactive elements */
-    document.querySelectorAll('a,button,.value-card,.story-card').forEach(el=>{
+    document.querySelectorAll('a,button').forEach(el=>{
       el.addEventListener('mouseenter',()=>{
         cursor.classList.add('magnetic');
         ring.classList.add('magnetic');
@@ -1272,29 +1162,6 @@ From AV equipment to event planning support and a network of trusted specialists
     });
   },{threshold:.4});
   document.querySelectorAll('.stat-item').forEach(el=>statObserver.observe(el));
-
-  /* ── TILT EFFECT ON VALUE CARDS ── */
-  document.querySelectorAll('.tilt-card').forEach(card=>{
-    card.addEventListener('mousemove',e=>{
-      const rect = card.getBoundingClientRect();
-      const cx = rect.left + rect.width/2;
-      const cy = rect.top + rect.height/2;
-      const dx = (e.clientX - cx) / (rect.width/2);
-      const dy = (e.clientY - cy) / (rect.height/2);
-      card.style.transform = `perspective(800px) rotateX(${-dy*4}deg) rotateY(${dx*4}deg) translateZ(4px)`;
-    });
-    card.addEventListener('mouseleave',()=>{
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0)';
-    });
-  });
-
-  /* ── STAGGERED REVEAL FOR GRID CHILDREN ── */
-  document.querySelectorAll('.story-grid, .values-grid').forEach(grid=>{
-    const children = Array.from(grid.children);
-    children.forEach((child,i)=>{
-      child.style.transitionDelay = (i*0.07)+'s';
-    });
-  });
 
   /* ── HOVER HIGHLIGHT LINE FOR VISION PILLARS ── */
   document.querySelectorAll('.vision-pillar').forEach(p=>{
