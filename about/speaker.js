@@ -358,9 +358,15 @@ function EffettiSpeaker(section, canvas, spot, player, labelsEl) {
 
   /* ── Loop: only while visible ── */
   let running = false, visible = false, prev = 0, slow = 0, frames = 0, tried = 0, settled = false;
+  let waited = 0, chase = false;                                     // the parts follow the sound: they wait for the audio to start, then keep to its clock
+  function sync(dt) {
+    if (!on || !chase) return; const h = player.heard();
+    if (h === null || h < 0) { since -= dt; waited += dt; if (waited > 1.5) chase = false; return; }     // no audio at all: carry on without it
+    const off = h - (since + dt); since = Math.max(since - dt, since + (Math.abs(off) > .12 ? off : off * .35)); if (since > ASSEMBLE + 1) chase = false;
+  }
   function frame(now) {
     if (!visible || document.hidden) { running = false; return; }
-    const ms = now - prev; prev = now; for (let left = Math.min(ms / 1000, .1); left > 0; left -= .0167) step(Math.min(left, .0167)); draw();
+    const ms = now - prev; prev = now; sync(Math.min(ms / 1000, .1)); for (let left = Math.min(ms / 1000, .1); left > 0; left -= .0167) step(Math.min(left, .0167)); draw();
     if (ms < 200 && ++frames > 30) { slow = frames < 32 ? ms : slow * .95 + ms * .05; if (frames > 60 && !settled) {
         if (tried && slow > tried * .85) { quality = Math.min(1, quality / .8); settled = true; resize(); }
         else if (slow > 25 && quality > .65) { tried = slow; quality *= .8; frames = 0; resize(); } else settled = true;
@@ -375,6 +381,6 @@ function EffettiSpeaker(section, canvas, spot, player, labelsEl) {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; section.classList.add('no-webgl'); });
   resize(); draw(); logoImg.src = LOGO;
   return {
-    toggle() { on = !on; since = 0; if (on) player.start(ASSEMBLE, [...new Set(parts.map(p => p.order))].map(snapAt)); else { player.stop(); } return on; },
+    toggle() { on = !on; since = 0; waited = 0; chase = on; if (on) player.start(ASSEMBLE, [...new Set(parts.map(p => p.order))].map(snapAt)); else { player.stop(); } return on; },
   };
 }
