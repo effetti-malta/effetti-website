@@ -30,3 +30,8 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Homepage phone card animation (slide up 55px, 1.1s fade, threshold .15) is the reference Kyle likes; reuse it for new card lists.
 - Images: load below-the-fold photos only when scrolled near (lazy); never guess filenames in JS (causes 404s) — use explicit lists.
 - Laptop behaviour is the reference Kyle is happy with: change phone behaviour inside phone-only media queries.
+
+## Reminders for Kyle
+- When we next update events, Past Projects, or the Lighting/Effects text and photos: remind Kyle he wants lasers counted as **Effects**, not Lighting.
+- Homepage service icons: static, one-colour, simple and professional. No two-tone, no movement (Kyle found that childish). Card text must stay smaller than the 16px intro above it.
+- Pages must load quickly for first-time visitors on laptop and phone: check load time after any visual change.
