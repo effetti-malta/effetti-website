@@ -38,8 +38,8 @@ function EffettiDesk(canvas, spot, names) {
     if(kind==2){                                                   // little screens on the bridge: the name, and a moving spectrum
       float X=vl.x+${HALF.toFixed(1)}; int c=clamp(int(floor(X)),0,${N - 1}); vec2 p=vec2(X-float(c)-.5,vl.z); float A=act[c], vv=val[c], d=box(p,vec2(.43,.47),.04), in_=smoothstep(px,-px,d); b=mix(b,vec3(.002,.004,.012),in_); ro=mix(ro,.10,in_);
       vec2 uv=(p+vec2(.43,.47))/vec2(.86,.94); vec3 s=mix(vec3(.004,.012,.034),vec3(.010,.050,.130),A)*(.5+.5*uv.y);
-      if(uv.y<.56) s+=mix(vec3(.30,.46,.70),vec3(1.),max(A,vv*.55))*texture(text,vec2((float(c)+uv.x)/${N}.,uv.y/.56)).r*mix(.55,1.5,A);
-      else { float k=uv.x*13.-.5, i=floor(k), h=(1.-uv.y)/.40; if(i>=0.&&i<12.&&abs(fract(k)-.5)<.32){ float e=.25+.75*exp(-abs(i-4.)*.20), w=e*(.45+.55*abs(sin(time*(2.1+hash(i+float(c)*7.)*3.)+hash(i*3.+float(c))*6.28)))*smoothstep(.1,.9,lev[c]+.05); s+=mix(BLUE,CORAL,smoothstep(.4,.85,h))*(step(h,w+.05)*smoothstep(-.02,.02,h)*mix(.55,1.25,A)); } }
+      if(uv.y<.60) s+=mix(vec3(.62,.78,1.),vec3(1.),max(A,vv))*smoothstep(.12,.88,texture(text,vec2((float(c)+uv.x)/${N}.,uv.y/.60),-.8).r)*mix(.80,1.7,A);
+      else { float k=uv.x*13.-.5, i=floor(k), h=(1.-uv.y)/.36; if(i>=0.&&i<12.&&abs(fract(k)-.5)<.32){ float e=.25+.75*exp(-abs(i-4.)*.20), w=e*(.45+.55*abs(sin(time*(2.1+hash(i+float(c)*7.)*3.)+hash(i*3.+float(c))*6.28)))*smoothstep(.1,.9,lev[c]+.05); s+=mix(BLUE,CORAL,smoothstep(.4,.85,h))*(step(h,w+.05)*smoothstep(-.02,.02,h)*mix(.55,1.25,A)); } }
       glow+=s*in_; float ed=smoothstep(.02,.0,abs(d)); glow+=mix(BLUE*.10,vec3(1.,.30,.33)*.9,A)*ed; }
     if(kind==3){ float l=smoothstep(.020+px,.018,abs(vl.z)); b=mix(b,vec3(.75,.05,.065),l); mt=mix(mt,0.,l); glow+=CORAL*l*me*1.6; ao*=smoothstep(-.12,.10,vl.y)*.6+.4; b*=1.-.35*smoothstep(.5,-.5,ln)*step(abs(vl.z),.21); }
     if(kind==4){ float a=atan(vl.x,vl.z), r=length(vl.xz); if(abs(ln)<.6) n=normalize(n+vec3(cos(a*26.),0.,-sin(a*26.))*.0+normalize(vec3(-vl.z,0.,vl.x)+1e-5)*sin(a*30.)*.28); float l=smoothstep(.016+px,.014,abs(vl.x))*step(vl.z,-.05)*smoothstep(.4,.6,ln); b=mix(b,vec3(.95),l); mt*=1.-l; glow+=vec3(.8,.9,1.)*l*.25; ao*=smoothstep(-.04,.14,vl.y)*.5+.5; }
@@ -70,10 +70,12 @@ function EffettiDesk(canvas, spot, names) {
   const TILT = .62, BY = .40, BZ = -2.42;
 
   /* ── Names on the screens ── */
-  const pic = document.createElement('canvas'); pic.width = N * 256; pic.height = 160; const ttex = gl.createTexture();
-  function write() { const g = pic.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, pic.width, 160); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; names.forEach((t, i) => { const w = t.split('|'); g.font = "700 50px 'Cormorant Garamond', Georgia, serif"; w.forEach((x, k) => g.fillText(x, i * 256 + 128, 84 + (k - (w.length - 1) / 2) * 52, 244)); });
+  const pic = document.createElement('canvas'); pic.width = N * 512; pic.height = 330; const ttex = gl.createTexture();
+  function write() { const g = pic.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, pic.width, 330); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';   // a plain bold screen font, as large as the longest word allows
+    let size = 118; const font = () => { g.font = `700 ${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`; }; font(); size = Math.floor(size * Math.min(1, 482 / Math.max(...names.flatMap(t => t.split('|')).map(w => g.measureText(w).width)))); font();
+    names.forEach((t, i) => { const w = t.split('|'); w.forEach((x, k) => g.fillText(x, i * 512 + 256, 172 + (k - (w.length - 1) / 2) * size * 1.12)); });
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ttex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if (a) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 8); gl.activeTexture(gl.TEXTURE0); }
-  write(); if (document.fonts) document.fonts.addEventListener('loadingdone', () => { if (!gl.isContextLost()) { write(); if (!running) draw(); } });
+  write();
 
   const SZ = 1536, smTex = gl.createTexture(), fbo = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, smTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -86,13 +88,13 @@ function EffettiDesk(canvas, spot, names) {
 
   /* ── State ── */
   let W = 1, H = 1, S = null, small = false, q = 1, time = 0, active = 0, focus = 0, VP = null; const want = names.map(() => 0), val = names.map(() => 0), lev = new Float32Array(N), act = names.map(() => 0);
-  function resize() { const r = canvas.getBoundingClientRect(), s = spot.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; small = innerWidth <= 768; const d = Math.min(devicePixelRatio || 1, small ? 2.5 : 2) * q, w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } S = { x: s.left - r.left + s.width / 2, y: s.top - r.top + s.height / 2, w: s.width, h: s.height }; }
+  function resize() { const r = canvas.getBoundingClientRect(), s = spot.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; small = innerWidth <= 768; const d = Math.min(devicePixelRatio || 1, small ? 3 : 2) * q, w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } S = { x: s.left - r.left + s.width / 2, y: s.top - r.top + s.height / 2, w: s.width, h: s.height }; }
   function step(dt) { time += dt; const k = 1 - Math.exp(-dt * 10); for (let i = 0; i < N; i++) { val[i] += (want[i] - val[i]) * k; act[i] += ((i === active ? 1 : 0) - act[i]) * (1 - Math.exp(-dt * 7));
       const beat = Math.exp(-((time * 2.05 + i * .13) % 1) * 3.2), wob = still ? .9 : .70 + .20 * beat + .10 * Math.sin(time * (5.3 + i) + i * 2); lev[i] += (val[i] * wob - lev[i]) * (1 - Math.exp(-dt * (val[i] * wob > lev[i] ? 30 : 7))); }
     focus += (active - focus) * (1 - Math.exp(-dt * 4)); }
   function draw() {
     if (!S) return; const mid = focus - (N - 1) / 2, k = mid / HALF;
-    const yaw = small ? -k * .08 : -.36 + k * .05, pitch = small ? .80 : .80, tgt = small ? [Math.max(-HALF + 2.0, Math.min(HALF - 2.0, mid)), 0, -.12] : [.05, 0, -.10], scale = small ? Math.min(S.w / 4.6, S.h / 4.75) : Math.min(S.w / 9.5, S.h / 6.9);
+    const yaw = small ? -k * .08 : -.36 + k * .05, pitch = small ? .80 : .80, tgt = small ? [Math.max(-HALF + 2.0, Math.min(HALF - 2.0, mid)), 0, -.20] : [.05, 0, -.10], scale = small ? Math.min(S.w / 4.6, S.h / 4.45) : Math.min(S.w / 9.5, S.h / 6.9);
     const F = [-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)], cam = tgt.map((v, i) => v - F[i] * DIST), f = scale * DIST, n = 4, far = 40, cx = S.x / W * 2 - 1, cy = 1 - S.y / H * 2;
     VP = mul([2 * f / W, 0, 0, 0, 0, 2 * f / H, 0, 0, -cx, -cy, -(far + n) / (far - n), -1, 0, 0, -2 * far * n / (far - n), 0], look(cam, F));
     const list = [[mesh.body, move(0, -.265, -.10), NAVY], [mesh.bridge, move(0, BY, BZ, TILT), NAVY], [mesh.cheek, move(-HALF - .245, -.16, -.10), CO], [mesh.cheek, move(HALF + .245, -.16, -.10), CO], [mesh.plate, move(0, .001, 0), { base: [.0045, .0085, .027], rough: .20, kind: 1 }], [mesh.screen, move(0, BY + .161 * Math.cos(TILT), BZ + .161 * Math.sin(TILT), TILT), { base: [.004, .008, .026], rough: .22, kind: 2 }]];

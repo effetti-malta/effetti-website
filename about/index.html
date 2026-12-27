@@ -699,20 +699,20 @@
     .room img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; }
     .room .full { opacity:var(--crowd,0); transition:opacity .5s linear; }
     .room::after { content:''; position:absolute; inset:0;
-      background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 24%,rgba(13,26,58,0) 74%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.84) 0%,rgba(13,26,58,.70) 44%,rgba(13,26,58,.10) 80%); }
+      background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 20%,rgba(13,26,58,0) 82%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.80) 0%,rgba(13,26,58,.70) 44%,rgba(13,26,58,0) 74%); }
     .story-words { position:relative; max-width:1200px; margin:-34vh auto 0; padding:0 4rem 46vh; }
-    .story-words p { max-width:760px; font-size:clamp(30px,2.9vw,42px); line-height:1.36; font-weight:400; color:#fff; text-shadow:0 0 18px rgba(13,26,58,.8); }
-    .story-words .c { color:#F08C91; } .story-words .b { color:#9CCBEA; }
+    .story-words p { max-width:760px; font-size:clamp(30px,2.9vw,42px); line-height:1.36; font-weight:400; color:#fff; text-shadow:0 1px 3px rgba(9,17,40,.75),0 0 22px rgba(9,17,40,.95); }
+    .story-words .c { color:#FF9DA1; font-weight:500; } .story-words .b { color:#A9D8F7; font-weight:500; }
     .story-words.ready span { opacity:.2; transition:opacity .35s; } .story-words.ready span.on { opacity:1; }
     @media (min-width:769px) and (max-width:1300px) {     /* tablets and small laptops: the words reach further across, so the dark side does too */
       .story-words p { max-width:640px; font-size:30px; }
-      .room::after { background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 24%,rgba(13,26,58,0) 74%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.88) 0%,rgba(13,26,58,.80) 62%,rgba(13,26,58,.22) 96%); }
+      .room::after { background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 20%,rgba(13,26,58,0) 82%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.80) 0%,rgba(13,26,58,.70) 60%,rgba(13,26,58,.10) 94%); }
     }
     .story-pin { display:contents; }
     @media (max-width:768px) {                       /* phone: photo and words stay still together while the words light up, so nothing is cut off */
       .story-live { margin-top:-2.6rem; height:215vh; height:215svh; }
       .story-pin { position:sticky; top:0; height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; }
-      .room { position:absolute; top:56px; left:0; right:0; height:64vh; height:64svh; background:none; -webkit-mask:linear-gradient(#000 62%,transparent); mask:linear-gradient(#000 62%,transparent); }
+      .room { position:absolute; top:56px; left:0; right:0; height:64vh; height:64svh; background:none; -webkit-mask:linear-gradient(#000 74%,transparent); mask:linear-gradient(#000 74%,transparent); }
       .room img { object-position:50% 45%; }
       .room::after { display:none; }
       .story-words { flex:none; margin:auto .9rem 1rem; padding:1rem 1.1rem 1.1rem; background:linear-gradient(rgba(9,17,40,.60),rgba(9,17,40,.84) 55%); border-top:2px solid var(--coral); }
@@ -745,7 +745,7 @@
       .drives-in { height:auto; flex:none; width:100%; padding:1rem 1.5rem 0; }
       .drives-head .section-label { margin-bottom:.3rem; } .drives-head .values-heading { font-size:27px; }
       .drives-words { max-width:none; margin-top:.9rem; align-items:start; }
-      .drives-words h3 { font-size:25px; } .drives-tag { font-size:17px; margin:.15rem 0 .45rem; } .drives-text { font-size:clamp(15.5px,2.5vh,17px); font-size:clamp(15.5px,2.5svh,17px); line-height:1.5; }
+      .drives-words h3 { font-size:25px; } .drives-tag { font-size:17px; margin:.15rem 0 .45rem; } .drives-text { font-size:clamp(16px,2.6vh,18px); font-size:clamp(16px,2.6svh,18px); font-weight:400; line-height:1.45; color:#fff; }
       .drives-desk { position:relative; top:auto; bottom:auto; right:auto; width:100%; flex:1; min-height:0; }
       .drives-desk { margin-top:10px; }
       .desk-spot { left:0; right:0; top:12px; bottom:0; }
@@ -850,8 +850,8 @@
   <section class="story-live" id="story">
     <div class="story-pin" id="storyPin">
     <div class="room" aria-hidden="true">
-      <img loading="lazy" src="/images/about/room-empty.webp" alt="" width="1330" height="886">
-      <img loading="lazy" class="full" src="/images/about/room-full.webp" alt="" width="1330" height="886">
+      <img loading="lazy" src="/images/about/room-empty.webp?v=2" alt="" width="1500" height="1016">
+      <img loading="lazy" class="full" src="/images/about/room-full.webp?v=2" alt="" width="1500" height="1016">
     </div>
     <div class="story-words">
       <h2 class="section-label">About Effetti</h2>
@@ -875,7 +875,7 @@
           <h2 class="values-heading">Our core <span class="accent">principles.</span></h2>
         </div>
         <div class="drives-words">
-          <article class="on"><h3>Client Peace of Mind</h3><p class="drives-tag">Peace of mind, guaranteed</p><p class="drives-text">Your event is one of the most important moments for your audience. From the first call to the final pack-down, you're never left worrying. We've got it handled.</p></article>
+          <article class="on"><h3>Client Peace of Mind</h3><p class="drives-tag">Relax, it's in good hands</p><p class="drives-text">From the first call, your mind is at rest. Tell us what you need and we take it from there. No chasing, no second-guessing, just people you can trust, so you can enjoy your own event.</p></article>
           <article><h3>True Customisation</h3><p class="drives-tag">Built around you, not a template</p><p class="drives-text">No one-size-fits-all set-ups. Every event starts with a conversation about your vision, space and audience. Then we engineer a solution built exactly around that.</p></article>
           <article><h3>Reliability, Always</h3><p class="drives-tag">The show always goes on</p><p class="drives-text">In live events, failure is not an option. We maintain our equipment to high standards, build in redundancy and show up with qualified engineers, so the show always goes on.</p></article>
           <article><h3>Technical Excellence</h3><p class="drives-tag">Science meets craft</p><p class="drives-text">Our team includes warranted engineers and experienced designers who understand the science behind great sound and light. We invest in the equipment and knowledge to use it fully.</p></article>
@@ -1061,8 +1061,8 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) plain();
     else {
       new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect();             // fetch the desk only when the reader gets near it
-        const s = document.createElement('script'); s.src = '/about/desk.js?v=1'; s.onerror = plain;
-        s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|made', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
+        const s = document.createElement('script'); s.src = '/about/desk.js?v=2'; s.onerror = plain;
+        s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|design', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
       }, { rootMargin: '1200px 0px' }).observe(sec);
       cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });
       addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(read); }, { passive: true }); addEventListener('resize', read); read();
