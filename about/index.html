@@ -734,6 +734,22 @@
       .cta-card { padding:2.5rem 2rem; }
       footer { padding:2rem 1.5rem; flex-direction:column; align-items:flex-start; }
     }
+      /* LAPTOP READING SIZES: comfortable paragraphs, labels never under 12px, nothing too faint */
+    @media (min-width:769px) {
+      .about-page { --read:rgba(255,255,255,.80); --quiet:rgba(255,255,255,.62); }
+      .about-page .about-sub { font-size:16px; line-height:1.75; color:rgba(255,255,255,.84); }
+      .about-page .section-label, .about-page .vision-eyebrow { font-size:12px; letter-spacing:.26em; font-weight:500; }
+      .about-page .section-marker-num { font-size:12px; letter-spacing:.24em; font-weight:400; color:var(--quiet); }
+      .about-page .values-sub { font-size:16px; line-height:1.6; color:var(--read); max-width:360px; }
+      .about-page .value-tagline { font-size:12px; letter-spacing:.14em; color:var(--quiet); }
+      .about-page .value-number { font-size:12px; color:var(--quiet); }
+      .about-page .value-body, .about-page .vision-pillar-body, .about-page .cta-body { font-size:15px; line-height:1.7; color:var(--read); }
+      .about-page .vision-pillar-title { font-size:15px; }
+      .about-page .cta-label { font-size:12px; letter-spacing:.24em; color:var(--quiet); }
+      .about-page .cta-link { font-size:12px; }
+      .about-page .join-email { font-size:14px; letter-spacing:.03em; color:var(--read); }
+      .about-page .value-card::before { bottom:auto; top:2rem; }          /* the big faint number sits beside the icon, not behind the words */
+    }
   </style>
 </head>
 <body>
@@ -1224,9 +1240,9 @@ From AV equipment to event planning support and a network of trusted specialists
         </a>
       </div>
       <div class="cta-card cta-card--join reveal reveal-delay-3" style="background:rgba(232,116,122,.04);">
-        <span class="cta-label" style="color:rgba(232,116,122,.55);">Join the team</span>
+        <span class="cta-label" style="color:var(--coral);">Join the team</span>
         <h3 class="cta-heading" style="color:var(--coral-soft);">Passionate about <span class="accent">live events?</span></h3>
-        <p class="cta-body" style="color:rgba(242,160,164,.65);">We're always open to meeting people who care about the craft. Whether you're an engineer, technician, or designer - we'd love to hear from you.</p>
+        <p class="cta-body" style="color:rgba(246,190,193,.88);">We're always open to meeting people who care about the craft. Whether you're an engineer, technician, or designer - we'd love to hear from you.</p>
         <a href="/contact/" class="cta-link cta-link--join">
           <span>Work With Us</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1259,14 +1275,15 @@ From AV equipment to event planning support and a network of trusted specialists
   </div>
 </footer>
 
-<script src="/about/sound.js"></script>
-<script src="/about/speaker.js"></script>
+<script src="/about/sound.js?v=2"></script>
+<script src="/about/speaker.js?v=2"></script>
 <script>
 /* ── 3D SPEAKER ── */
 {
   const $ = id => document.getElementById(id), section = $('sound'), player = EffettiPlayer();
   const speaker = EffettiSpeaker(section, $('soundCanvas'), $('soundSpot'), player, $('soundLabels'));
   const play = $('soundPlay'), mute = $('soundMute'), touch = matchMedia('(hover: none)').matches; let muted = false;
+  play.addEventListener('pointerdown', () => { if (speaker) player.warm(); });
   play.addEventListener('click', () => {
     if (!speaker) return; const on = speaker.toggle();
     play.querySelector('span').textContent = on ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', on ? 'M4 4h16v16H4z' : 'M5 2l16 10L5 22z'); mute.hidden = !on;

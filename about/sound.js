@@ -83,7 +83,7 @@ function EffettiSynth(ctx, out) {
 }
 
 function EffettiPlayer() {
-  let ctx, synth, bus, lp, hp, vol, mute, low, high, timer, n = 0, next = 0, muted = false, playing = false;
+  let ctx, synth, bus, lp, hp, vol, mute, low, high, timer, n = 0, next = 0, muted = false, playing = false, began = 0, past = [];
   const buf = new Float32Array(1024);
 
   // iPhones silence page-made sound when the ringer switch is off. Two things mark it as media, like a video:
@@ -116,9 +116,12 @@ function EffettiPlayer() {
     synth = EffettiSynth(ctx, bus);
   }
   const rms = a => { a.getFloatTimeDomainData(buf); let s = 0; for (let i = 400; i < 1024; i++) s += buf[i] * buf[i]; return Math.sqrt(s / 624); };
+  const lag = () => ctx.outputLatency || ctx.baseLatency || 0;     // time from making a sound to hearing it (large on Bluetooth)
   return {
+    warm() { if (!ctx) init(); },                                    // get the audio ready as the button goes down
+    heard() { return ctx && ctx.state === 'running' ? ctx.currentTime - began - lag() : null; },   // how far into the sequence the listener is; null while the audio is still waking up
     start(delay, ticks) {
-      asMedia(true); if (!ctx) init(); ctx.resume(); playing = true; const t = ctx.currentTime + .03;
+      asMedia(true); if (!ctx) init(); ctx.resume(); playing = true; const t = ctx.currentTime + .03; began = t; past = [];
       bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(1, t);
       synth.rise(t, delay); ticks.forEach((d, i) => synth.tick(t + d, i)); synth.boom(t + delay, .9);
       n = 0; next = t + delay; clearInterval(timer);
@@ -136,6 +139,11 @@ function EffettiPlayer() {
     },
     mute(v) { muted = v; if (ctx) mute.gain.setTargetAtTime(v ? 0 : 1, ctx.currentTime, .03); },
     pause(v) { if (!ctx || !playing) return; asMedia(!v); v ? ctx.suspend() : ctx.resume(); },
-    levels() { return ctx && playing && ctx.state === 'running' ? [Math.min(1, rms(low) * 3.2), Math.min(1, rms(high) * 11)] : [0, 0]; },
+    levels() {                                   // what is being heard right now, so the cone moves with the beat on any headphones
+      if (!ctx || !playing || ctx.state !== 'running') return [0, 0];
+      const now = ctx.currentTime, l = lag(); past.push([now, Math.min(1, rms(low) * 3.2), Math.min(1, rms(high) * 11)]);
+      while (past.length > 1 && past[1][0] <= now - l) past.shift();
+      return past[0][0] <= now - l + .02 ? [past[0][1], past[0][2]] : [0, 0];
+    },
   };
 }
