@@ -760,6 +760,10 @@
     .story-words p { max-width:760px; font-size:clamp(30px,2.9vw,42px); line-height:1.36; font-weight:400; color:#fff; text-shadow:0 0 18px rgba(13,26,58,.8); }
     .story-words .c { color:#F08C91; } .story-words .b { color:#9CCBEA; }
     .story-words.ready span { opacity:.2; transition:opacity .35s; } .story-words.ready span.on { opacity:1; }
+    @media (min-width:769px) and (max-width:1300px) {     /* tablets and small laptops: the words reach further across, so the dark side does too */
+      .story-words p { max-width:640px; font-size:30px; }
+      .room::after { background:linear-gradient(180deg,var(--navy) 0%,rgba(13,26,58,0) 24%,rgba(13,26,58,0) 74%,var(--navy) 100%),linear-gradient(90deg,rgba(13,26,58,.88) 0%,rgba(13,26,58,.80) 62%,rgba(13,26,58,.22) 96%); }
+    }
     @media (max-width:768px) {
       .story-live { margin-top:1.5rem; }
       .room { top:70px; height:40vh; height:40svh; z-index:2; }                 /* phone: the photo stays under the menu and the words pass below it */
