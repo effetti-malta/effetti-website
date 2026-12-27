@@ -36,5 +36,5 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Homepage service icons: static, one-colour, simple and professional. No two-tone, no movement (Kyle found that childish). Card text must stay smaller than the 16px intro above it.
 - Pages must load quickly for first-time visitors on laptop and phone: check load time after any visual change.
 - About page story: written as Effetti ("we"), never about Kyle as founder.
-- About page "What drives us": no photos in this section (Kyle, 28 Dec 2026).
-- About page on phones: text must never slide under a photo and get cut off (Kyle disliked it). Pin photo and words together instead.
+- About page "What drives us": no photos (Kyle, 28 Dec 2026). It is the 3D mixing desk in `about/desk.js`; bump `?v=` in about/index.html when that file changes.
+- About page on phones: text must never slide under a photo and get cut off (Kyle disliked it). Pin photo and words together instead, words in a dark see-through box in front of the photo.
