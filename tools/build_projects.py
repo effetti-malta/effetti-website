@@ -62,10 +62,18 @@ GO = '<span class="go">See event <svg viewBox="0 0 24 24" fill="none" stroke="cu
 def card(ev, level):
     types = ' '.join(tid(t) for t in ev['types'])
     return f'''        <li data-types="{types}"><a class="ev" href="{url(ev)}">
-          {img(ev['photos'][0], '(max-width:768px) 124px, 350px')}
+          {img(ev['photos'][0], '(max-width:768px) 92vw, 350px')}
           <div class="ev-body"><{level} class="ev-title">{e(ev['title'])}</{level}><p class="ev-where">{e(ev['venue'])}<br>{when(ev)}</p>{GO}</div>
         </a></li>
 '''
+
+def glow(p):                                                    # the photo's strongest colour on its left and right side, for the light behind the phone highlights
+    import colorsys
+    im = Image.open(P('images/past-projects/small', p['file'])).convert('RGB').resize((32, 18), Image.BOX); out = []
+    for x0 in (0, 16):
+        best = max((im.getpixel((x, y)) for x in range(x0, x0 + 16) for y in range(18)), key=lambda c: (lambda h, s, v: s * v)(*colorsys.rgb_to_hsv(*(k / 255 for k in c))))
+        h, sat, v = colorsys.rgb_to_hsv(*(k / 255 for k in best)); out.append('#%02x%02x%02x' % tuple(round(k * 255) for k in colorsys.hsv_to_rgb(h, min(sat, .72), max(v, .8))))
+    return f'--c1:{out[0]};--c2:{out[1]}'
 
 # ---------- list page ----------
 out = '''  <section class="wrap highlights" id="highlights" aria-labelledby="hl">
@@ -74,8 +82,8 @@ out = '''  <section class="wrap highlights" id="highlights" aria-labelledby="hl"
     <ol class="hl-grid">
 '''
 for n, ev in enumerate(high):
-    out += f'''      <li><a class="hl" href="{url(ev)}">
-        {img(ev['photos'][0], '(max-width:768px) 160vw, ' + ('980px' if n == 0 else '480px'))}
+    photo(ev['photos'][0]); out += f'''      <li style="{glow(ev['photos'][0])}"><a class="hl" href="{url(ev)}">
+        {img(ev['photos'][0], '(max-width:768px) 80vw, ' + ('980px' if n == 0 else '480px'))}
         <div class="hl-text"><p class="hl-type">{SINGLE[ev['types'][0]]}</p><h3>{e(ev['title'])}</h3><p class="hl-where">{e(ev['venue'])}, {when(ev)}</p>{GO}</div>
       </a></li>
 '''

@@ -78,6 +78,8 @@ document.querySelectorAll('.cta-btn').forEach(b => {
   function draw(y) {
     const more = y.querySelector('.see-all'), open = more.getAttribute('aria-expanded') === 'true'; let n = 0;
     y.querySelectorAll('li').forEach(li => { const fits = !type || li.dataset.types.split(' ').includes(type); if (fits) n++; li.hidden = !fits || (!open && n > FIRST); });
+    const seen = [...y.querySelectorAll('li:not([hidden])')];          // phones: one wide box, then two side by side, and never half a row
+    seen.forEach((li, i) => li.classList.toggle('wide', i % 3 === 0 || (i % 3 === 1 && i === seen.length - 1)));
     y.hidden = !n; more.hidden = n <= FIRST; y.classList.add('ready');
     more.querySelector('span').textContent = open ? 'Show fewer' : 'See all ' + more.dataset.year + ' ' + (type ? buttons.find(b => b.dataset.type === type).textContent.toLowerCase() : 'events');
   }
@@ -95,36 +97,23 @@ document.querySelectorAll('.cta-btn').forEach(b => {
   pick(''); addEventListener('hashchange', fromLink); fromLink();
 })();
 
-/* ── HIGHLIGHTS ON PHONES: "hl-swipe" (side by side) or "hl-scroll" (one photo in place, changed by scrolling).
-   Laptops, and phones set to reduce motion, keep the plain layout ── */
+/* ── HIGHLIGHTS ON PHONES: swipe sideways. The photo in the middle faces you, the ones beside it turn away,
+   and the light behind changes to its colours. Laptops keep the plain layout ── */
 (function() {
   const box = document.getElementById('highlights'); if (!box) return;
-  const grid = box.querySelector('.hl-grid'), items = [...grid.children], phone = matchMedia('(max-width:768px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const run = document.createElement('div'), pin = document.createElement('div'), steps = document.createElement('div'), beam = document.createElement('div');
-  run.className = 'hl-run'; pin.className = 'hl-pin'; steps.className = 'hl-steps'; beam.className = 'hl-beam';
-  steps.innerHTML = '<i></i>'.repeat(items.length); steps.setAttribute('aria-hidden', 'true'); beam.setAttribute('aria-hidden', 'true');
-  grid.before(run); run.append(pin); pin.append(grid, steps);
-  const cut = x => Math.min(1, Math.max(0, x)), soft = x => { x = cut(x); return x * x * (3 - 2 * x); }, put = (el, k, v) => el.style.setProperty(k, v.toFixed(3));
-  let mode = '', waiting = false;
+  const grid = box.querySelector('.hl-grid'), items = [...grid.children], phone = matchMedia('(max-width:768px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = document.createElement('div'), steps = document.createElement('div'), glow = document.createElement('div');
+  run.className = 'hl-run'; steps.className = 'hl-steps'; glow.className = 'hl-glow';
+  steps.innerHTML = glow.innerHTML = '<i></i>'.repeat(items.length); steps.setAttribute('aria-hidden', 'true'); glow.setAttribute('aria-hidden', 'true');
+  items.forEach((li, i) => glow.children[i].style.cssText = li.style.cssText);
+  grid.before(run); run.append(glow, grid, steps);
+  const cut = x => Math.min(1, Math.max(0, x)), put = (el, k, v) => el.style.setProperty(k, v.toFixed(3)); let waiting = false;
   function draw() {
-    waiting = false;
-    if (mode === 'swipe') {
-      const mid = grid.scrollLeft + grid.clientWidth / 2, first = items[0].offsetLeft + items[0].offsetWidth / 2, gap = items[1].offsetLeft - items[0].offsetLeft, at = (mid - first) / gap;
-      items.forEach((li, i) => { const d = Math.max(-1, Math.min(1, i - at)); put(li, '--d', d); put(li, '--a', Math.abs(d)); put(steps.children[i], '--f', cut(at - i + 1)); });
-    } else if (mode === 'scroll') {
-      const step = (run.offsetHeight - pin.offsetHeight) / (items.length - .6), at = cut((74 - run.getBoundingClientRect().top) / (run.offsetHeight - pin.offsetHeight)) * (run.offsetHeight - pin.offsetHeight) / step;
-      let now = 0, wipe = 0;                                    // each photo holds for a moment, then the next is swept in
-      items.forEach((li, i) => { const r = i ? soft((at - i + 1 - .42) / .55) : 1; put(li, '--w', r * 126); if (i && r > 0 && r < 1) wipe = r; if (r > .5) now = i; });
-      items.forEach((li, i) => { const r = i ? soft((at - i + 1 - .42) / .55) : 1, next = i < items.length - 1 ? soft((at - i - .42) / .55) : 0; put(li, '--t', Math.min(cut((r - .55) / .4), cut((.45 - next) / .4))); li.classList.toggle('now', i === now); put(steps.children[i], '--f', i < now ? 1 : i === now ? cut(at - i + .58) : 0); });
-      put(beam, '--w', wipe * 126); put(beam, '--o', wipe ? Math.min(1, wipe * 6, (1 - wipe) * 6) : 0);
-    }
+    waiting = false; if (!phone.matches) return;
+    const at = grid.scrollLeft / (items[1].offsetLeft - items[0].offsetLeft);
+    items.forEach((li, i) => { const d = Math.max(-1, Math.min(1, i - at)); put(li, '--d', calm ? 0 : d); put(li, '--a', calm ? 0 : Math.abs(d)); put(glow.children[i], '--g', 1 - Math.abs(d)); put(steps.children[i], '--f', cut(at - i + 1)); });
   }
-  const ask = () => { if (!waiting && mode) { waiting = true; requestAnimationFrame(draw); } };
-  function start() {
-    mode = phone.matches && !calm.matches ? (box.classList.contains('hl-scroll') ? 'scroll' : box.classList.contains('hl-swipe') ? 'swipe' : '') : '';
-    box.classList.toggle('live', !!mode); if (mode === 'scroll') grid.append(beam); else beam.remove(); ask();
-  }
-  window.EffettiHighlights = start;
-  grid.addEventListener('scroll', ask, { passive:true }); addEventListener('scroll', () => { if (mode === 'scroll') ask(); }, { passive:true }); addEventListener('resize', ask);
-  phone.addEventListener('change', start); start();
+  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
+  const start = () => { box.classList.toggle('live', phone.matches); ask(); };
+  grid.addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); phone.addEventListener('change', start); start();
 })();
