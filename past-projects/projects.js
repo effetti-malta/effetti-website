@@ -107,13 +107,34 @@ document.querySelectorAll('.cta-btn').forEach(b => {
   steps.innerHTML = glow.innerHTML = '<i></i>'.repeat(items.length); steps.setAttribute('aria-hidden', 'true'); glow.setAttribute('aria-hidden', 'true');
   items.forEach((li, i) => glow.children[i].style.cssText = li.style.cssText);
   grid.before(run); run.append(glow, grid, steps);
+  const hint = document.createElement('span'); hint.className = 'hl-swipe'; hint.setAttribute('aria-hidden', 'true'); hint.innerHTML = 'Swipe<i></i>'; items[0].querySelector('.hl-text').append(hint);
+  let peek = 0;                             // 0 to 1: how far the strip leans towards the next photo while it invites a swipe
   const cut = x => Math.min(1, Math.max(0, x)), put = (el, k, v) => el.style.setProperty(k, v.toFixed(3)); let waiting = false;
   function draw() {
     waiting = false; if (!phone.matches) return;
-    const at = grid.scrollLeft / (items[1].offsetLeft - items[0].offsetLeft);
+    const step = items[1].offsetLeft - items[0].offsetLeft, at = grid.scrollLeft / step + peek; grid.style.setProperty('--n', (peek * step).toFixed(1));
     items.forEach((li, i) => { const d = Math.max(-1, Math.min(1, i - at)); put(li, '--d', calm ? 0 : d); put(li, '--a', calm ? 0 : Math.abs(d)); put(glow.children[i], '--g', 1 - Math.abs(d)); put(steps.children[i], '--f', cut(at - i + 1)); });
   }
   const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
   const start = () => { box.classList.toggle('live', phone.matches); ask(); };
   grid.addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); phone.addEventListener('change', start); start();
+
+  /* An invitation to swipe: once the highlights are in view and nobody has swiped, the strip leans over to show the next photo and settles back.
+     Three times at most, and never again after the first swipe or touch on the strip */
+  let left = 3, timer = 0, frame = 0, seen = false, done = false;
+  const later = ms => { clearTimeout(timer); if (!done && seen && left) timer = setTimeout(lean, ms); };
+  const rest = () => { cancelAnimationFrame(frame); if (peek) { const from = peek, t0 = performance.now(); (function back(now) { const p = Math.min(1, Math.max(0, (now - t0) / 180)); peek = from * (1 - p); draw(); if (p < 1) frame = requestAnimationFrame(back); })(t0); } };
+  const stop = () => { if (done) return; done = true; clearTimeout(timer); run.classList.remove('invite'); rest(); };
+  const ease = x => x * x * (3 - 2 * x);
+  function lean() {
+    if (done || !phone.matches || document.hidden) return; left--; let t0 = 0;
+    (function go(now) { if (!t0) t0 = now; const t = (now - t0) / 1000;      // out in .7 s, a short stop, back in .8 s
+      peek = .22 * (t < .7 ? ease(t / .7) : t < .95 ? 1 : 1 - ease(Math.min(1, (t - .95) / .8))); draw();
+      if (t < 1.75) frame = requestAnimationFrame(go); else { peek = 0; draw(); later(4200); } })(performance.now());
+  }
+  if (phone.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; if (done) return; run.classList.toggle('invite', seen); if (seen) { if (!calm) later(1100); } else { clearTimeout(timer); rest(); } }, { threshold:.6 }).observe(items[0].querySelector('.hl'));
+    grid.addEventListener('scroll', () => { if (grid.scrollLeft > 12) stop(); }, { passive:true });
+    grid.addEventListener('touchstart', () => { clearTimeout(timer); rest(); later(6000); }, { passive:true });
+  }
 })();

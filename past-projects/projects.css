@@ -293,7 +293,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (hover:hover) { .ev:hover { background:rgba(123,179,216,.13); border-color:var(--coral); transform:translateY(-3px); } .ev:hover .go svg, .hl:hover .go svg { transform:translateX(5px); } }
 .hl .go { margin-top:.55rem; }
 @media (min-width:769px) { .hl .go { display:none; } }
-.hl-steps { display:none; }
+.hl-steps, .hl-swipe { display:none; }
 
 /* ── EVENT PAGE ── */
 .event { padding-top:calc(96px + 2.2rem); }
@@ -370,11 +370,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   .hl-glow { opacity:.42; }
   .live .hl-grid { display:flex; margin:1.5rem -1.5rem 0; padding:6px 10vw 0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
   .live .hl-grid::-webkit-scrollbar { display:none; }
+  .live .hl-grid li { transform:translateX(calc(var(--n,0) * -1px)); }
+  /* "Swipe": beside the first event's type, never on the photo. Goes away with the first swipe */
+  .live .hl-swipe { display:flex; align-items:center; gap:9px; position:absolute; right:0; top:1.15rem; color:var(--white); font-size:15px; font-weight:500; line-height:1.3; opacity:0; transition:opacity .5s; }
+  .live .invite .hl-swipe { opacity:1; }
+  .hl-swipe i { position:relative; width:34px; height:1.5px; background:rgba(255,255,255,.28); overflow:hidden; }
+  .hl-swipe i::after { content:''; position:absolute; inset:0; background:var(--coral); transform:translateX(-101%); animation:hlSwipe 2.4s cubic-bezier(.6,0,.2,1) infinite; }
+  .hl-run:not(.invite) .hl-swipe i::after { animation:none; }
+  @keyframes hlSwipe { 45% { transform:none; } 90%,100% { transform:translateX(101%); } }
   .live .hl-grid li, .live .hl-grid li:nth-child(1) { flex:none; width:80vw; aspect-ratio:auto; height:auto; margin:0; scroll-snap-align:center; }
   .live .hl { height:auto; overflow:visible; background:none; }
   .live .hl::after { display:none; }
   .live .hl img { height:auto; aspect-ratio:16/9; box-shadow:0 14px 34px rgba(4,9,24,.6); transition:none; transform:perspective(700px) translateX(calc(var(--d,0) * -10%)) rotateY(calc(var(--d,0) * -24deg)) scale(calc(1 - .1 * var(--a,0))); }
-  .live .hl-text { position:static; padding:1.15rem 0 0; opacity:calc(1 - 1.5 * var(--a,0)); }
+  .live .hl-text { position:relative; padding:1.15rem 0 0; opacity:calc(1 - 1.5 * var(--a,0)); }
   .live .hl h3, .live .hl-grid li:nth-child(1) h3 { font-size:27px; }
   .live .hl-steps { display:flex; gap:6px; margin-top:1.2rem; }
   .hl-steps i { position:relative; flex:1; height:3px; background:rgba(255,255,255,.2); overflow:hidden; }

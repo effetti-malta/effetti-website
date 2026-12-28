@@ -22,7 +22,7 @@ function EffettiGear(section, canvas) {
     smooth(a, b, x) { x = FX.clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); },
     // where the words sit, in canvas pixels, so the scene can be built around them
     words(section, what = '.hero-tagline,.hero-sub,.hero-cta') {
-      const s = section.getBoundingClientRect(); let l = 1e9, r = 0, t = 1e9, b = 0;
+      const s = section.getBoundingClientRect(); let l = 1e9, r = -1e9, t = 1e9, b = -1e9;   /* not 0: when scrolled past, these are all negative */
       for (const e of section.querySelectorAll(what)) {
         const boxes = []; if (e.classList.contains('hero-cta')) boxes.push(e.getBoundingClientRect());
         else { const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (walk.nextNode()) { const g = document.createRange(); g.selectNodeContents(walk.currentNode); boxes.push(...g.getClientRects()); } }
