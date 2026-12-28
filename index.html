@@ -235,19 +235,34 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
       line-height:1.8;
       opacity:0; animation:fadeUp .9s ease .55s both;
     }
-    .hero-cta {
-      display:inline-flex; align-items:center; gap:10px;
-      padding:14px 38px;
-      border:1px solid var(--coral);
-      color:var(--white); text-decoration:none;
-      font-size:12px; font-weight:500;
-      letter-spacing:.2em; text-transform:uppercase;
-      transition:background .3s, color .3s;
-      opacity:0; animation:fadeUp .9s ease .75s both;
+    /* "Get in touch" (top of page and near the end): a dark button that light passes over, like the moving heads beside it.
+       On a laptop the light follows the mouse (script: SPOTLIGHT BUTTON). home/gear.js measures .hero-cta, so keep that class. */
+    .hero-cta, .cta-btn {
+      --x:50%; position:relative; overflow:hidden;
+      display:inline-flex; align-items:center; justify-content:center; gap:12px;
+      height:51px; padding:0 37px;
+      background:rgba(232,116,122,.42); color:var(--white); text-decoration:none;
+      font-size:13.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; white-space:nowrap;
+      -webkit-tap-highlight-color:transparent;
     }
-    .hero-cta:hover { background:var(--coral); }
-    .hero-cta svg { width:16px; height:16px; transition:transform .3s; }
-    .hero-cta:hover svg { transform:translateX(4px); }
+    .hero-cta { opacity:0; animation:fadeUp .9s ease .75s both; }
+    .spot-edge, .spot-pool { position:absolute; overflow:hidden; pointer-events:none; }
+    .spot-edge { inset:0; }
+    .spot-pool { inset:1.5px; background:#0b1632; transition:background .35s; }
+    .spot-edge::before, .spot-pool::before { content:''; position:absolute; inset:0; animation:spotPass 7s ease-in-out infinite; }
+    .spot-edge::before { background:radial-gradient(ellipse 34% 130% at 50% 50%, #fff 0, var(--coral-soft) 45%, transparent 100%); }
+    .spot-pool::before { background:radial-gradient(ellipse 40% 130% at 50% 100%, rgba(232,116,122,.62), rgba(232,116,122,.2) 50%, transparent 100%); }
+    @keyframes spotPass { 0%,100% { transform:translateX(-46%); } 50% { transform:translateX(46%); } }
+    .spot-on .spot-edge::before, .spot-on .spot-pool::before { animation:none; transform:translateX(calc(var(--x) - 50%)); }
+    .spot-text { position:relative; }
+    .hero-cta svg, .cta-btn svg { position:relative; width:17px; height:17px; flex:none; transition:transform .3s; }
+    .hero-cta:active .spot-pool, .cta-btn:active .spot-pool { background:#5a3350; }
+    .hero-cta:focus-visible, .cta-btn:focus-visible { outline:2px solid var(--white); outline-offset:4px; }
+    @media (hover:hover) {
+      .hero-cta:hover .spot-pool, .cta-btn:hover .spot-pool { background:#5a3350; }
+      .hero-cta:hover svg, .cta-btn:hover svg { transform:translateX(5px); }
+    }
+    @media (prefers-reduced-motion:reduce) { .spot-edge::before, .spot-pool::before { animation:none; } }
     /* SHARED SECTION */
     section { padding:7rem 4rem; }
     .section-label {
@@ -530,15 +545,6 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
     .cta-strip-inner { max-width:700px; margin:0 auto; }
     .cta-title { font-size:clamp(28px,5vw,52px); font-weight:700; margin-bottom:1rem; line-height:1.1; }
     .cta-sub { font-size:15px; font-weight:300; color:var(--soft); margin-bottom:2.5rem; line-height:1.7; }
-    .cta-btn {
-      display:inline-flex; align-items:center; gap:10px;
-      padding:16px 44px; background:var(--coral); color:var(--white);
-      text-decoration:none; font-size:12px; font-weight:500;
-      letter-spacing:.2em; text-transform:uppercase;
-      transition:background .3s,transform .2s;
-    }
-    .cta-btn:hover { background:var(--coral-soft); transform:translateY(-2px); }
-    .cta-btn svg { width:16px; height:16px; }
 
     /* FOOTER */
     footer {
@@ -767,7 +773,8 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
     </h1>
     <p class="hero-sub">Professional audio visual services for events across Malta, planned with precision and powered by industry-leading equipment.</p>
     <a href="/contact/" class="hero-cta">
-      Get in touch
+      <span class="spot-edge"></span><span class="spot-pool"></span>
+      <span class="spot-text">Get in touch</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
@@ -970,10 +977,11 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
     <p class="section-label reveal">Let's work together</p>
     <h2 class="cta-title reveal reveal-delay-1">Have an event <span style="color:var(--coral);">in mind?</span></h2>
     <p class="cta-sub reveal reveal-delay-2">Tell us about your event and we will put together the right AV setup for it.</p>
-    <a href="/contact/" class="cta-btn reveal reveal-delay-3">
-      Get in touch
+    <div class="reveal reveal-delay-3"><a href="/contact/" class="cta-btn">
+      <span class="spot-edge"></span><span class="spot-pool"></span>
+      <span class="spot-text">Get in touch</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
+    </a></div>
   </div>
 </section>
 
@@ -1035,6 +1043,13 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
   document.querySelectorAll('a,button').forEach(el=>{
     el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='52px';ring.style.height='52px';});
     el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
+  });
+
+  // SPOTLIGHT BUTTON: the light follows the mouse
+  document.querySelectorAll('.hero-cta, .cta-btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const r=b.getBoundingClientRect(); b.classList.add('spot-on'); b.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%'); });
+    b.addEventListener('pointerleave',()=>b.classList.remove('spot-on'));
+    b.addEventListener('mouseenter',()=>{cursor.style.width=cursor.style.height='0px';});   // keep the dot off the words, the ring stays
   });
 
   // NAV SCROLL
