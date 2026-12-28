@@ -1,0 +1,524 @@
+{
+  "highlights": [
+    "raided-halloween-bmx-warehouse-2026",
+    "archoholics-fort-manoel-2026",
+    "wedding-casino-maltese-valletta-2026",
+    "levis-the-point-2026",
+    "balluta-feast-after-party-2026",
+    "ballo-di-signori-eden-lodge-2025"
+  ],
+  "types": [
+    "Weddings",
+    "Parties",
+    "Corporate",
+    "Public events"
+  ],
+  "events": [
+    {
+      "slug": "wedding-casino-maltese-valletta-2026",
+      "title": "Private Wedding - Casino Maltese",
+      "page_title": "Wedding Lighting at Casino Maltese, Valletta",
+      "month": "2026-12",
+      "venue": "Casino Maltese, Valletta",
+      "client": "Private",
+      "types": [
+        "Weddings"
+      ],
+      "services": [
+        "Lighting",
+        "Staging & Trussing"
+      ],
+      "story": "Lighting and trussing for a wedding after-party at Casino Maltese in Valletta. Moving heads on truss towers either side of the room sent beams past the chandeliers, while washes of blue and purple changed the whole feel of the venue and got the crowd moving.",
+      "photos": [
+        {
+          "file": "wedding-casino-maltese-valletta-2026.webp",
+          "alt": "Wedding guests under a chandelier at Casino Maltese in Valletta, with blue moving head beams from two truss towers"
+        }
+      ],
+      "supplied": "Lighting and trussing"
+    },
+    {
+      "slug": "archoholics-fort-manoel-2026",
+      "title": "Archoholics - Fort Manoel",
+      "page_title": "Archoholics at Fort Manoel: Techno in the Vaults",
+      "month": "2026-11",
+      "venue": "Fort Manoel, Gżira",
+      "client": "SACES",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects"
+      ],
+      "story": "SACES brought Archoholics into the 300-year-old vaults of Fort Manoel for a night of techno, and we delivered the full setup: generator, power distribution, trussing, lighting, DJ equipment and a sound system built for heavy bass. We designed the lights around the stonework, picking out every arch and cutting beams through the haze.",
+      "photos": [
+        {
+          "file": "archoholics-fort-manoel-2026.webp",
+          "alt": "Two white moving head beams crossing over the crowd in the stone vaults of Fort Manoel, seen from behind the DJ"
+        }
+      ]
+    },
+    {
+      "slug": "raided-halloween-bmx-warehouse-2026",
+      "title": "Raided - Halloween Edition",
+      "page_title": "Raided Halloween 2026 at BMX Warehouse, Pembroke",
+      "month": "2026-10",
+      "venue": "BMX Warehouse, Pembroke",
+      "client": "Raided",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects"
+      ],
+      "story": "Our biggest setup to date. Raided's Halloween edition brought around 1,500 people to the BMX Warehouse in Pembroke, and we supplied the full production: sound, lighting, effects, staging, trussing, DJ equipment and power distribution. Moving heads and red washes filled the warehouse from wall to wall.",
+      "photos": [
+        {
+          "file": "raided-halloween-bmx-warehouse-2026.webp",
+          "alt": "Moving head beams and red lights over a packed crowd at Raided's Halloween party in the BMX Warehouse, Pembroke"
+        }
+      ]
+    },
+    {
+      "slug": "frat-open-bar-tal-logga-2026",
+      "title": "Frat - Open Bar Party",
+      "page_title": "Frat Open Bar Party at Tal-Logga Farmhouse, Siġġiewi",
+      "month": "2026-10",
+      "venue": "Tal-Logga Farmhouse, Siġġiewi",
+      "client": "ELSA Malta",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing"
+      ],
+      "story": "ELSA Malta brought us back for another Frat, this time outdoors at Tal-Logga Farmhouse in Siġġiewi. We handled the full setup: staging, trussing, sound, DJ equipment, lighting and power distribution, with moving heads and LED bars around the DJ and red and blue light across the grounds.",
+      "photos": [
+        {
+          "file": "frat-open-bar-tal-logga-2026.webp",
+          "alt": "Open-air crowd at Frat in Siġġiewi with red stage lights and a red-lit stone arch"
+        }
+      ]
+    },
+    {
+      "slug": "shutdown-bibis-valletta-2026",
+      "title": "Shutdown - Teen Party",
+      "page_title": "Shutdown Teen Party at Bibis, Valletta",
+      "month": "2026-08",
+      "venue": "Bibis, Valletta",
+      "client": "Shutdown",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing"
+      ],
+      "story": "A full setup for Shutdown's teen party inside Bibis in Valletta. We supplied speakers and subwoofers, a DJ setup, and lights on a truss behind the DJ, with uplighters washing the stone arches in green, amber and pink.",
+      "photos": [
+        {
+          "file": "shutdown-bibis-valletta-2026.webp",
+          "alt": "DJ booth, speakers, subwoofers and lighting truss at Bibis in Valletta, with stone arches lit green, amber and pink"
+        }
+      ]
+    },
+    {
+      "slug": "balluta-feast-after-party-2026",
+      "title": "Balluta Feast - After-Party",
+      "page_title": "Balluta Feast After-Party 2026, St Julian's",
+      "month": "2026-07",
+      "venue": "Balluta, St Julian's",
+      "client": "Balluta Feast",
+      "types": [
+        "Public events"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "The first after-party ever held for the Balluta feast, out in the open air under the festa banners. We supplied the lighting, sound and DJ equipment, with speakers and LED light bars on either side of the DJ to bring music and colour to the whole crowd.",
+      "photos": [
+        {
+          "file": "balluta-feast-after-party-2026.webp",
+          "alt": "Crowd at the outdoor Balluta feast after-party with blue lights beside the DJ, festoon lights and festa banners"
+        }
+      ]
+    },
+    {
+      "slug": "aquoholics-boat-party-2026",
+      "title": "Aquoholics - Boat Party",
+      "page_title": "Aquoholics Boat Party 2026",
+      "month": "2026-07",
+      "venue": "At Sea, Malta",
+      "client": "SACES",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "After Archoholics at Liquid Club, SACES had us back for Aquoholics, their summer boat party. We handled the lighting, sound, DJ equipment and power distribution on board, turning the covered deck into a full dance floor at sea.",
+      "photos": [
+        {
+          "file": "aquoholics-boat-party-2026.webp",
+          "alt": "DJ playing on Pioneer DJ players to a full dance floor on a boat, under red and purple lighting"
+        }
+      ]
+    },
+    {
+      "slug": "wedding-palazzo-parisio-naxxar-2026",
+      "title": "Private Wedding - After-Party",
+      "page_title": "Wedding After-Party at Palazzo Parisio, Naxxar",
+      "month": "2026-05",
+      "venue": "Palazzo Parisio, Naxxar",
+      "client": "Private",
+      "types": [
+        "Weddings"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.",
+      "photos": [
+        {
+          "file": "wedding-palazzo-parisio-naxxar-2026.webp",
+          "alt": "DJ setup with two speakers, moving heads and amber uplighters in a vaulted stone room at Palazzo Parisio"
+        }
+      ]
+    },
+    {
+      "slug": "frat-spring-break-montekristo-2026",
+      "title": "Frat - Spring Break",
+      "page_title": "Frat Spring Break 2026 at Montekristo",
+      "month": "2026-04",
+      "venue": "Montekristo, Malta",
+      "client": "ELSA Malta",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects"
+      ],
+      "story": "Full-scale setup for ELSA Malta's Frat event at Montekristo. We handled the complete AV setup - lighting, audio, smoke machines, DJ equipment, staging, trussing, and power distribution. A high-energy student event demanding a professional, end-to-end setup.",
+      "photos": [
+        {
+          "file": "frat-spring-break-montekristo-2026.webp",
+          "alt": "Large outdoor crowd facing a lit stage at night at Frat Spring Break, Montekristo"
+        }
+      ]
+    },
+    {
+      "slug": "archives-white-party-surfside-2026",
+      "title": "Archives - White Party",
+      "page_title": "Archives White Party 2026 at Surfside",
+      "month": "2026-04",
+      "venue": "Surfside, Malta",
+      "client": "Archives",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "Summer opening White Party for Archives at Surfside. We provided the full AV package - audio, lighting, and DJ equipment - tailored for an open-air beach venue. A clean, high-impact setup designed to match the energy of a season-opening event.",
+      "photos": [
+        {
+          "file": "archives-white-party-surfside-2026.webp",
+          "alt": "Crowd around the DJ at the Archives White Party at Surfside, with orange and blue lighting"
+        }
+      ]
+    },
+    {
+      "slug": "archoholics-liquid-club-2026",
+      "title": "Archoholics - Liquid Club",
+      "page_title": "Archoholics 2026 at Liquid Club",
+      "month": "2026-04",
+      "venue": "Liquid Club, Malta",
+      "client": "SACES",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Effects"
+      ],
+      "story": "Custom lighting show for SACES's Archoholics event at Liquid Club. The production featured lasers, moving heads, strobes, and FX panels - all programmed and operated to create a visually immersive club experience tailored to the event's identity.",
+      "photos": [
+        {
+          "file": "archoholics-liquid-club-2026.webp",
+          "alt": "Crowd with hands raised under a row of bright stage lights at Archoholics, Liquid Club"
+        }
+      ]
+    },
+    {
+      "slug": "rakii-boiler-room-valletta-2026",
+      "title": "Rakii - Boiler Room Edition",
+      "page_title": "Rakii Boiler Room Edition at Mawest, Valletta",
+      "month": "2026-03",
+      "venue": "Mawest, Valletta",
+      "client": "Rakii",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "Effects"
+      ],
+      "story": "Red-themed atmosphere for Rakii's Boiler Room edition at Mawest in Valletta. The DJ was positioned centrally, with full lighting and audio provision built around that focal point.",
+      "photos": [
+        {
+          "file": "rakii-boiler-room-valletta-2026.webp",
+          "alt": "DJs surrounded by the crowd in a red-lit room at Rakii's Boiler Room edition in Valletta"
+        }
+      ]
+    },
+    {
+      "slug": "levis-the-point-2026",
+      "title": "Levi's Influencer Exclusive",
+      "page_title": "Levi's Store Event at The Point, Malta",
+      "month": "2026-03",
+      "venue": "The Point Malta",
+      "client": "Levi's Malta",
+      "types": [
+        "Corporate"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "Exclusive social event for the Levi's store reopening at The Point. We provided professional lighting, audio, and a premium DJ setup. The lighting was designed to complement and match Levi's visual identity.",
+      "photos": [
+        {
+          "file": "levis-the-point-2026.webp",
+          "alt": "DJ setup and speakers inside the Levi's store at The Point, with blue and red uplighting"
+        },
+        {
+          "file": "levis-the-point-2026-2.webp",
+          "alt": "DJ deck and speakers beside Levi's 501 denim displays at The Point"
+        }
+      ]
+    },
+    {
+      "slug": "raided-wild-west-2026",
+      "title": "Raided - Wild West Edition",
+      "page_title": "Raided Wild West Edition 2026",
+      "month": "2026-03",
+      "venue": "Private Farmhouse",
+      "client": "Raided",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Audio",
+        "Lighting",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects"
+      ],
+      "story": "A full outdoor production running entirely on generator power. We handled everything from power distribution upwards - staging, trussing, a complete PA system, CDJ 3000s, and custom-programmed lighting. Every element of the show, from power to programming, was Effetti.",
+      "photos": [
+        {
+          "file": "raided-wild-west-2026.webp",
+          "alt": "Outdoor DJ stage lit in blue and purple at Raided's Wild West edition"
+        },
+        {
+          "file": "raided-wild-west-2026-2.webp",
+          "alt": "DJ playing on an outdoor stage under red lights at Raided's Wild West edition"
+        }
+      ]
+    },
+    {
+      "slug": "strip-debate-saces-2026",
+      "title": "Strip - Debate hosted by SACES",
+      "page_title": "Strip: Live Debate and Livestream for SACES",
+      "month": "2026-03",
+      "venue": "Malta",
+      "client": "SACES",
+      "types": [
+        "Corporate"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "Live Streaming"
+      ],
+      "story": "AV support and livestreaming for a live debate event. We handled lighting and audio setup alongside a professional livestream broadcast - delivering broadcast-quality results.",
+      "photos": [
+        {
+          "file": "strip-debate-saces-2026.webp",
+          "alt": "Speakers around a table at a live debate in a tapestry-lined hall, with a PA speaker behind them"
+        }
+      ]
+    },
+    {
+      "slug": "sdg-champions-design-cluster-2026",
+      "title": "SDG Champions Event",
+      "page_title": "SDG Champions Event at Design Cluster, Valletta",
+      "month": "2026-03",
+      "venue": "Design Cluster, Valletta",
+      "client": "SDG Champions",
+      "types": [
+        "Corporate"
+      ],
+      "services": [
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "A refined setup for a sustainability-themed event at the Design Cluster in Valletta. DJ and audio equipment was integrated to blend seamlessly with the surrounding artwork and creative space - minimal footprint, maximum impact.",
+      "photos": [
+        {
+          "file": "sdg-champions-design-cluster-2026.webp",
+          "alt": "Two speakers on stands beside a display of paintings at the Design Cluster in Valletta"
+        }
+      ]
+    },
+    {
+      "slug": "ballo-di-signori-eden-lodge-2025",
+      "title": "Ballo di Signori - ASCS × GHSL Christmas Ball",
+      "page_title": "Ballo di Signori 2025: Christmas Ball at Eden Lodge",
+      "month": "2025-12",
+      "venue": "Eden Lodge, Malta",
+      "client": "ASCS × GHSL",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Audio",
+        "Lighting",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects",
+        "Live Bands"
+      ],
+      "story": "An elegant Christmas ball requiring a sophisticated multi-discipline AV setup - staging, trussing, live band configuration, multiple DJ slots, and custom-programmed DMX lighting tailored to a more formal setting. A full-scale production for a prestigious event.",
+      "photos": [
+        {
+          "file": "ballo-di-signori-eden-lodge-2025.webp",
+          "alt": "Guests in front of a stage glowing orange and green at the Ballo di Signori Christmas ball"
+        }
+      ]
+    },
+    {
+      "slug": "raided-halloween-2025",
+      "title": "Raided - Halloween Party",
+      "page_title": "Raided Halloween Party 2025",
+      "month": "2025-10",
+      "venue": "Malta",
+      "client": "Raided",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment",
+        "Staging & Trussing",
+        "Effects"
+      ],
+      "story": "Full production for a Halloween-themed night - custom atmospheric lighting, smoke machines, trussing, and a powerful sound system designed for the occasion. Every element was calibrated to the theme.",
+      "photos": [
+        {
+          "file": "raided-halloween-2025.webp",
+          "alt": "DJ booth in a hall washed in deep red light with an amber beam through the haze"
+        },
+        {
+          "file": "raided-halloween-2025-2.webp",
+          "alt": "Red uplighting on the arches and columns at Raided's 2025 Halloween party"
+        }
+      ]
+    },
+    {
+      "slug": "ascs-boat-party-2025",
+      "title": "ASCS Boat Party",
+      "page_title": "ASCS Boat Party 2025",
+      "month": "2025-08",
+      "venue": "At Sea, Malta",
+      "client": "ASCS Malta",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "Full AV provision for ASCS’s boat party, including speakers, DJ equipment, and lighting configured for an open-air marine environment, with equipment safely secured for operation on the moving boat.",
+      "photos": [
+        {
+          "file": "ascs-boat-party-2025.webp",
+          "alt": "Guests on deck at sunset during the ASCS boat party, with coloured lights around the DJ"
+        }
+      ]
+    },
+    {
+      "slug": "rakii-barracuda-rooftop-2025",
+      "title": "Rakii - Barracuda Rooftop",
+      "page_title": "Rakii at Barracuda Rooftop 2025",
+      "month": "2025-07",
+      "venue": "Barracuda Rooftop, Malta",
+      "client": "Rakii",
+      "types": [
+        "Parties"
+      ],
+      "services": [
+        "Lighting",
+        "Audio",
+        "DJ Equipment"
+      ],
+      "story": "Sunset DJ event on a rooftop venue. We provided the full AV package - lighting, audio, and DJ equipment - for an outdoor experience, coordinating seamless DJ transitions from sunset through to the night.",
+      "photos": [
+        {
+          "file": "rakii-barracuda-rooftop-2025.webp",
+          "alt": "Rooftop DJ setup at dusk with speakers and blue lighting at Barracuda Rooftop"
+        }
+      ]
+    },
+    {
+      "slug": "art-exhibition-ta-qali-2025",
+      "title": "Art Exhibition Opening & Panel Discussion",
+      "page_title": "Art Exhibition Opening and Panel at Ta' Qali",
+      "month": "2025-04",
+      "venue": "Ta' Qali National Park, Malta",
+      "client": "Private",
+      "types": [
+        "Corporate"
+      ],
+      "services": [
+        "Audio"
+      ],
+      "story": "Audio setup for an art exhibition opening and panel discussion at Ta' Qali National Park. Microphones and a clear PA system configured for a cultured audience.",
+      "photos": [
+        {
+          "file": "art-exhibition-ta-qali-2025.webp",
+          "alt": "Speakers on stands beside a panel table and rows of chairs at an art exhibition in Ta' Qali"
+        }
+      ]
+    }
+  ]
+}
