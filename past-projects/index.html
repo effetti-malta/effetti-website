@@ -614,13 +614,16 @@
 
   <!-- ── STATUS BAR ── -->
   <div class="status-bar reveal">
-    <span class="status-text" id="statusText">Showing <span>16</span> events</span>
+    <span class="status-text" id="statusText">Showing <span>19</span> events</span>
   </div>
 
   <!-- ── EVENTS GRID ── -->
   <div class="events-grid" id="eventsGrid">
   <!-- Plain list for search engines / no-JS readers. Hidden when JS runs (JS renders the styled cards). Regenerate when events change. -->
   <div class="static-index">
+    <article><h3>Raided - Halloween Edition</h3><p>October 2026 · BMX Warehouse, Pembroke · Client: Raided</p><p>Our biggest setup to date. Raided's Halloween edition brought around 1,500 people to the BMX Warehouse in Pembroke, and we supplied the full production: sound, lighting, effects, staging, trussing, DJ equipment and power distribution. Moving heads and red washes filled the warehouse from wall to wall.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
+    <article><h3>Frat - Tal-Logga Farmhouse</h3><p>October 2026 · Tal-Logga Farmhouse, Siġġiewi · Client: ELSA Malta</p><p>ELSA Malta brought us back for another Frat, this time outdoors at Tal-Logga Farmhouse in Siġġiewi. A large setup with sound for a packed open-air crowd, moving heads and LED bars around the DJ, and red and blue lighting across the grounds.</p><p>Services: Lighting, Audio</p></article>
+    <article><h3>Shutdown - Teen Party</h3><p>August 2026 · Bibis, Valletta · Client: Shutdown</p><p>A full setup for Shutdown's teen party inside Bibis in Valletta. We supplied speakers and subwoofers, a DJ setup, and lights on a truss behind the DJ, with uplighters washing the stone arches in green, amber and pink.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing</p></article>
     <article><h3>Balluta Feast - After-Party</h3><p>July 2026 · Balluta, St Julian's · Client: Balluta Feast</p><p>The first after-party ever held for the Balluta feast, out in the open air under the festa banners. We supplied the lighting, sound and DJ equipment, with speakers and LED light bars on either side of the DJ to bring music and colour to the whole crowd.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Aquoholics - Boat Party</h3><p>July 2026 · At Sea, Malta · Client: SACES</p><p>After Archoholics at Liquid Club, SACES had us back for Aquoholics, their summer boat party. We handled the lighting, sound, DJ equipment and power distribution on board, turning the covered deck into a full dance floor at sea.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Private Wedding - After-Party</h3><p>May 2026 · Palazzo Parisio, Naxxar · Client: Private</p><p>After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
@@ -691,6 +694,45 @@
 const EVENTS_PER_PAGE = 6;
 
 const events = [
+  {
+    id: "raided-halloween-2026",
+    title: "Raided - Halloween Edition",
+    date: "2026-10-31",
+    displayDate: "October 2026",
+    location: "BMX Warehouse, Pembroke",
+    client: "Raided",
+    tags: ["Lighting", "Audio", "DJ Equipment", "Staging & Trussing", "Effects"],
+    description: "Our biggest setup to date. Raided's Halloween edition brought around 1,500 people to the BMX Warehouse in Pembroke, and we supplied the full production: sound, lighting, effects, staging, trussing, DJ equipment and power distribution. Moving heads and red washes filled the warehouse from wall to wall.",
+    photos: [
+      "/images/past-projects/Raided Halloween 2026.webp"
+    ]
+  },
+  {
+    id: "frat-elsa-october-2026",
+    title: "Frat - Tal-Logga Farmhouse",
+    date: "2026-10-01",
+    displayDate: "October 2026",
+    location: "Tal-Logga Farmhouse, Siġġiewi",
+    client: "ELSA Malta",
+    tags: ["Lighting", "Audio"],
+    description: "ELSA Malta brought us back for another Frat, this time outdoors at Tal-Logga Farmhouse in Siġġiewi. A large setup with sound for a packed open-air crowd, moving heads and LED bars around the DJ, and red and blue lighting across the grounds.",
+    photos: [
+      "/images/past-projects/Frat Tal-Logga 2026.webp"
+    ]
+  },
+  {
+    id: "shutdown-bibis-2026",
+    title: "Shutdown - Teen Party",
+    date: "2026-08-01",
+    displayDate: "August 2026",
+    location: "Bibis, Valletta",
+    client: "Shutdown",
+    tags: ["Lighting", "Audio", "DJ Equipment", "Staging & Trussing"],
+    description: "A full setup for Shutdown's teen party inside Bibis in Valletta. We supplied speakers and subwoofers, a DJ setup, and lights on a truss behind the DJ, with uplighters washing the stone arches in green, amber and pink.",
+    photos: [
+      "/images/past-projects/Shutdown Bibis 2026.webp"
+    ]
+  },
   {
     id: "balluta-feast-2026",
     title: "Balluta Feast - After-Party",
