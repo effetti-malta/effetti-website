@@ -220,10 +220,11 @@ write('404.html', f'''{HEAD}<!-- Built by tools/build_projects.py, so the menu a
 {FOOT}{TAIL}''')
 
 # ---------- homepage: the first four highlights ----------
+# the cards open the Past Projects page, not the single event (Kyle, 28 Dec 2026)
 out = ''
 for n, ev in enumerate(high[:4]):
     s = supplied(ev)
-    out += f'''      <a href="{url(ev)}" class="work-card reveal{f' reveal-delay-{n}' if n else ''}">
+    out += f'''      <a href="/past-projects/" class="work-card reveal{f' reveal-delay-{n}' if n else ''}">
         {img(ev['photos'][0], '(max-width:768px) 100vw, 600px')}
         <div class="work-card-overlay"></div>
         <div class="work-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
