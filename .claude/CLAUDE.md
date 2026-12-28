@@ -42,3 +42,6 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Homepage top section: real 3D gear in near darkness, drawn by `home/gear.js` (Kyle, 28 Dec 2026). Order: moving heads first, then DJ players, then speakers. Keep it calm: the older points of light with clouds and a moving floor were "too much". Bump `?v=` in index.html when that file changes.
 - Phones: keep gaps above and below visuals even and tight; Kyle marks large empty spaces for fixing.
 - About page on phones: text must never slide under a photo and get cut off (Kyle disliked it). Pin photo and words together instead, words in a dark see-through box in front of the photo.
+- Never use em dashes in site text (Kyle, 28 Dec 2026).
+- Past Projects: aim for 3 to 4 events per quarter. Kyle sends a photo, event, venue, month and client. For the 2026 catch-up he said new events can go live without asking, unless a detail is missing. From 2027 he wants this automated.
+- "Get in touch" buttons on the homepage: the Spotlight design, 51px high (Kyle, 28 Dec 2026).
