@@ -380,3 +380,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   .hl-steps i { position:relative; flex:1; height:3px; background:rgba(255,255,255,.2); overflow:hidden; }
   .hl-steps i::after { content:''; position:absolute; inset:0; background:var(--coral); transform:scaleX(var(--f,0)); transform-origin:left; }
 }
+
+/* PAGE NOT FOUND (404.html) */
+.lost { min-height:calc(100vh - 150px); padding-bottom:4rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.lost .cta-btn { margin-top:2rem; }
+.lost-links { display:flex; flex-wrap:wrap; gap:.4rem 1.8rem; margin-top:1.4rem; font-size:17px; }
+.lost-links a { color:var(--blue-light); padding:.5rem 0; }
+.lost-links a:hover { color:var(--white); }

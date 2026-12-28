@@ -486,6 +486,8 @@
     .iti--fullscreen-popup .iti__dropdown-content { background:var(--navy); }
     .field-error { display:none; margin-top:.45rem; font-size:12px; color:var(--coral); }
     .field-error.show { display:block; }
+    .form-group input[aria-invalid="true"], .form-group select[aria-invalid="true"], .form-group textarea[aria-invalid="true"] { border-color:var(--coral); }
+    .form-group input, .form-group select, .form-group textarea { scroll-margin-top:140px; }
 
     .form-submit {
       display:flex; align-items:center; gap:12px;
@@ -907,25 +909,28 @@
     <div class="contact-form-wrap">
       <p class="form-heading">Send us your event details</p>
 
-      <form id="contactForm" action="https://formspree.io/f/xeepveqa" method="POST" novalidate>
+      <form id="contactForm" action="https://formspree.io/f/xeepveqa" method="POST">
         <div class="form-row">
           <div class="form-group">
             <label for="fname">First Name</label>
-            <input type="text" id="fname" name="fname" placeholder="John" required>
+            <input type="text" id="fname" name="fname" placeholder="John" required aria-describedby="fnameError">
             <div class="form-line"></div>
+            <p class="field-error" id="fnameError" role="alert"></p>
           </div>
           <div class="form-group">
             <label for="lname">Last Name</label>
-            <input type="text" id="lname" name="lname" placeholder="Smith" required>
+            <input type="text" id="lname" name="lname" placeholder="Smith" required aria-describedby="lnameError">
             <div class="form-line"></div>
+            <p class="field-error" id="lnameError" role="alert"></p>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required>
+            <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required aria-describedby="emailError">
             <div class="form-line"></div>
+            <p class="field-error" id="emailError" role="alert"></p>
           </div>
           <div class="form-group">
             <label for="phone">Mobile Number</label>
@@ -940,7 +945,7 @@
         <div class="form-row">
           <div class="form-group">
             <label for="event-type">Event Type</label>
-            <select id="event-type" name="event_type" required>
+            <select id="event-type" name="event_type" required aria-describedby="event-typeError">
               <option value="" disabled selected>Select…</option>
               <option>Party</option>
               <option>Corporate Event</option>
@@ -950,18 +955,21 @@
               <option>Other</option>
             </select>
             <div class="form-line"></div>
+            <p class="field-error" id="event-typeError" role="alert"></p>
           </div>
           <div class="form-group">
             <label for="event-date">Approximate Date</label>
-            <input type="date" id="event-date" name="event_date" min="2025-01-01">
+            <input type="date" id="event-date" name="event_date" aria-describedby="event-dateError">
             <div class="form-line"></div>
+            <p class="field-error" id="event-dateError" role="alert"></p>
           </div>
         </div>
 
         <div class="form-group">
           <label for="message">Tell us about your event</label>
-          <textarea id="message" name="message" placeholder="Venue, expected attendance, what kind of setup you have in mind…" required></textarea>
+          <textarea id="message" name="message" placeholder="Venue, expected attendance, what kind of setup you have in mind…" required aria-describedby="messageError"></textarea>
           <div class="form-line"></div>
+          <p class="field-error" id="messageError" role="alert"></p>
         </div>
 
         <input type="hidden" name="_subject" value="Event Enquiry - Effetti Malta">
@@ -993,7 +1001,8 @@
       onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
     <span class="footer-logo-text" style="display:none">Effetti<span>.</span></span>
   </a>
-  <p class="footer-copy">© 2026 Effetti Malta. All rights reserved.</p>
+  <p class="footer-copy">© <span id="year">2026</span> Effetti Malta. All rights reserved.</p>
+  <script>document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear()); /* updates by itself every 1 January */</script>
   <div class="footer-links">
     <a href="https://www.instagram.com/effetti.mt/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1088,48 +1097,48 @@
     return 'Please enter a valid mobile number' + where + '.';
   }
 
-  // Clear the message as soon as the number becomes valid; re-check when leaving the field
-  const phoneErrorEl = document.getElementById('phoneError');
-  phoneInput.addEventListener('input', () => {
-    if (isValidMobile()) phoneErrorEl.classList.remove('show');
-  });
-  phoneInput.addEventListener('blur', () => {
-    if (iti && phoneInput.value.trim() && !isValidMobile()) {
-      phoneErrorEl.textContent = phoneMessage();
-      phoneErrorEl.classList.add('show');
-    }
-  });
-  phoneInput.addEventListener('countrychange', () => phoneErrorEl.classList.remove('show'));
+  /* ── FORM CHECKS: every box says what is wrong with it, right under the box ── */
+  const contactForm = document.getElementById('contactForm');
+  contactForm.noValidate = true;                               // our own messages replace the browser's
+  const field = id => document.getElementById(id), text = id => field(id).value.trim();
+  const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  field('event-date').min = today;
+
+  function phoneOk() {                                         // if the country picker could not load, fall back to a basic check
+    return iti ? isValidMobile() : text('phone').replace(/\D/g, '').length >= 8;
+  }
+  const checks = {                                             // in the order they appear on the page; '' means the box is fine
+    'fname':      () => text('fname') ? '' : 'Please add your first name.',
+    'lname':      () => text('lname') ? '' : 'Please add your last name.',
+    'email':      () => !text('email') ? 'Please add your email so we can reply.' : /^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)*\.[^\s@,;.]{2,}$/.test(text('email')) ? '' : 'That email does not look right. Please check it.',
+    'phone':      () => phoneOk() ? '' : phoneMessage(),
+    'event-type': () => field('event-type').value ? '' : 'Please choose the type of event.',
+    'event-date': () => field('event-date').validity.badInput ? 'Please enter the full date, or leave it empty.' : field('event-date').value && field('event-date').value < today ? 'That date has passed. Please choose a future date.' : '',
+    'message':    () => text('message') ? '' : 'Please tell us a little about your event.',
+  };
+  function check(id, quiet) {                                  // quiet: only take a message away, never add one
+    const msg = checks[id](), box = field(id + 'Error');
+    if (msg && quiet) return msg;
+    box.textContent = msg; box.classList.toggle('show', !!msg);
+    if (msg) field(id).setAttribute('aria-invalid', 'true'); else field(id).removeAttribute('aria-invalid');
+    return msg;
+  }
+  for (const id in checks) {
+    const f = field(id);
+    f.addEventListener('input', () => check(id, true));        // the message goes as soon as the box is right
+    f.addEventListener('change', () => check(id, !f.value));   // a mistake shows on leaving the box; an empty box only after pressing Send
+  }
+  phoneInput.addEventListener('blur', () => { if (phoneInput.value.trim()) check('phone'); });
+  phoneInput.addEventListener('countrychange', () => check('phone', true));
 
   /* ── FORM SUBMIT ── */
-  document.getElementById('contactForm').addEventListener('submit', function(e) {
+  contactForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    const fname   = document.getElementById('fname').value.trim();
-    const email   = document.getElementById('email').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const phoneError = document.getElementById('phoneError');
-    let phoneValid = false;
-    if (!iti) {
-      // Library failed to load (e.g. blocked CDN): fall back to a basic check
-      const raw = document.getElementById('phone').value.trim();
-      phoneValid = raw.replace(/\D/g, '').length >= 8;
-      document.getElementById('phoneFull').value = raw;
-    } else if (isValidMobile()) {
-      phoneValid = true;
-      document.getElementById('phoneFull').value = iti.getNumber();             // e.g. +35679123456
-      const c = iti.getSelectedCountry();
-      document.getElementById('phoneCountry').value = c && c.name ? c.name : '';
-    }
-    if (!phoneValid) {
-      phoneError.textContent = phoneMessage();
-      phoneError.classList.add('show');
-    } else {
-      phoneError.classList.remove('show');
-    }
-    if (!fname || !email || !message || !phoneValid) {
-      if (!phoneValid && fname && email) document.getElementById('phone').focus();
-      return;
-    }
+    const wrong = Object.keys(checks).filter(id => check(id));
+    if (wrong.length) { field(wrong[0]).focus(); return; }     // take the visitor to the first box that needs fixing
+    field('phoneFull').value = iti ? iti.getNumber() : text('phone');             // e.g. +35679123456
+    const country = iti && iti.getSelectedCountry();
+    field('phoneCountry').value = country && country.name ? country.name : '';
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.disabled = true;
     submitBtn.querySelector('span').textContent = 'Sending…';

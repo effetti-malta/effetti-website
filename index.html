@@ -964,7 +964,8 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
       onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
     <span class="footer-logo-text" style="display:none">Effetti<span>.</span></span>
   </a>
-  <p class="footer-copy">© 2026 Effetti Malta. All rights reserved.</p>
+  <p class="footer-copy">© <span id="year">2026</span> Effetti Malta. All rights reserved.</p>
+  <script>document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear()); /* updates by itself every 1 January */</script>
   <div class="footer-links">
     <a href="https://www.instagram.com/effetti.mt/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
