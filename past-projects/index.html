@@ -614,13 +614,14 @@
 
   <!-- ── STATUS BAR ── -->
   <div class="status-bar reveal">
-    <span class="status-text" id="statusText">Showing <span>13</span> events</span>
+    <span class="status-text" id="statusText">Showing <span>14</span> events</span>
   </div>
 
   <!-- ── EVENTS GRID ── -->
   <div class="events-grid" id="eventsGrid">
   <!-- Plain list for search engines / no-JS readers. Hidden when JS runs (JS renders the styled cards). Regenerate when events change. -->
   <div class="static-index">
+    <article><h3>Private Wedding - After-Party</h3><p>May 2026 · Palazzo Parisio, Malta · Client: Private</p><p>After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Frat - Spring Break</h3><p>April 2026 · Montekristo, Malta · Client: ELSA Malta</p><p>Full-scale setup for ELSA Malta's Frat event at Montekristo. We handled the complete AV setup - lighting, audio, smoke machines, DJ equipment, staging, trussing, and power distribution. A high-energy student event demanding a professional, end-to-end setup.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
     <article><h3>Archives - White Party</h3><p>April 2026 · Surfside, Malta · Client: Archives</p><p>Summer opening White Party for Archives at Surfside. We provided the full AV package - audio, lighting, and DJ equipment - tailored for an open-air beach venue. A clean, high-impact setup designed to match the energy of a season-opening event.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Archoholics - Liquid Club</h3><p>April 2026 · Liquid Club, Malta · Client: SACES</p><p>Custom lighting show for SACES's Archoholics event at Liquid Club. The production featured lasers, moving heads, strobes, and FX panels - all programmed and operated to create a visually immersive club experience tailored to the event's identity.</p><p>Services: Lighting, Effects</p></article>
@@ -688,6 +689,19 @@
 const EVENTS_PER_PAGE = 6;
 
 const events = [
+  {
+    id: "private-wedding-palazzo-parisio-2026",
+    title: "Private Wedding - After-Party",
+    date: "2026-05-01",
+    displayDate: "May 2026",
+    location: "Palazzo Parisio, Malta",
+    client: "Private",
+    tags: ["Lighting", "Audio", "DJ Equipment"],
+    description: "After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.",
+    photos: [
+      "/images/past-projects/Private Wedding Palazzo Parisio 2026.webp"
+    ]
+  },
   {
     id: "frat-elsa-2026",
     title: "Frat - Spring Break",
