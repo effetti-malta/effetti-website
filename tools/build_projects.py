@@ -58,23 +58,17 @@ def img(p, sizes, lazy=True, alt=None):
     return (f'<img src="{f}{p["file"]}" srcset="{f}small/{p["file"]} {p["sw"]}w, {f}{p["file"]} {p["w"]}w" sizes="{sizes}" width="{p["w"]}" height="{p["h"]}" '
             f'alt="{e(p["alt"] if alt is None else alt)}" ' + ('loading="lazy" decoding="async">' if lazy else 'fetchpriority="high">'))
 
-PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'
-WHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>'
-def card(ev, level, full=False):
-    types = ' '.join(tid(t) for t in ev['types']); top = extra = ''
-    if full:                                                    # picture, then date, title, venue, client, services and text
-        tags = [x.capitalize() for x in ev['supplied'].split(' and ')] if ev.get('supplied') else ev['services']
-        top = f'<p class="ev-date">{when(ev)}</p>'
-        extra = (f'<p class="ev-info"><span>{PIN}{e(ev["venue"])}</span><span>{WHO}{e(ev["client"])}</span></p>'
-                 f'<p class="ev-tags">{"".join(f"<span>{e(t)}</span>" for t in tags)}</p><p class="ev-text">{e(ev["story"])}</p>')
+GO = '<span class="go">See event <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>'
+def card(ev, level):
+    types = ' '.join(tid(t) for t in ev['types'])
     return f'''        <li data-types="{types}"><a class="ev" href="{url(ev)}">
-          {img(ev['photos'][0], '(max-width:768px) 100vw, 360px' if full else '(max-width:768px) 124px, 350px')}
-          <div class="ev-body">{top}<{level} class="ev-title">{e(ev['title'])}</{level}><p class="ev-where">{e(ev['venue'])}<br>{when(ev)}</p>{extra}</div>
+          {img(ev['photos'][0], '(max-width:768px) 124px, 350px')}
+          <div class="ev-body"><{level} class="ev-title">{e(ev['title'])}</{level}><p class="ev-where">{e(ev['venue'])}<br>{when(ev)}</p>{GO}</div>
         </a></li>
 '''
 
 # ---------- list page ----------
-out = '''  <section class="wrap highlights" aria-labelledby="hl">
+out = '''  <section class="wrap highlights" id="highlights" aria-labelledby="hl">
     <h2 class="h2" id="hl">Highlights</h2>
     <p class="lead">Six of our best setups across Malta, from a warehouse party for 1,500 people to a wedding in Valletta.</p>
     <ol class="hl-grid">
@@ -82,13 +76,13 @@ out = '''  <section class="wrap highlights" aria-labelledby="hl">
 for n, ev in enumerate(high):
     out += f'''      <li><a class="hl" href="{url(ev)}">
         {img(ev['photos'][0], '(max-width:768px) 160vw, ' + ('980px' if n == 0 else '480px'))}
-        <div class="hl-text"><p class="hl-type">{SINGLE[ev['types'][0]]}</p><h3>{e(ev['title'])}</h3><p class="hl-where">{e(ev['venue'])}, {when(ev)}</p></div>
+        <div class="hl-text"><p class="hl-type">{SINGLE[ev['types'][0]]}</p><h3>{e(ev['title'])}</h3><p class="hl-where">{e(ev['venue'])}, {when(ev)}</p>{GO}</div>
       </a></li>
 '''
 out += f'''    </ol>
   </section>
 
-  <section class="wrap all short" id="all-events" aria-labelledby="all">
+  <section class="wrap all" id="all-events" aria-labelledby="all">
     <h2 class="h2" id="all">All events</h2>
     <div class="filters" id="filters" role="group" aria-label="Type of event" hidden>
       <button type="button" data-type="" aria-pressed="true">All</button>
@@ -106,7 +100,7 @@ for y in years:
     out += f'''    <section class="year" id="events-{y}" aria-labelledby="y{y}">
       <h3 id="y{y}">{y}</h3>
       <ul class="ev-list">
-{''.join(card(ev, 'h4', True) for ev in l)}      </ul>
+{''.join(card(ev, 'h4') for ev in l)}      </ul>
       <button type="button" class="see-all" aria-expanded="false" data-year="{y}" hidden><span>See all {y} events</span><i></i></button>
     </section>
 '''

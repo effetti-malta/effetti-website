@@ -94,3 +94,37 @@ document.querySelectorAll('.cta-btn').forEach(b => {
   function fromLink() { const t = location.hash.slice(1); if (buttons.some(b => t && b.dataset.type === t)) { pick(t); document.getElementById('all-events').scrollIntoView(); } }
   pick(''); addEventListener('hashchange', fromLink); fromLink();
 })();
+
+/* ── HIGHLIGHTS ON PHONES: "hl-swipe" (side by side) or "hl-scroll" (one photo in place, changed by scrolling).
+   Laptops, and phones set to reduce motion, keep the plain layout ── */
+(function() {
+  const box = document.getElementById('highlights'); if (!box) return;
+  const grid = box.querySelector('.hl-grid'), items = [...grid.children], phone = matchMedia('(max-width:768px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const run = document.createElement('div'), pin = document.createElement('div'), steps = document.createElement('div'), beam = document.createElement('div');
+  run.className = 'hl-run'; pin.className = 'hl-pin'; steps.className = 'hl-steps'; beam.className = 'hl-beam';
+  steps.innerHTML = '<i></i>'.repeat(items.length); steps.setAttribute('aria-hidden', 'true'); beam.setAttribute('aria-hidden', 'true');
+  grid.before(run); run.append(pin); pin.append(grid, steps);
+  const cut = x => Math.min(1, Math.max(0, x)), soft = x => { x = cut(x); return x * x * (3 - 2 * x); }, put = (el, k, v) => el.style.setProperty(k, v.toFixed(3));
+  let mode = '', waiting = false;
+  function draw() {
+    waiting = false;
+    if (mode === 'swipe') {
+      const mid = grid.scrollLeft + grid.clientWidth / 2, first = items[0].offsetLeft + items[0].offsetWidth / 2, gap = items[1].offsetLeft - items[0].offsetLeft, at = (mid - first) / gap;
+      items.forEach((li, i) => { const d = Math.max(-1, Math.min(1, i - at)); put(li, '--d', d); put(li, '--a', Math.abs(d)); put(steps.children[i], '--f', cut(at - i + 1)); });
+    } else if (mode === 'scroll') {
+      const step = (run.offsetHeight - pin.offsetHeight) / (items.length - .6), at = cut((74 - run.getBoundingClientRect().top) / (run.offsetHeight - pin.offsetHeight)) * (run.offsetHeight - pin.offsetHeight) / step;
+      let now = 0, wipe = 0;                                    // each photo holds for a moment, then the next is swept in
+      items.forEach((li, i) => { const r = i ? soft((at - i + 1 - .42) / .55) : 1; put(li, '--w', r * 126); if (i && r > 0 && r < 1) wipe = r; if (r > .5) now = i; });
+      items.forEach((li, i) => { const r = i ? soft((at - i + 1 - .42) / .55) : 1, next = i < items.length - 1 ? soft((at - i - .42) / .55) : 0; put(li, '--t', Math.min(cut((r - .55) / .4), cut((.45 - next) / .4))); li.classList.toggle('now', i === now); put(steps.children[i], '--f', i < now ? 1 : i === now ? cut(at - i + .58) : 0); });
+      put(beam, '--w', wipe * 126); put(beam, '--o', wipe ? Math.min(1, wipe * 6, (1 - wipe) * 6) : 0);
+    }
+  }
+  const ask = () => { if (!waiting && mode) { waiting = true; requestAnimationFrame(draw); } };
+  function start() {
+    mode = phone.matches && !calm.matches ? (box.classList.contains('hl-scroll') ? 'scroll' : box.classList.contains('hl-swipe') ? 'swipe' : '') : '';
+    box.classList.toggle('live', !!mode); if (mode === 'scroll') grid.append(beam); else beam.remove(); ask();
+  }
+  window.EffettiHighlights = start;
+  grid.addEventListener('scroll', ask, { passive:true }); addEventListener('scroll', () => { if (mode === 'scroll') ask(); }, { passive:true }); addEventListener('resize', ask);
+  phone.addEventListener('change', start); start();
+})();
