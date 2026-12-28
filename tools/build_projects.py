@@ -26,6 +26,7 @@ MONTHS = 'January February March April May June July August September October No
 when = lambda ev: f"{MONTHS[int(ev['month'][5:]) - 1]} {ev['month'][:4]}"
 tid = lambda t: t.lower().replace(' ', '-')
 url = lambda ev: f"/past-projects/{ev['slug']}/"
+# every type an event can have; the filter buttons are only those in "types" in events.json (no Public events: Kyle, 28 Dec 2026)
 SINGLE = {'Weddings': 'Wedding', 'Parties': 'Party', 'Corporate': 'Corporate', 'Public events': 'Public event'}
 
 NAMES = {'Audio': 'sound', 'DJ Equipment': 'DJ equipment', 'Live Bands': 'live band setup'}
@@ -41,7 +42,7 @@ assert len(data['highlights']) == 6, 'there must be exactly six highlights'
 high = [by[s] for s in data['highlights']]
 for ev in events:
     assert '—' not in json.dumps(ev, ensure_ascii=False), 'no em dashes: ' + ev['slug']
-    assert ev['types'] and all(t in data['types'] for t in ev['types']), 'unknown type: ' + ev['slug']
+    assert ev['types'] and all(t in SINGLE for t in ev['types']), 'unknown type: ' + ev['slug']
 
 # ---------- photos ----------
 def photo(p):
@@ -154,7 +155,7 @@ for ev in events:
          'image': [SITE + '/images/past-projects/' + p['file'] for p in shots], 'temporalCoverage': ev['month'], 'contentLocation': {'@type': 'Place', 'name': ev['venue'], 'address': {'@type': 'PostalAddress', 'addressCountry': 'MT'}},
          'articleSection': t, 'keywords': ev['services'], 'author': ORG, 'publisher': ORG},
         crumbs(('Home', '/'), ('Past projects', '/past-projects/'), (ev['title'], url(ev)))]}
-    facts = [('Type of event', f'<a href="/past-projects/#{tid(t)}" style="color:inherit">{SINGLE[t]}</a>'), ('Date', when(ev)), ('Venue', e(ev['venue'])), ('Client', e('Private client' if ev['client'] == 'Private' else ev['client'])), ('We supplied', e(services))]
+    facts = [('Type of event', f'<a href="/past-projects/#{tid(t)}" style="color:inherit">{SINGLE[t]}</a>' if t in data['types'] else SINGLE[t]), ('Date', when(ev)), ('Venue', e(ev['venue'])), ('Client', e('Private client' if ev['client'] == 'Private' else ev['client'])), ('We supplied', e(services))]
     kind = 'two' if len(shots) > 1 and tall else 'pair' if len(shots) > 1 else 'tall' if tall else ''
     pics = ''.join('      ' + img(p, '(max-width:768px) ' + ('50vw' if kind == 'two' else '100vw') + (', 425px' if kind == 'two' else ', 531px' if kind == 'pair' else ', 560px' if tall else ', 1072px'), lazy=i > 0) + '\n' for i, p in enumerate(shots))
     write(f"past-projects/{ev['slug']}/index.html", f'''{HEAD}<!-- Built from past-projects/events.json by tools/build_projects.py. Edit those, not this file. -->
@@ -176,7 +177,7 @@ for ev in events:
   {LD(ld)}
   {FONTS}</head>
 {TOP}<main class="wrap event">
-  <p class="crumbs"><a href="/past-projects/">Past projects</a> / <a href="/past-projects/#{tid(t)}">{t}</a></p>
+  <p class="crumbs"><a href="/past-projects/">Past projects</a>{f' / <a href="/past-projects/#{tid(t)}">{t}</a>' if t in data['types'] else ''}</p>
   <article>
     <h1>{e(ev['title'])}</h1>
     <p class="event-when">{e(ev['venue'])}, {when(ev)}</p>
