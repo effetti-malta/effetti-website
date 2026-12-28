@@ -11,7 +11,7 @@ function EffettiDesk(canvas, spot, names) {
   void main(){ vec4 w=M*vec4(pos,1); vp=w.xyz; vn=mat3(M)*nor; vl=pos; ln=nor.y; gl_Position=VP*w; }`;
   const FS = V + `
   in vec3 vp, vn, vl; in float ln; uniform mediump sampler2DShadow sm; uniform sampler2D text; uniform mat4 SM; uniform vec3 cam, base; uniform float metal, rough, time, me; uniform int kind; uniform float val[${N}], lev[${N}], act[${N}]; out vec4 o;
-  const vec3 KEY=normalize(vec3(-.62,1.,-.30)), BLUE=vec3(.16,.50,1.), CORAL=vec3(1.,.17,.20);
+  const vec3 KEY=normalize(vec3(-.62,1.,-.30)), BLUE=vec3(.16,.50,1.), CORAL=vec3(1.,.26,.27);
   float bx(float d,float w,float s){ return smoothstep(w+s,w-s,abs(d)); }
   vec3 env(vec3 r,float ro){ float s=.05+ro*.9, a=atan(r.x,r.z); vec3 c=mix(vec3(.014,.022,.050),vec3(.055,.085,.165),smoothstep(-.5,1.,r.y)); vec2 p=r.xz/max(r.y,.08);
     c+=vec3(1.9,2.0,2.25)*bx(p.x+.95,.42,s)*bx(p.y+.75,.9,s)*smoothstep(0.,.25,r.y); c+=vec3(.36,.66,1.25)*1.1*bx(a+1.75,.35,s)*bx(r.y-.25,.5,s); c+=vec3(1.4,.40,.43)*1.1*bx(a-1.75,.35,s)*bx(r.y-.25,.5,s); c+=vec3(.6,.75,1.)*.5*bx(p.x-1.5,.16,s)*bx(p.y+.6,1.2,s)*smoothstep(0.,.25,r.y); return c/(1.+ro*1.1); }
@@ -40,11 +40,11 @@ function EffettiDesk(canvas, spot, names) {
       vec2 uv=(p+vec2(.43,.47))/vec2(.86,.94); vec3 s=mix(vec3(.004,.012,.034),vec3(.010,.050,.130),A)*(.5+.5*uv.y);
       if(uv.y<.60) s+=mix(vec3(.62,.78,1.),vec3(1.),max(A,vv))*smoothstep(.12,.88,texture(text,vec2((float(c)+uv.x)/${N}.,uv.y/.60),-.8).r)*mix(.80,1.7,A);
       else { float k=uv.x*13.-.5, i=floor(k), h=(1.-uv.y)/.36; if(i>=0.&&i<12.&&abs(fract(k)-.5)<.32){ float e=.25+.75*exp(-abs(i-4.)*.20), w=e*(.45+.55*abs(sin(time*(2.1+hash(i+float(c)*7.)*3.)+hash(i*3.+float(c))*6.28)))*smoothstep(.1,.9,lev[c]+.05); s+=mix(BLUE,CORAL,smoothstep(.4,.85,h))*(step(h,w+.05)*smoothstep(-.02,.02,h)*mix(.55,1.25,A)); } }
-      glow+=s*in_; float ed=smoothstep(.02,.0,abs(d)); glow+=mix(BLUE*.10,vec3(1.,.30,.33)*.9,A)*ed; }
-    if(kind==3){ float l=smoothstep(.020+px,.018,abs(vl.z)); b=mix(b,vec3(.75,.05,.065),l); mt=mix(mt,0.,l); glow+=CORAL*l*me*1.6; ao*=smoothstep(-.12,.10,vl.y)*.6+.4; b*=1.-.35*smoothstep(.5,-.5,ln)*step(abs(vl.z),.21); }
+      glow+=s*in_; float ed=smoothstep(.02,.0,abs(d)); glow+=mix(BLUE*.10,vec3(1.,.34,.36)*.9,A)*ed; }
+    if(kind==3){ float l=smoothstep(.020+px,.018,abs(vl.z)); b=mix(b,vec3(.72,.155,.155),l); mt=mix(mt,0.,l); glow+=CORAL*l*me*1.6; ao*=smoothstep(-.12,.10,vl.y)*.6+.4; b*=1.-.35*smoothstep(.5,-.5,ln)*step(abs(vl.z),.21); }
     if(kind==4){ float a=atan(vl.x,vl.z), r=length(vl.xz); if(abs(ln)<.6) n=normalize(n+vec3(cos(a*26.),0.,-sin(a*26.))*.0+normalize(vec3(-vl.z,0.,vl.x)+1e-5)*sin(a*30.)*.28); float l=smoothstep(.016+px,.014,abs(vl.x))*step(vl.z,-.05)*smoothstep(.4,.6,ln); b=mix(b,vec3(.95),l); mt*=1.-l; glow+=vec3(.8,.9,1.)*l*.25; ao*=smoothstep(-.04,.14,vl.y)*.5+.5; }
     vec3 ks=mix(vec3(.045),b,mt), kd=b*(1.-mt); float sh=shade(vp+n*.012), nl=max(dot(n,KEY),0.), nv=max(dot(n,v),.02); vec3 r=reflect(-v,n), h=normalize(v+KEY); float nh=max(dot(n,h),0.), al=ro*ro, dd=nh*nh*(al*al-1.)+1.; vec3 fr=ks+(max(vec3(1.-ro),ks)-ks)*pow(1.-nv,5.);
-    vec3 dif=mix(vec3(.055,.062,.092),vec3(.17,.20,.30),n.y*.5+.5)+vec3(1.45,1.47,1.56)*nl*sh+vec3(.16,.32,.60)*.7*max(dot(n,normalize(vec3(-1.,.15,.2))),0.)+vec3(.62,.17,.20)*.7*max(dot(n,normalize(vec3(1.,.1,.2))),0.);
+    vec3 dif=mix(vec3(.055,.062,.092),vec3(.17,.20,.30),n.y*.5+.5)+vec3(1.45,1.47,1.56)*nl*sh+vec3(.16,.32,.60)*.7*max(dot(n,normalize(vec3(-1.,.15,.2))),0.)+vec3(.62,.24,.26)*.7*max(dot(n,normalize(vec3(1.,.1,.2))),0.);
     vec3 c=kd*dif*ao+env(r,ro)*fr*mix(ao,1.,.25)*(.5+.5*sh)+fr*nl*sh*min(al*al/(3.14*dd*dd),16.)*.45+glow;
     c*=1.25; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); o=vec4(pow(clamp(c,0.,1.),vec3(1./1.9)),1.); }`;
   const program = (vs, fs) => { const p = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p);
@@ -64,7 +64,7 @@ function EffettiDesk(canvas, spot, names) {
   const sheet = (hx, z0, z1) => ({ v: [-hx, 0, z0, 0, 1, 0, hx, 0, z0, 0, 1, 0, -hx, 0, z1, 0, 1, 0, hx, 0, z1, 0, 1, 0], i: [0, 1, 2, 1, 3, 2] });
   const dish = (p, n) => { const k = p[2] / .23; if (n[1] > .2) { p = [p[0], p[1] - .085 * (1 - k * k) * n[1], p[2]]; n = norm([n[0], n[1], n[2] - .085 * 2 * k / .23 * n[1]]); } return [p, n]; };
   const knob = lathe([[.205, 0, 1, 0], [.200, .05, 1, .1], [.180, .06, .3, 1], [.168, .075, 1, .1], [.158, .235, 1, .1], [.150, .256, .7, .7], [.132, .266, .1, 1], [0, .262, 0, 1]]);
-  const NAVY = { base: [.0055, .0110, .038], rough: .13 }, STEEL = { base: [.40, .44, .52], metal: 0, rough: .22 }, CO = { base: [.34, .030, .038], rough: .15 };
+  const NAVY = { base: [.0055, .0110, .038], rough: .13 }, STEEL = { base: [.40, .44, .52], metal: 0, rough: .22 }, CO = { base: [.47, .088, .080], rough: .18 };
   const mesh = { body: upload(rounded(HALF + .16, .26, 3.02, .10)), bridge: upload(rounded(HALF + .16, .16, .66, .09)), cheek: upload(rounded(.085, .40, 3.10, .075)), plate: upload(sheet(HALF, -1.86, 2.76)), screen: upload(sheet(HALF, -.54, .54)), cap: upload(rounded(.155, .125, .23, .035, dish)), stem: upload(rounded(.022, .08, .07, .015)), knob: upload(knob) };
   const move = (x, y, z, a = 0, b = 0) => { const c = Math.cos(a), s = Math.sin(a), C = Math.cos(b), S = Math.sin(b); return [C, S * s, -S * c, 0, 0, c, s, 0, S, -C * s, C * c, 0, x, y, z, 1]; };   // a tips it, b spins it
   const TILT = .62, BY = .40, BZ = -2.42;
@@ -99,7 +99,7 @@ function EffettiDesk(canvas, spot, names) {
     VP = mul([2 * f / W, 0, 0, 0, 0, 2 * f / H, 0, 0, -cx, -cy, -(far + n) / (far - n), -1, 0, 0, -2 * far * n / (far - n), 0], look(cam, F));
     const list = [[mesh.body, move(0, -.265, -.10), NAVY], [mesh.bridge, move(0, BY, BZ, TILT), NAVY], [mesh.cheek, move(-HALF - .245, -.16, -.10), CO], [mesh.cheek, move(HALF + .245, -.16, -.10), CO], [mesh.plate, move(0, .001, 0), { base: [.0045, .0085, .027], rough: .20, kind: 1 }], [mesh.screen, move(0, BY + .161 * Math.cos(TILT), BZ + .161 * Math.sin(TILT), TILT), { base: [.004, .008, .026], rough: .22, kind: 2 }]];
     for (let i = 0; i < N; i++) { const x = i - HALF + .5, z = TOP + (LOW - TOP) * val[i]; list.push([mesh.stem, move(x - .10, .06, z), { base: [.3, .32, .36], metal: 1, rough: .4 }], [mesh.cap, move(x - .10, .20, z), { ...STEEL, kind: 3, me: act[i] }]);
-      for (let j = 0; j < 3; j++) list.push([mesh.knob, move(x, .002, -1.42 + j * .62, 0, 2.30 - (.12 + val[i] * (.62 + .12 * j)) * 4.72 + .06), { base: j === 1 ? [.42, .05, .06] : [.028, .040, .085], metal: j === 1 ? 0 : .35, rough: .26, kind: 4 }]); }
+      for (let j = 0; j < 3; j++) list.push([mesh.knob, move(x, .002, -1.42 + j * .62, 0, 2.30 - (.12 + val[i] * (.62 + .12 * j)) * 4.72 + .06), { base: j === 1 ? [.56, .118, .100] : [.028, .040, .085], metal: j === 1 ? 0 : .35, rough: .26, kind: 4 }]); }
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(D.p); gl.uniformMatrix4fv(D.u.VP, false, SM);
     for (const [m, M] of list) { gl.uniformMatrix4fv(D.u.M, false, M); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bindTexture(gl.TEXTURE_2D, smTex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ttex); gl.activeTexture(gl.TEXTURE0);
