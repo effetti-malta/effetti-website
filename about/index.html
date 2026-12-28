@@ -701,7 +701,9 @@
     .values-section.drives.plain { height:auto; } .drives.plain .drives-pin { position:static; height:auto; } .drives.plain .drives-desk { display:none; }
     .drives.plain .drives-in { padding-top:4rem; height:auto; } .drives.plain .drives-words { max-width:none; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:3rem; margin-top:2.5rem; align-items:start; } .drives.plain article { grid-area:auto; opacity:1; transform:none; } .drives.plain h3 { font-size:27px; }
     @media (max-width:768px) {
-      .values-section.drives { padding:0; margin-top:1.5rem; height:360vh; height:360svh; }
+      .story-live + .section-marker { margin-top:3.5rem; }
+      .values-section.drives { padding:0; margin-top:-3.1rem; height:360vh; height:360svh; }     /* pulled up: the pinned part has 70px on top to clear the menu */
+      .values-section.drives.plain { margin-top:2.2rem; }
       .drives-pin { height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; overflow:visible; }
       .drives-in { height:auto; flex:none; width:100%; padding:1rem 1.5rem 0; }
       .drives-head .section-label { margin-bottom:.3rem; } .drives-head .values-heading { font-size:27px; }
@@ -979,7 +981,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) plain();
     else {
       new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect();             // fetch the desk only when the reader gets near it
-        const s = document.createElement('script'); s.src = '/about/desk.js?v=3'; s.onerror = plain;
+        const s = document.createElement('script'); s.src = '/about/desk.js?v=4'; s.onerror = plain;
         s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|design', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
       }, { rootMargin: '1200px 0px' }).observe(sec);
       cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });

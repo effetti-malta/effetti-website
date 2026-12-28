@@ -37,7 +37,7 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Homepage service icons: static, one-colour, simple and professional. No two-tone, no movement (Kyle found that childish). Card text must stay smaller than the 16px intro above it.
 - Pages must load quickly for first-time visitors on laptop and phone: check load time after any visual change.
 - About page story: written as Effetti ("we"), never about Kyle as founder.
-- About page "What drives us": no photos (Kyle, 28 Dec 2026). It is the 3D mixing desk in `about/desk.js`; bump `?v=` in about/index.html when that file changes.
+- About page "What drives us": no photos (Kyle, 28 Dec 2026). It is the 3D mixing desk in `about/desk.js`; bump `?v=` in about/index.html when that file changes. The words on its screens must stay pure white and sharp (Kyle, 28 Dec 2026).
 - Reds must look like the brand coral `#E8747A` on screen, never pure red (3D lighting shifts colours, so measure a screenshot).
 - About page "Where we're headed": level live sound wave drawn in about/index.html, points in a row under it. No firework ending, no text climbing upwards, and keep the original vision wording (Kyle, 28 Dec 2026).
 - Homepage top section: real 3D gear in near darkness, drawn by `home/gear.js` (Kyle, 28 Dec 2026). Order: moving heads first, then DJ players, then speakers. Keep it calm: the older points of light with clouds and a moving floor were "too much". Bump `?v=` in index.html when that file changes.
@@ -47,7 +47,9 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Past Projects: aim for 3 to 4 events per quarter. Kyle sends a photo, event, venue, month and client. For the 2026 catch-up he said new events can go live without asking, unless a detail is missing. From 2027 he wants this automated.
 - "Get in touch" buttons on the homepage: the Spotlight design, 51px high (Kyle, 28 Dec 2026).
 - Past Projects layout (Kyle, 28 Dec 2026): 6 highlights (`highlights`), then all events by year, 3 shown per year (`main`, not the highlights) with "See all". Filters by type of event, never by equipment, and no numbers of events. "See event" on every box. Photos and boxes always landscape 16:9. Phones: highlights are swiped sideways, with tilt and a glow in the photo's colours.
-- Homepage categories on phones (Kyle, 28 Dec 2026): the "wall", six photo tiles two per row, each with a "See more" button so it is obvious they can be pressed; the open one is large. Phone only, laptop stays exactly as it was. Phones download only the first photo of each category until it is opened.
+- Homepage categories on phones (Kyle, 28 Dec 2026): the "wall". Lighting is open and large to start with, the other five are tiles with a round "+" button so it is obvious they can be pressed. Nothing on top of the photos: names, icons and buttons sit in the strip under each photo. Phone only, laptop stays exactly as it was. Phones download only the first photo of each closed category.
+- Past Projects highlights on phones: a small "Swipe" beside the event type plus a gentle lean towards the next photo (3 times at most, gone after the first swipe). Never on the photo (Kyle, 28 Dec 2026).
+- `home/gear.js` measures the headline to size the gear. Test it by scrolling down fast while the page loads (wrong sizes appeared there once).
 - Homepage categories: 3 photos each (Kyle, 28 Dec 2026). Power Distribution has 1 until Kyle sends 2 more. No laser photos under Lighting. Enhancing real photos is welcome (light, sharpness, beams that are really there), but never show lighting that was not there.
 - Footer year updates by itself (small script beside `#year` on every page). Nothing to change each January.
 - Contact form: every box shows its own message under it when something is wrong (`checks` in contact/index.html). Never let "Send enquiry" fail without saying why (Kyle, 28 Dec 2026).
