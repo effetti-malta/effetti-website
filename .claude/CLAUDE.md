@@ -21,7 +21,8 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Site photos are WebP, max 1280px wide, quality ~80. New photos may be JPEG or WebP; keep them under ~1500px.
 - Homepage equipment photos come from the `PHOTOS` list in `index.html` — add new files there.
 - Keep `images/logos/og-image.jpg` as JPEG (social link previews) and `Effetti Logo.png` (Google business info).
-- Past Projects: when editing the `events` array, also update the plain-text `static-index` list in the same file (it's what Google/AI readers see).
+- **Past Projects is generated.** Everything comes from `past-projects/events.json`: the list page, one page per event, the 4 homepage event cards, small photos and `sitemap.xml`. To add an event: save the photo as `images/past-projects/<slug>.webp` (1280x720, landscape), add the event to `events.json`, run `python3 tools/build_projects.py`, commit everything. Never edit event pages or text between `BUILD` markers by hand. Bump `?v=` on `projects.css` / `projects.js` in `past-projects/index.html` when they change, then rebuild.
+- All text must be plain HTML, because ChatGPT's and Claude's crawlers do not run JavaScript.
 
 ## Performance lessons (proven on this site)
 - **Phone scroll stutter = big blurred, moving backgrounds.** The `.orb` glows (up to 700px, `filter:blur(90px)`, endlessly animated) made About, Contact and Past Projects pause/stutter while scrolling on phones; the homepage (no orbs) was smooth. Fix that worked (Dec 2026): inside `@media (max-width:768px)` set `.orb { filter:none; animation: fade-in only }`. The radial-gradient already looks soft, so the glow looks the same. Laptop keeps the full effect. Don't add new blurred/animated background layers without the same phone override.
@@ -45,3 +46,4 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - Never use em dashes in site text (Kyle, 28 Dec 2026).
 - Past Projects: aim for 3 to 4 events per quarter. Kyle sends a photo, event, venue, month and client. For the 2026 catch-up he said new events can go live without asking, unless a detail is missing. From 2027 he wants this automated.
 - "Get in touch" buttons on the homepage: the Spotlight design, 51px high (Kyle, 28 Dec 2026).
+- Past Projects layout (Kyle, 28 Dec 2026): 6 highlights (`highlights`), then all events by year, 3 shown per year (`main`, not the highlights) with "See all". Filters by type of event, never by equipment, and no numbers of events. "See event" on every box. Photos and boxes always landscape 16:9. Phones: highlights are swiped sideways, with tilt and a glow in the photo's colours.
