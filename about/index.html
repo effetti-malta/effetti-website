@@ -408,74 +408,41 @@
     .values-heading .accent { color:var(--coral); }
 
     /* ── VISION SECTION ── */
-    .vision-section {
-      position:relative; z-index:2;
-      max-width:1200px; margin:7rem auto 0;
-      padding:0 4rem;
-    }
-    .vision-inner {
-      border:1px solid rgba(123,179,216,.08);
-      background:rgba(123,179,216,.03);
-      position:relative; overflow:hidden;
-    }
-    .vision-inner::before {
-      content:''; position:absolute;
-      top:0; left:0; right:0; height:2px;
-      background:linear-gradient(to right, var(--coral), var(--blue-light), transparent);
-    }
-    .vision-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-    }
-    .vision-left {
-      padding:4rem;
-      border-right:1px solid rgba(123,179,216,.08);
-    }
-    .vision-right {
-      padding:4rem;
-      display:flex; flex-direction:column; gap:2.5rem;
-    }
-    .vision-eyebrow {
-      font-size:10px; letter-spacing:.35em; text-transform:uppercase;
-      color:var(--coral); margin-bottom:1.5rem; display:block;
-    }
-    .vision-title {
-      font-size:clamp(28px,3.5vw,46px);
-      font-weight:900; line-height:1.1; letter-spacing:-.01em;
-      margin-bottom:2rem;
-    }
+    .vision { position:relative; z-index:2; max-width:1200px; margin:4.5rem auto 0; padding:0 4rem; }
+    .vision-head { display:grid; grid-template-columns:1.5fr 1fr; column-gap:3rem; align-items:end; }
+    .vision-title { font-size:clamp(32px,4vw,56px); font-weight:700; line-height:1.08; margin:0; }
     .vision-title .blue { color:var(--blue-light); }
-    .vision-statement {
-      font-size:clamp(18px,2vw,24px);
-      font-weight:300; line-height:1.65; color:var(--white);
-      position:relative; padding-left:1.5rem;
-      margin-bottom:2rem;
+    .vision-statement { font-size:19px; font-weight:300; line-height:1.55; margin:0; color:rgba(255,255,255,.88); text-wrap:pretty; }
+    .vision-wave { display:block; width:calc(100% + 4rem); height:300px; margin:0 -2rem; }
+    .vision-points { display:grid; grid-template-columns:repeat(4,1fr); gap:0 1.8rem; margin-top:.7rem; text-align:center; }
+    .vision-points article { opacity:.28; transition:opacity .5s; }
+    .vision-points article.on, .vision.plain .vision-points article { opacity:1; }
+    .vision-points h3 { font-size:22px; font-weight:700; line-height:1.2; margin-bottom:.55rem; text-wrap:balance; }
+    .vision-points p { font-size:16.5px; font-weight:300; line-height:1.55; color:rgba(255,255,255,.86); text-wrap:pretty; }
+    .vision.plain .vision-wave { display:none; }
+    .vision.plain .vision-points { margin-top:2.4rem; }
+    @media(max-width:1100px) and (min-width:769px) {
+      .vision { padding:0 2.2rem; }
+      .vision-points { gap:0 1.2rem; }
+      .vision-points h3 { font-size:19px; }
+      .vision-points p { font-size:15px; }
     }
-    .vision-statement::before {
-      content:''; position:absolute;
-      left:0; top:0; bottom:0; width:2px;
-      background:linear-gradient(to bottom, var(--coral), var(--blue-light));
-    }
-    .vision-body {
-      font-size:14px; font-weight:300; color:var(--soft); line-height:1.85;
-    }
-    .vision-pillar {
-      display:flex; gap:1.5rem; align-items:flex-start;
-    }
-    .vision-pillar-icon {
-      width:44px; height:44px; flex-shrink:0;
-      border:1px solid rgba(232,116,122,.25); border-radius:50%;
-      display:flex; align-items:center; justify-content:center;
-      color:var(--coral); margin-top:.2rem;
-    }
-    .vision-pillar-icon svg { width:18px; height:18px; }
-    .vision-pillar-content {}
-    .vision-pillar-title {
-      font-size:14px; font-weight:700; letter-spacing:.06em;
-      text-transform:uppercase; margin-bottom:.5rem;
-    }
-    .vision-pillar-body {
-      font-size:13px; font-weight:300; color:var(--soft); line-height:1.8;
+    @media(max-width:768px) {
+      .vision { padding:0; margin-top:3rem; }
+      .vision-head { display:block; padding:0 1.5rem; }
+      .vision-title { font-size:32px; margin:0 0 1rem; }
+      .vision-track { height:270vh; height:270svh; }
+      .vision-pin { position:sticky; top:0; height:100vh; height:100svh; padding:84px 0 24px; display:flex; flex-direction:column; }
+      .vision-wave { order:2; flex:1; min-height:0; height:auto; width:100%; margin:0; }
+      .vision-points { order:1; grid-template-columns:1fr; margin:0; padding:.6rem 1.5rem 0; text-align:left; }
+      .vision-points article, .vision-points article.on { grid-area:1/1; opacity:0; transform:translateY(18px); transition:opacity .3s, transform .45s; }
+      .vision-points article.now { opacity:1; transform:none; }
+      .vision-points h3 { font-size:25px; margin-bottom:.45rem; }
+      .vision-points p { font-size:18.5px; font-weight:400; line-height:1.5; color:#fff; }
+      .vision.plain .vision-track { height:auto; }
+      .vision.plain .vision-pin { position:static; height:auto; padding:0; }
+      .vision.plain .vision-points { gap:1.6rem; margin-top:1.4rem; }
+      .vision.plain .vision-points article { grid-area:auto; opacity:1; transform:none; }
     }
 
     /* ── CTA SECTION ── */
@@ -647,8 +614,6 @@
       .sound::after { background:linear-gradient(180deg,rgba(13,26,58,.82) 45%,transparent 62%); }
       .founded-badge { text-align:left; }
       .story-grid { grid-template-columns:1fr 1fr; }
-      .vision-grid { grid-template-columns:1fr; }
-      .vision-left { border-right:none; border-bottom:1px solid rgba(123,179,216,.08); }
       .cta-inner { grid-template-columns:1fr; }
       .cta-card + .cta-card { border-left:none; border-top:1px solid rgba(123,179,216,.08); }
     }
@@ -675,9 +640,6 @@
       .story-section { padding:0 1.5rem; margin-top:4rem; }
       .story-grid { grid-template-columns:1fr; }
       .values-section { padding:0 1.5rem; margin-top:5rem; }
-      .vision-section { padding:0 1.5rem; margin-top:5rem; }
-      .vision-left { padding:2.5rem 2rem; }
-      .vision-right { padding:2.5rem 2rem; }
       .cta-section { padding:0 1.5rem 5rem; margin-top:5rem; }
       .cta-card { padding:2.5rem 2rem; }
       footer { padding:2rem 1.5rem; flex-direction:column; align-items:flex-start; }
@@ -686,10 +648,9 @@
     @media (min-width:769px) {
       .about-page { --read:rgba(255,255,255,.80); --quiet:rgba(255,255,255,.62); }
       .about-page .about-sub { font-size:16px; line-height:1.75; color:rgba(255,255,255,.84); }
-      .about-page .section-label, .about-page .vision-eyebrow { font-size:12px; letter-spacing:.26em; font-weight:500; }
+      .about-page .section-label { font-size:12px; letter-spacing:.26em; font-weight:500; }
       .about-page .section-marker-num { font-size:12px; letter-spacing:.24em; font-weight:400; color:var(--quiet); }
-      .about-page .vision-pillar-body, .about-page .cta-body { font-size:15px; line-height:1.7; color:var(--read); }
-      .about-page .vision-pillar-title { font-size:15px; }
+      .about-page .cta-body { font-size:15px; line-height:1.7; color:var(--read); }
       .about-page .cta-label { font-size:12px; letter-spacing:.24em; color:var(--quiet); }
       .about-page .cta-link { font-size:12px; }
       .about-page .join-email { font-size:14px; letter-spacing:.03em; color:var(--read); }
@@ -894,66 +855,22 @@
   </div>
 
   <!-- ── VISION SECTION (Change 3: replaces founder section) ── -->
-  <section class="vision-section reveal">
-    <div class="vision-inner">
-      <div class="vision-grid">
-        <div class="vision-left">
-          <span class="vision-eyebrow">Where we're headed</span>
-          <h2 class="vision-title">
-            Growing with purpose.<br><span class="blue">Always focused on quality.</span>
-          </h2>
-          <p class="vision-statement">
-            Our vision is to continue growing - while ensuring that no matter how far we scale, we always deliver the highest level of service to every client, every time.
-          </p>
-        </div>
-        <div class="vision-right">
-          <div class="vision-pillar reveal reveal-delay-1">
-            <div class="vision-pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
-              </svg>
-            </div>
-            <div class="vision-pillar-content">
-              <div class="vision-pillar-title">Scaling with standards</div>
-              <div class="vision-pillar-body">We grow deliberately - expanding only in ways that allow us to maintain the quality and personal attention every client deserves.</div>
-            </div>
-          </div>
-          <div class="vision-pillar reveal reveal-delay-2">
-            <div class="vision-pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><line x1="16" y1="21" x2="16" y2="17"/><line x1="8" y1="21" x2="8" y2="17"/><line x1="12" y1="7" x2="12" y2="3"/><line x1="8" y1="3" x2="16" y2="3"/>
-              </svg>
-            </div>
-            <div class="vision-pillar-content">
-              <div class="vision-pillar-title">Always-ready inventory</div>
-              <div class="vision-pillar-body">We continuously invest in and maintain our equipment - so every deployment goes out in perfect condition, without compromise.</div>
-            </div>
-          </div>
-          <div class="vision-pillar reveal reveal-delay-3">
-            <div class="vision-pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-              </svg>
-            </div>
-            <div class="vision-pillar-content">
-              <div class="vision-pillar-title">Long-lasting client relationships</div>
-              <div class="vision-pillar-body">Our long-term clients are always at the forefront of our mind. We will always help them in any way we can - that loyalty is mutual and it runs deep.</div>
-            </div>
-          </div>
-          <div class="vision-pillar reveal reveal-delay-4">
-            <div class="vision-pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
-              </svg>
-            </div>
-            <div class="vision-pillar-content">
-              <div class="vision-pillar-title">Building the right team</div>
-              <div class="vision-pillar-body">We are always looking to bring in the right people - engineers, operators, and designers who genuinely care about the craft and the client.</div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- 03 Our vision: a level live sound wave, one point per beat. "plain" = simple list, used until the script is ready and when motion is off -->
+  <section class="vision plain" id="vision">
+    <div class="vision-head">
+      <div><span class="section-label">Where we're headed</span>
+        <h2 class="vision-title">Growing with purpose.<br><span class="blue">Always focused on quality.</span></h2></div>
+      <p class="vision-statement">Our vision is to continue growing - while ensuring that no matter how far we scale, we always deliver the highest level of service to every client, every time.</p>
     </div>
+    <div class="vision-track"><div class="vision-pin">
+      <canvas class="vision-wave" id="visionWave" aria-hidden="true"></canvas>
+      <div class="vision-points">
+        <article><h3>Scaling with standards</h3><p>We grow deliberately - expanding only in ways that allow us to maintain the quality and personal attention every client deserves.</p></article>
+        <article><h3>Always-ready inventory</h3><p>We continuously invest in and maintain our equipment - so every deployment goes out in perfect condition, without compromise.</p></article>
+        <article><h3>Long-lasting client relationships</h3><p>Our long-term clients are always at the forefront of our mind. We will always help them in any way we can - that loyalty is mutual and it runs deep.</p></article>
+        <article><h3>Building the right team</h3><p>We are always looking to bring in the right people - engineers, operators, and designers who genuinely care about the craft and the client.</p></article>
+      </div>
+    </div></div>
   </section>
 
   <!-- Section marker -->
@@ -1061,7 +978,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) plain();
     else {
       new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect();             // fetch the desk only when the reader gets near it
-        const s = document.createElement('script'); s.src = '/about/desk.js?v=2'; s.onerror = plain;
+        const s = document.createElement('script'); s.src = '/about/desk.js?v=3'; s.onerror = plain;
         s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|design', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
       }, { rootMargin: '1200px 0px' }).observe(sec);
       cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });
@@ -1162,17 +1079,30 @@
     });
   },{threshold:.4});
   document.querySelectorAll('.stat-item').forEach(el=>statObserver.observe(el));
+</script>
 
-  /* ── HOVER HIGHLIGHT LINE FOR VISION PILLARS ── */
-  document.querySelectorAll('.vision-pillar').forEach(p=>{
-    p.addEventListener('mouseenter',()=>{
-      p.querySelector('.vision-pillar-icon').style.borderColor='rgba(232,116,122,.6)';
-      p.querySelector('.vision-pillar-icon').style.color='var(--coral)';
-    });
-    p.addEventListener('mouseleave',()=>{
-      p.querySelector('.vision-pillar-icon').style.borderColor='rgba(232,116,122,.25)';
-    });
-  });
+<script>
+/* ── OUR VISION: a level live sound wave, quiet on the left and louder on the right. Draws only while on screen ── */
+(() => {
+const sec = document.getElementById('vision'), cv = document.getElementById('visionWave');
+if (matchMedia('(prefers-reduced-motion:reduce)').matches || !cv.getContext || !('IntersectionObserver' in window)) return;
+function EffettiWave(cv){const x=cv.getContext('2d'),C=(k,a)=>`rgba(${Math.round(123+109*k)},${Math.round(179-63*k)},${Math.round(216-94*k)},${a})`;let vis=false,run=false,last=0,t=0,goal=0,p=0,pop=[0,0,0,0];
+ function frame(now){if(!vis||document.hidden){run=false;return}const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;t+=dt;p+=(goal-p)*(1-Math.exp(-dt*6));const r=cv.getBoundingClientRect(),ph=innerWidth<=768,d=Math.min(devicePixelRatio||1,ph?3:2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);x.globalCompositeOperation='lighter';x.lineCap='round';
+  const pad=ph?20:32,W=r.width-2*pad,y=r.height*(ph?.44:.5),n=ph?64:170,top=ph?Math.min(r.height*.46,215):140,lead=t*.42%1*1.2-.1;
+  for(let i=0;i<n;i++){const u=i/(n-1),env=.20+.80*Math.pow(u,1.05),s1=.5+.5*Math.sin(u*92-t*4.6),s2=.5+.5*Math.sin(u*33+t*2.1),s3=.5+.5*Math.sin(u*228+t*6.3),hit=Math.exp(-Math.pow((u-lead)*15,2)),lit=u<=p?1:Math.max(0,1-(u-p)*24),end=Math.min(1,(1-u)*14,u*18+.25);
+   const a=lit>.02?Math.max(2,top*env*end*(.12+.50*s1*s2+.30*s3*s1)*(1+.45*hit)*lit):1.6,X=pad+u*W,bar=(lw,A,c)=>{x.strokeStyle=c;x.lineWidth=lw;x.beginPath();x.moveTo(X,y-A);x.lineTo(X,y+A);x.stroke()};
+   if(lit>.02)bar(ph?6:8.5,a,C(u,.10*lit*(1+2*hit)));bar(ph?2.4:3,a,C(u,lit>.02?lit*(.62+.38*hit):.20));if(hit>.12&&lit>.5)bar(1.7,a*.7,`rgba(255,255,255,${.7*hit})`)}
+  for(let i=0;i<4;i++){const u=(i+.5)/4,on=p>=u-.03;if(on&&lead>=u&&lead-dt*.504<u)pop[i]=1;pop[i]*=Math.exp(-dt*3);const X=pad+u*W,R=ph?26:34;if(on){const g=x.createRadialGradient(X,y,0,X,y,R*1.5);g.addColorStop(0,C(u,.55+.3*pop[i]));g.addColorStop(1,C(u,0));x.fillStyle=g;x.beginPath();x.arc(X,y,R*1.5,0,7);x.fill();x.strokeStyle=C(u,.75*pop[i]);x.lineWidth=2;x.beginPath();x.arc(X,y,10+R*(1-pop[i]),0,7);x.stroke()}x.globalCompositeOperation='source-over';x.fillStyle=on?'#fff':'#0f1d40';x.strokeStyle=on?'#fff':C(u,.6);x.lineWidth=1.5;x.beginPath();x.arc(X,y,ph?6:7.5,0,7);x.fill();x.stroke();x.globalCompositeOperation='lighter'}
+  requestAnimationFrame(frame)}
+ const wake=()=>{if(vis&&!document.hidden&&!run){run=true;last=performance.now();requestAnimationFrame(frame)}};new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);return{set(v){goal=v}}}
+const track = sec.querySelector('.vision-track'), pin = sec.querySelector('.vision-pin'), points = [...sec.querySelectorAll('.vision-points article')], phone = matchMedia('(max-width:768px)'), clamp = x => Math.max(0, Math.min(1, x));
+sec.classList.remove('plain'); const line = EffettiWave(cv); let t = 0;
+function read() { t = 0; const h = innerHeight; let p;
+  if (phone.matches) { const r = track.getBoundingClientRect(); p = clamp((h * .35 - r.top) / ((r.height - pin.offsetHeight) * .94 + h * .35)); }
+  else p = clamp((h * .72 - cv.getBoundingClientRect().top) / (h * .44));
+  line.set(p); const k = Math.min(3, Math.max(0, Math.floor(p * 4 - .16))); points.forEach((a, i) => { a.classList.toggle('on', p * 4 - i > .45); a.classList.toggle('now', i === k); }); }
+const ask = () => { if (!t) t = requestAnimationFrame(read); }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); read();
+})();
 </script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9123b24484e5424ca1fe55c1c87f3a6b"}'></script><!-- End Cloudflare Web Analytics -->
