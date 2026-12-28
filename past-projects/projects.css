@@ -306,6 +306,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 .shots img { width:100%; height:auto; display:block; background:#070f20; }
 .shots.two { grid-template-columns:repeat(2,1fr); max-width:860px; }
 .shots.tall { max-width:560px; }
+@media (min-width:769px) { .shots.pair { grid-template-columns:repeat(2,1fr); } }
 .event-body { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:4rem; padding:2.8rem 0 4rem; }
 .event-body h2 { font-size:28px; font-weight:700; margin-bottom:.7rem; }
 .event-story { font-size:20px; line-height:1.65; color:rgba(255,255,255,.88); }

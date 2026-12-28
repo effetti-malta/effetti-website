@@ -155,8 +155,8 @@ for ev in events:
          'articleSection': t, 'keywords': ev['services'], 'author': ORG, 'publisher': ORG},
         crumbs(('Home', '/'), ('Past projects', '/past-projects/'), (ev['title'], url(ev)))]}
     facts = [('Type of event', f'<a href="/past-projects/#{tid(t)}" style="color:inherit">{SINGLE[t]}</a>'), ('Date', when(ev)), ('Venue', e(ev['venue'])), ('Client', e('Private client' if ev['client'] == 'Private' else ev['client'])), ('We supplied', e(services))]
-    kind = 'two' if len(shots) > 1 and tall else 'tall' if tall else ''
-    pics = ''.join('      ' + img(p, '(max-width:768px) ' + ('50vw' if kind == 'two' else '100vw') + (', 425px' if kind == 'two' else ', 560px' if tall else ', 1072px'), lazy=i > 0) + '\n' for i, p in enumerate(shots))
+    kind = 'two' if len(shots) > 1 and tall else 'pair' if len(shots) > 1 else 'tall' if tall else ''
+    pics = ''.join('      ' + img(p, '(max-width:768px) ' + ('50vw' if kind == 'two' else '100vw') + (', 425px' if kind == 'two' else ', 531px' if kind == 'pair' else ', 560px' if tall else ', 1072px'), lazy=i > 0) + '\n' for i, p in enumerate(shots))
     write(f"past-projects/{ev['slug']}/index.html", f'''{HEAD}<!-- Built from past-projects/events.json by tools/build_projects.py. Edit those, not this file. -->
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
