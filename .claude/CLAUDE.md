@@ -48,3 +48,7 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - "Get in touch" buttons on the homepage: the Spotlight design, 51px high (Kyle, 28 Dec 2026).
 - Past Projects layout (Kyle, 28 Dec 2026): 6 highlights (`highlights`), then all events by year, 3 shown per year (`main`, not the highlights) with "See all". Filters by type of event, never by equipment, and no numbers of events. "See event" on every box. Photos and boxes always landscape 16:9. Phones: highlights are swiped sideways, with tilt and a glow in the photo's colours.
 - Homepage categories: 3 photos each (Kyle, 28 Dec 2026). Power Distribution has 1 until Kyle sends 2 more. No laser photos under Lighting. Enhancing real photos is welcome (light, sharpness, beams that are really there), but never show lighting that was not there.
+- Footer year updates by itself (small script beside `#year` on every page). Nothing to change each January.
+- Contact form: every box shows its own message under it when something is wrong (`checks` in contact/index.html). Never let "Send enquiry" fail without saying why (Kyle, 28 Dec 2026).
+- `404.html` (page not found) is written by `tools/build_projects.py`. Edit its text there.
+- Venue spellings: Maewest (Valletta), Castello Dei Baroni (Wardija), Archbishop's Curia (Floriana).

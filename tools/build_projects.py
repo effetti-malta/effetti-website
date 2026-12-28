@@ -4,7 +4,7 @@
     python3 tools/build_projects.py          (needs Pillow, for the small photos)
 
 It writes: the list on past-projects/index.html, one page per event (past-projects/<slug>/index.html),
-the four event cards on the homepage, small photos (images/past-projects/small/) and sitemap.xml.
+the four event cards on the homepage, 404.html (page not found), small photos (images/past-projects/small/) and sitemap.xml.
 
 To add an event: save the photo as images/past-projects/<slug>.webp (max 1280px wide), add the event to
 events.json (any position, they are sorted by month) and run this. "highlights" holds six slugs, in order;
@@ -203,6 +203,21 @@ for ev in events:
 keep = set(by) ; base = P('past-projects')
 for d in os.listdir(base):
     if os.path.isdir(os.path.join(base, d)) and d not in keep: print('No longer in events.json, delete by hand if wanted: past-projects/' + d)
+
+# ---------- "page not found": GitHub Pages shows 404.html for any address that does not exist ----------
+write('404.html', f'''{HEAD}<!-- Built by tools/build_projects.py, so the menu and footer match the other pages. Edit the text there. -->
+  <title>Page not found | Effetti Malta</title>
+  <meta name="robots" content="noindex">
+  {FONTS}</head>
+{TOP.replace(' class="active"', '')}<main class="wrap event lost">
+  <p class="event-when">Page not found</p>
+  <h1>This page missed its cue.</h1>
+  <p class="lead">The link may be mistyped, or the page may have moved. Everything else is running as planned.</p>
+  {BUTTON.replace('/contact/', '/').replace('Get in touch', 'Back to homepage')}
+  <p class="lost-links"><a href="/past-projects/">See past projects</a><a href="/contact/">Contact us</a></p>
+</main>
+
+{FOOT}{TAIL}''')
 
 # ---------- homepage: the first four highlights ----------
 out = ''
