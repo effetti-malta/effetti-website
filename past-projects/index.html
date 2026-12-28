@@ -614,13 +614,16 @@
 
   <!-- ── STATUS BAR ── -->
   <div class="status-bar reveal">
-    <span class="status-text" id="statusText">Showing <span>13</span> events</span>
+    <span class="status-text" id="statusText">Showing <span>16</span> events</span>
   </div>
 
   <!-- ── EVENTS GRID ── -->
   <div class="events-grid" id="eventsGrid">
   <!-- Plain list for search engines / no-JS readers. Hidden when JS runs (JS renders the styled cards). Regenerate when events change. -->
   <div class="static-index">
+    <article><h3>Balluta Feast - After-Party</h3><p>July 2026 · Balluta, St Julian's · Client: Balluta Feast</p><p>The first after-party ever held for the Balluta feast, out in the open air under the festa banners. We supplied the lighting, sound and DJ equipment, with speakers and LED light bars on either side of the DJ to bring music and colour to the whole crowd.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Aquoholics - Boat Party</h3><p>July 2026 · At Sea, Malta · Client: SACES</p><p>After Archoholics at Liquid Club, SACES had us back for Aquoholics, their summer boat party. We handled the lighting, sound, DJ equipment and power distribution on board, turning the covered deck into a full dance floor at sea.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
+    <article><h3>Private Wedding - After-Party</h3><p>May 2026 · Palazzo Parisio, Naxxar · Client: Private</p><p>After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Frat - Spring Break</h3><p>April 2026 · Montekristo, Malta · Client: ELSA Malta</p><p>Full-scale setup for ELSA Malta's Frat event at Montekristo. We handled the complete AV setup - lighting, audio, smoke machines, DJ equipment, staging, trussing, and power distribution. A high-energy student event demanding a professional, end-to-end setup.</p><p>Services: Lighting, Audio, DJ Equipment, Staging &amp; Trussing, Effects</p></article>
     <article><h3>Archives - White Party</h3><p>April 2026 · Surfside, Malta · Client: Archives</p><p>Summer opening White Party for Archives at Surfside. We provided the full AV package - audio, lighting, and DJ equipment - tailored for an open-air beach venue. A clean, high-impact setup designed to match the energy of a season-opening event.</p><p>Services: Lighting, Audio, DJ Equipment</p></article>
     <article><h3>Archoholics - Liquid Club</h3><p>April 2026 · Liquid Club, Malta · Client: SACES</p><p>Custom lighting show for SACES's Archoholics event at Liquid Club. The production featured lasers, moving heads, strobes, and FX panels - all programmed and operated to create a visually immersive club experience tailored to the event's identity.</p><p>Services: Lighting, Effects</p></article>
@@ -688,6 +691,45 @@
 const EVENTS_PER_PAGE = 6;
 
 const events = [
+  {
+    id: "balluta-feast-2026",
+    title: "Balluta Feast - After-Party",
+    date: "2026-07-26",
+    displayDate: "July 2026",
+    location: "Balluta, St Julian's",
+    client: "Balluta Feast",
+    tags: ["Lighting", "Audio", "DJ Equipment"],
+    description: "The first after-party ever held for the Balluta feast, out in the open air under the festa banners. We supplied the lighting, sound and DJ equipment, with speakers and LED light bars on either side of the DJ to bring music and colour to the whole crowd.",
+    photos: [
+      "/images/past-projects/Balluta Feast After Party 2026.webp"
+    ]
+  },
+  {
+    id: "aquoholics-saces-2026",
+    title: "Aquoholics - Boat Party",
+    date: "2026-07-01",
+    displayDate: "July 2026",
+    location: "At Sea, Malta",
+    client: "SACES",
+    tags: ["Lighting", "Audio", "DJ Equipment"],
+    description: "After Archoholics at Liquid Club, SACES had us back for Aquoholics, their summer boat party. We handled the lighting, sound, DJ equipment and power distribution on board, turning the covered deck into a full dance floor at sea.",
+    photos: [
+      "/images/past-projects/Aquoholics Boat Party 2026.webp"
+    ]
+  },
+  {
+    id: "private-wedding-palazzo-parisio-2026",
+    title: "Private Wedding - After-Party",
+    date: "2026-05-01",
+    displayDate: "May 2026",
+    location: "Palazzo Parisio, Naxxar",
+    client: "Private",
+    tags: ["Lighting", "Audio", "DJ Equipment"],
+    description: "After-party for a private wedding at Palazzo Parisio. We supplied the sound system, a complete DJ setup, and lighting - warm uplighters washing the historic stone walls, with colour washes and moving heads for the dance floor. A compact setup that turned a vaulted stone room into a private club for the night.",
+    photos: [
+      "/images/past-projects/Private Wedding Palazzo Parisio 2026.webp"
+    ]
+  },
   {
     id: "frat-elsa-2026",
     title: "Frat - Spring Break",
