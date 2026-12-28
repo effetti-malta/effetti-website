@@ -981,7 +981,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) plain();
     else {
       new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect();             // fetch the desk only when the reader gets near it
-        const s = document.createElement('script'); s.src = '/about/desk.js?v=3'; s.onerror = plain;
+        const s = document.createElement('script'); s.src = '/about/desk.js?v=4'; s.onerror = plain;
         s.onload = () => { try { desk = EffettiDesk(cv, document.getElementById('deskSpot'), ['Peace|of mind', 'Custom|design', 'Reliability', 'Technical|excellence', 'Lasting|partners', 'Full|service']); } catch (err) { desk = null; } desk ? read() : plain(); }; document.body.append(s);
       }, { rootMargin: '1200px 0px' }).observe(sec);
       cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });

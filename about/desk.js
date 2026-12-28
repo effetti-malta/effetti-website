@@ -38,7 +38,9 @@ function EffettiDesk(canvas, spot, names) {
     if(kind==2){                                                   // little screens on the bridge: the name, and a moving spectrum
       float X=vl.x+${HALF.toFixed(1)}; int c=clamp(int(floor(X)),0,${N - 1}); vec2 p=vec2(X-float(c)-.5,vl.z); float A=act[c], vv=val[c], d=box(p,vec2(.43,.47),.04), in_=smoothstep(px,-px,d); b=mix(b,vec3(.002,.004,.012),in_); ro=mix(ro,.10,in_);
       vec2 uv=(p+vec2(.43,.47))/vec2(.86,.94); vec3 s=mix(vec3(.004,.012,.034),vec3(.010,.050,.130),A)*(.5+.5*uv.y);
-      if(uv.y<.60) s+=mix(vec3(.62,.78,1.),vec3(1.),max(A,vv))*smoothstep(.12,.88,texture(text,vec2((float(c)+uv.x)/${N}.,uv.y/.60),-.8).r)*mix(.80,1.7,A);
+      if(uv.y<.60){ vec2 q=vec2((float(c)+uv.x)/${N}.,uv.y/.60), a=dFdx(q), b=dFdy(q); float w=0.;      // words: four fine samples per pixel, so the edges are crisp and smooth
+        for(int i=0;i<4;i++){ vec2 k=i==0?vec2(.125,.375):i==1?vec2(-.375,.125):i==2?vec2(.375,-.125):vec2(-.125,-.375); w+=textureGrad(text,q+a*k.x+b*k.y,a*.45,b*.45).r; }
+        w=smoothstep(.14,.80,w*.25); s=mix(s*(1.-.6*w),s,A)+mix(vec3(.90,.95,1.),vec3(1.),A)*w*mix(1.7,2.4,A); }
       else { float k=uv.x*13.-.5, i=floor(k), h=(1.-uv.y)/.36; if(i>=0.&&i<12.&&abs(fract(k)-.5)<.32){ float e=.25+.75*exp(-abs(i-4.)*.20), w=e*(.45+.55*abs(sin(time*(2.1+hash(i+float(c)*7.)*3.)+hash(i*3.+float(c))*6.28)))*smoothstep(.1,.9,lev[c]+.05); s+=mix(BLUE,CORAL,smoothstep(.4,.85,h))*(step(h,w+.05)*smoothstep(-.02,.02,h)*mix(.55,1.25,A)); } }
       glow+=s*in_; float ed=smoothstep(.02,.0,abs(d)); glow+=mix(BLUE*.10,vec3(1.,.34,.36)*.9,A)*ed; }
     if(kind==3){ float l=smoothstep(.020+px,.018,abs(vl.z)); b=mix(b,vec3(.72,.155,.155),l); mt=mix(mt,0.,l); glow+=CORAL*l*me*1.6; ao*=smoothstep(-.12,.10,vl.y)*.6+.4; b*=1.-.35*smoothstep(.5,-.5,ln)*step(abs(vl.z),.21); }
@@ -73,7 +75,7 @@ function EffettiDesk(canvas, spot, names) {
   const pic = document.createElement('canvas'); pic.width = N * 512; pic.height = 330; const ttex = gl.createTexture();
   function write() { const g = pic.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, pic.width, 330); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';   // a plain bold screen font, as large as the longest word allows
     let size = 118; const font = () => { g.font = `700 ${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`; }; font(); size = Math.floor(size * Math.min(1, 482 / Math.max(...names.flatMap(t => t.split('|')).map(w => g.measureText(w).width)))); font();
-    names.forEach((t, i) => { const w = t.split('|'); w.forEach((x, k) => g.fillText(x, i * 512 + 256, 172 + (k - (w.length - 1) / 2) * size * 1.12)); });
+    names.forEach((t, i) => { const w = t.split('|'); w.forEach((x, k) => { g.setTransform(1, 0, 0, 1.16, i * 512 + 256, 176 + (k - (w.length - 1) / 2) * size * 1.24); g.fillText(x, 0, 0); }); }); g.setTransform(1, 0, 0, 1, 0, 0);      // a little taller: the screens lean back
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ttex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if (a) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 8); gl.activeTexture(gl.TEXTURE0); }
   write();
 
@@ -88,7 +90,7 @@ function EffettiDesk(canvas, spot, names) {
 
   /* ── State ── */
   let W = 1, H = 1, S = null, small = false, q = 1, time = 0, active = 0, focus = 0, VP = null; const want = names.map(() => 0), val = names.map(() => 0), lev = new Float32Array(N), act = names.map(() => 0);
-  function resize() { const r = canvas.getBoundingClientRect(), s = spot.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; small = innerWidth <= 768; const d = Math.min(devicePixelRatio || 1, small ? 3 : 2) * q, w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } S = { x: s.left - r.left + s.width / 2, y: s.top - r.top + s.height / 2, w: s.width, h: s.height }; }
+  function resize() { const r = canvas.getBoundingClientRect(), s = spot.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; small = innerWidth <= 768; const d = (small ? Math.min(devicePixelRatio || 1, 3) : Math.min(Math.max(devicePixelRatio || 1, 1.5), 2)) * q, w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } S = { x: s.left - r.left + s.width / 2, y: s.top - r.top + s.height / 2, w: s.width, h: s.height }; }
   function step(dt) { time += dt; const k = 1 - Math.exp(-dt * 10); for (let i = 0; i < N; i++) { val[i] += (want[i] - val[i]) * k; act[i] += ((i === active ? 1 : 0) - act[i]) * (1 - Math.exp(-dt * 7));
       const beat = Math.exp(-((time * 2.05 + i * .13) % 1) * 3.2), wob = still ? .9 : .70 + .20 * beat + .10 * Math.sin(time * (5.3 + i) + i * 2); lev[i] += (val[i] * wob - lev[i]) * (1 - Math.exp(-dt * (val[i] * wob > lev[i] ? 30 : 7))); }
     focus += (active - focus) * (1 - Math.exp(-dt * 4)); }
