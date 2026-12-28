@@ -8,7 +8,8 @@ the four event cards on the homepage, small photos (images/past-projects/small/)
 
 To add an event: save the photo as images/past-projects/<slug>.webp (max 1280px wide), add the event to
 events.json (any position, they are sorted by month) and run this. "highlights" holds six slugs, in order;
-the first four also show on the homepage. All text is plain HTML, because AI crawlers do not run JavaScript.
+the first four also show on the homepage. "main" holds the three events each year shows before
+"See all" is pressed; a year that is not listed there shows its newest three. All text is plain HTML, because AI crawlers do not run JavaScript.
 """
 import datetime, html, json, os, re
 from PIL import Image
@@ -25,7 +26,6 @@ MONTHS = 'January February March April May June July August September October No
 when = lambda ev: f"{MONTHS[int(ev['month'][5:]) - 1]} {ev['month'][:4]}"
 tid = lambda t: t.lower().replace(' ', '-')
 url = lambda ev: f"/past-projects/{ev['slug']}/"
-many = lambda n: f"{n} event{'' if n == 1 else 's'}"
 SINGLE = {'Weddings': 'Wedding', 'Parties': 'Party', 'Corporate': 'Corporate', 'Public events': 'Public event'}
 
 NAMES = {'Audio': 'sound', 'DJ Equipment': 'DJ equipment', 'Live Bands': 'live band setup'}
@@ -58,11 +58,18 @@ def img(p, sizes, lazy=True, alt=None):
     return (f'<img src="{f}{p["file"]}" srcset="{f}small/{p["file"]} {p["sw"]}w, {f}{p["file"]} {p["w"]}w" sizes="{sizes}" width="{p["w"]}" height="{p["h"]}" '
             f'alt="{e(p["alt"] if alt is None else alt)}" ' + ('loading="lazy" decoding="async">' if lazy else 'fetchpriority="high">'))
 
-def card(ev, level):
-    types = ' '.join(tid(t) for t in ev['types'])
+PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+WHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>'
+def card(ev, level, full=False):
+    types = ' '.join(tid(t) for t in ev['types']); top = extra = ''
+    if full:                                                    # picture, then date, title, venue, client, services and text
+        tags = [x.capitalize() for x in ev['supplied'].split(' and ')] if ev.get('supplied') else ev['services']
+        top = f'<p class="ev-date">{when(ev)}</p>'
+        extra = (f'<p class="ev-info"><span>{PIN}{e(ev["venue"])}</span><span>{WHO}{e(ev["client"])}</span></p>'
+                 f'<p class="ev-tags">{"".join(f"<span>{e(t)}</span>" for t in tags)}</p><p class="ev-text">{e(ev["story"])}</p>')
     return f'''        <li data-types="{types}"><a class="ev" href="{url(ev)}">
-          {img(ev['photos'][0], '(max-width:768px) 124px, 350px')}
-          <div><{level} class="ev-title">{e(ev['title'])}</{level}><p class="ev-where">{e(ev['venue'])}<br>{when(ev)}</p></div>
+          {img(ev['photos'][0], '(max-width:768px) 100vw, 360px' if full else '(max-width:768px) 124px, 350px')}
+          <div class="ev-body">{top}<{level} class="ev-title">{e(ev['title'])}</{level}><p class="ev-where">{e(ev['venue'])}<br>{when(ev)}</p>{extra}</div>
         </a></li>
 '''
 
@@ -81,23 +88,27 @@ for n, ev in enumerate(high):
 out += f'''    </ol>
   </section>
 
-  <section class="wrap all" id="all-events" aria-labelledby="all">
+  <section class="wrap all short" id="all-events" aria-labelledby="all">
     <h2 class="h2" id="all">All events</h2>
     <div class="filters" id="filters" role="group" aria-label="Type of event" hidden>
-      <button type="button" data-type="" aria-pressed="true">All<span>{len(events)}</span></button>
+      <button type="button" data-type="" aria-pressed="true">All</button>
 '''
 for t in data['types']:
     n = sum(t in ev['types'] for ev in events)
-    if n: out += f'      <button type="button" data-type="{tid(t)}" aria-pressed="false">{t}<span>{n}</span></button>\n'
+    if n: out += f'      <button type="button" data-type="{tid(t)}" aria-pressed="false">{t}</button>\n'
 out += '    </div>\n    <p id="filterStatus" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>\n'
 years = sorted({ev['month'][:4] for ev in events}, reverse=True)
 for y in years:
     l = [ev for ev in events if ev['month'][:4] == y]
-    out += f'''    <details class="year"{' open' if y == years[0] else ''}>
-      <summary><h3>{y}</h3><p class="n">{many(len(l))}</p><i></i></summary>
+    first = [by[x] for x in data.get('main', {}).get(y, [])] or l[:3]
+    assert len(first) <= 3 and all(x in l for x in first), 'check "main" for ' + y
+    l = first + [x for x in l if x not in first]
+    out += f'''    <section class="year" id="events-{y}" aria-labelledby="y{y}">
+      <h3 id="y{y}">{y}</h3>
       <ul class="ev-list">
-{''.join(card(ev, 'h4') for ev in l)}      </ul>
-    </details>
+{''.join(card(ev, 'h4', True) for ev in l)}      </ul>
+      <button type="button" class="see-all" aria-expanded="false" data-year="{y}" hidden><span>See all {y} events</span><i></i></button>
+    </section>
 '''
 out += '  </section>\n'
 

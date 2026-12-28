@@ -7,6 +7,18 @@
     "balluta-feast-after-party-2026",
     "ballo-di-signori-eden-lodge-2025"
   ],
+  "main": {
+    "2026": [
+      "frat-open-bar-tal-logga-2026",
+      "wedding-palazzo-parisio-naxxar-2026",
+      "aquoholics-boat-party-2026"
+    ],
+    "2025": [
+      "rakii-barracuda-rooftop-2025",
+      "raided-halloween-2025",
+      "ascs-boat-party-2025"
+    ]
+  },
   "types": [
     "Weddings",
     "Parties",

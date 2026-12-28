@@ -69,20 +69,28 @@ document.querySelectorAll('.cta-btn').forEach(b => {
   b.addEventListener('pointerleave', () => b.classList.remove('spot-on'));
 });
 
-/* ── FILTER BY TYPE OF EVENT. Links such as /past-projects/#weddings open with that filter on ── */
+/* ── ALL EVENTS: filter by type; each year shows three until "See all" is pressed.
+   Links such as /past-projects/#weddings open with that filter on ── */
 (function() {
   const box = document.getElementById('filters'); if (!box) return; box.hidden = false;
-  const buttons = [...box.querySelectorAll('button')], years = [...document.querySelectorAll('.year')], said = document.getElementById('filterStatus');
-  function pick(type) {
-    const b = buttons.find(x => x.dataset.type === type) || buttons[0]; type = b.dataset.type; let total = 0;
-    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-    years.forEach((y, i) => {
-      let n = 0; y.querySelectorAll('li').forEach(li => { li.hidden = !!type && !li.dataset.types.split(' ').includes(type); if (!li.hidden) n++; });
-      y.hidden = !n; total += n; y.querySelector('.n').textContent = n + (n === 1 ? ' event' : ' events'); y.open = type ? true : i === 0;
-    });
-    said.textContent = total + (total === 1 ? ' event shown' : ' events shown');
+  const buttons = [...box.querySelectorAll('button')], years = [...document.querySelectorAll('.year')], said = document.getElementById('filterStatus'), FIRST = 3;
+  let type = '';
+  function draw(y) {
+    const more = y.querySelector('.see-all'), open = more.getAttribute('aria-expanded') === 'true'; let n = 0;
+    y.querySelectorAll('li').forEach(li => { const fits = !type || li.dataset.types.split(' ').includes(type); if (fits) n++; li.hidden = !fits || (!open && n > FIRST); });
+    y.hidden = !n; more.hidden = n <= FIRST; y.classList.add('ready');
+    more.querySelector('span').textContent = open ? 'Show fewer' : 'See all ' + more.dataset.year + ' ' + (type ? buttons.find(b => b.dataset.type === type).textContent.toLowerCase() : 'events');
   }
+  function pick(t) {
+    const b = buttons.find(x => x.dataset.type === t) || buttons[0]; type = b.dataset.type;
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    years.forEach(y => { y.querySelector('.see-all').setAttribute('aria-expanded', false); draw(y); });
+    said.textContent = 'Showing ' + (type ? b.textContent.toLowerCase() : 'all events');
+  }
+  years.forEach(y => { const more = y.querySelector('.see-all'); more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); draw(y); if (!open) y.scrollIntoView();
+  }); });
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick(b.dataset.type); history.replaceState(null, '', b.dataset.type ? '#' + b.dataset.type : location.pathname); });
   function fromLink() { const t = location.hash.slice(1); if (buttons.some(b => t && b.dataset.type === t)) { pick(t); document.getElementById('all-events').scrollIntoView(); } }
-  addEventListener('hashchange', fromLink); fromLink();
+  pick(''); addEventListener('hashchange', fromLink); fromLink();
 })();
