@@ -216,7 +216,7 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
 
     .hero-content { position:relative; z-index:2; padding:calc(146px + max(0px, (100vh - 800px) * .3)) 2rem 0; max-width:900px; pointer-events:none; }
     .hero-content a { pointer-events:auto; }
-    /* points of light, drawn by home/points.js */
+    /* 3D gear, drawn by home/gear.js */
     .hero-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .9s; }
     .hero-canvas.on { opacity:1; }
     .hero-tagline {
@@ -658,7 +658,8 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
       .hamburger { display:flex; }
       /* Hero: auto-height, no giant top/bottom gaps */
       .hero { height:auto; min-height:0; padding:0; }
-      .hero-content { padding:164px 1.5rem 126px; max-width:100%; }
+      .hero-content { padding:164px 1.5rem 210px; max-width:100%; }   /* room under the button for the gear to stand */
+      .hero.no-gear .hero-content { padding-bottom:126px; }
       /* Bigger title, keep line order intact */
       .hero-tagline { font-size:clamp(28px,7.5vw,34px); }
       .hero-sub { font-size:16px; line-height:1.65; margin-bottom:1.4rem; }/* increasing font size of hero sub on mobile */
@@ -1440,13 +1441,13 @@ html { scroll-behavior:smooth; overflow-x:hidden; }
   },{passive:true});
 </script>
   
-<script src="/home/points.js" defer></script>
+<script src="/home/gear.js?v=1" defer></script>
 <script>
-  // the headline shows first; the points of light start just after
+  // the headline shows first; the 3D gear lights up just after
   addEventListener('DOMContentLoaded', () => setTimeout(() => {
     const hero = document.querySelector('.hero'), canvas = document.getElementById('heroCanvas');
-    let show = null; try { show = window.EffettiPoints && EffettiPoints(hero, canvas); } catch (e) { console.error(e); }
-    if (show) requestAnimationFrame(() => canvas.classList.add('on')); else canvas.remove();
+    let show = null; try { show = window.EffettiGear && EffettiGear(hero, canvas); } catch (e) { console.error(e); }
+    if (show) requestAnimationFrame(() => canvas.classList.add('on')); else { canvas.remove(); hero.classList.add('no-gear'); }
   }, 250));
 </script>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9123b24484e5424ca1fe55c1c87f3a6b"}'></script><!-- End Cloudflare Web Analytics -->

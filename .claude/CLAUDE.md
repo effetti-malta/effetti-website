@@ -39,4 +39,6 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 - About page "What drives us": no photos (Kyle, 28 Dec 2026). It is the 3D mixing desk in `about/desk.js`; bump `?v=` in about/index.html when that file changes.
 - Reds must look like the brand coral `#E8747A` on screen, never pure red (3D lighting shifts colours, so measure a screenshot).
 - About page "Where we're headed": level live sound wave drawn in about/index.html, points in a row under it. No firework ending, no text climbing upwards, and keep the original vision wording (Kyle, 28 Dec 2026).
+- Homepage top section: real 3D gear in near darkness, drawn by `home/gear.js` (Kyle, 28 Dec 2026). Order: moving heads first, then DJ players, then speakers. Keep it calm: the older points of light with clouds and a moving floor were "too much". Bump `?v=` in index.html when that file changes.
+- Phones: keep gaps above and below visuals even and tight; Kyle marks large empty spaces for fixing.
 - About page on phones: text must never slide under a photo and get cut off (Kyle disliked it). Pin photo and words together instead, words in a dark see-through box in front of the photo.
