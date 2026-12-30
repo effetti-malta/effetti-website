@@ -434,7 +434,7 @@
       .vision-head { display:block; padding:0 1.5rem; }
       .vision-title { font-size:32px; margin:0 0 1rem; }
       .vision-track { height:240vh; height:240svh; }
-      .vision-pin { position:sticky; top:max(88px, calc(50vh - 190px)); top:max(88px, calc(50svh - 190px)); display:flex; flex-direction:column; }   /* only as tall as the words and the wave, held in the middle of the screen */
+      .vision-pin { position:sticky; top:calc(var(--lift,0px) + max(88px, 50vh - 190px)); top:calc(var(--lift,0px) + max(88px, 50svh - 190px)); display:flex; flex-direction:column; }   /* only as tall as the words and the wave, held in the middle of the screen */
       .vision-wave { order:2; height:224px; width:100%; margin:-6px 0 -34px; }
       .vision-points { order:1; grid-template-columns:1fr; margin:0; padding:.6rem 1.5rem 0; text-align:left; }
       .vision-points article, .vision-points article.on { grid-area:1/1; align-self:end; opacity:0; transform:translateY(18px); transition:opacity .3s, transform .45s; transition-delay:0s; }
@@ -620,7 +620,7 @@
       .cta-card + .cta-card { border-left:none; border-top:1px solid rgba(123,179,216,.08); }
     }
     @media (max-width:768px) {
-      nav { padding:1rem 1.5rem; }
+      nav { padding:1rem 1.5rem; top:var(--lift,0px); }      /* --lift: normally 0, see KEYBOARD GAP */
       nav.scrolled { padding:.8rem 1.5rem; }
       .nav-links { display:none; }
       .hamburger { display:flex; }
@@ -674,7 +674,7 @@
     .story-pin { display:contents; }
     @media (max-width:768px) {                       /* phone: photo and words stay still together while the words light up, so nothing is cut off */
       .story-live { margin-top:-2.6rem; height:215vh; height:215svh; }
-      .story-pin { position:sticky; top:0; height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; }
+      .story-pin { position:sticky; top:var(--lift,0px); height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; }
       .room { position:absolute; top:56px; left:0; right:0; height:64vh; height:64svh; background:none; -webkit-mask:linear-gradient(#000 74%,transparent); mask:linear-gradient(#000 74%,transparent); }
       .room img { object-position:50% 45%; }
       .room::after { display:none; }
@@ -706,7 +706,7 @@
       .story-live + .section-marker { margin-top:3.5rem; }
       .values-section.drives { padding:0; margin-top:-3.1rem; height:360vh; height:360svh; }     /* pulled up: the pinned part has 70px on top to clear the menu */
       .values-section.drives.plain { margin-top:2.2rem; }
-      .drives-pin { height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; overflow:visible; }
+      .drives-pin { top:var(--lift,0px); height:100vh; height:100svh; padding-top:70px; display:flex; flex-direction:column; overflow:visible; }
       .drives-in { height:auto; flex:none; width:100%; padding:1rem 1.5rem 0; }
       .drives-head .section-label { margin-bottom:.3rem; } .drives-head .values-heading { font-size:27px; }
       .drives-words { max-width:none; margin-top:.9rem; align-items:start; }
@@ -989,6 +989,14 @@
       cv.addEventListener('click', e => { if (!desk) return; const r = cv.getBoundingClientRect(), i = desk.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - lead() + (i + .72) / n * span(), behavior: 'smooth' }); });
       addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(read); }, { passive: true }); addEventListener('resize', read); read();
     }
+  }
+
+  /* ── KEYBOARD GAP: iPhone Safari sometimes keeps the space of a keyboard that is already closed, which slides the menu and
+     the pinned sections off the top of the screen. This page has no text boxes, so any such gap is a leftover: move them back down. ── */
+  if (window.visualViewport && matchMedia('(hover: none) and (max-width:768px)').matches) {
+    const vv = visualViewport; let was = 0;
+    const lift = () => { const o = Math.abs(vv.scale - 1) < .02 && vv.offsetTop > 20 ? Math.round(vv.offsetTop) : 0; if (o !== was) { was = o; document.documentElement.style.setProperty('--lift', o + 'px'); } };
+    vv.addEventListener('scroll', lift); vv.addEventListener('resize', lift); addEventListener('scroll', lift, { passive: true }); addEventListener('pageshow', lift); lift();
   }
 
   /* ── CURSOR ── */
