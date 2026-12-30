@@ -388,6 +388,7 @@
       font-size:10px; letter-spacing:.35em; text-transform:uppercase;
       color:var(--muted); font-weight:300;
     }
+    .direct-row { display:flex; flex-wrap:wrap; gap:1.4rem 2.5rem; }
     .email-direct-label {
       font-size:9px; letter-spacing:.3em; text-transform:uppercase;
       color:var(--muted); margin-bottom:.6rem;
@@ -396,7 +397,10 @@
       font-size:15px; font-weight:400; letter-spacing:.04em;
       color:var(--coral);
       display:inline-block;
+      text-decoration:none; white-space:nowrap;
     }
+    a.email-direct-address { transition:color .3s; }
+    a.email-direct-address:hover { color:var(--coral-soft); }
 
     .email-mobile-btn { display:none; }
 
@@ -867,18 +871,40 @@
 
       <div class="channel-divider"></div>
 
-      <!-- Email - clean display on desktop -->
+      <!-- Email and phone - clean display on desktop -->
       <div class="email-static">
         <div class="email-or-divider">
           <span class="email-or-line"></span>
           <span class="email-or-text">or</span>
           <span class="email-or-line"></span>
         </div>
-        <div class="email-direct">
-          <div class="email-direct-label">Email us directly</div>
-          <span class="email-direct-address" id="emailDisplay1"></span>
+        <div class="direct-row">
+          <div class="email-direct">
+            <div class="email-direct-label">Email us directly</div>
+            <span class="email-direct-address" id="emailDisplay1"></span>
+          </div>
+          <div class="email-direct">
+            <div class="email-direct-label">Call us</div>
+            <a class="email-direct-address" href="tel:+35699769494">+356 9976 9494</a>
+          </div>
         </div>
       </div>
+
+      <!-- Phone - tappable on mobile -->
+      <a class="email-mobile-btn" href="tel:+35699769494">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <div class="channel-text">
+          <span class="channel-name">Call Us</span>
+          <span class="channel-handle">+356 9976 9494</span>
+        </div>
+        <div class="channel-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
 
       <!-- Email - tappable on mobile -->
       <a id="emailMobileBtn" class="email-mobile-btn" href="mailto:effettimalta@gmail.com">

@@ -12,7 +12,7 @@ Static site served by GitHub Pages from `main` (effetti.mt). Anything merged to 
 5. Tell Kyle the backup branch name. To roll back: reset `main` to that backup branch.
 
 ## Kyle's standing preferences
-- Never put Kyle's phone number or WhatsApp number on the site.
+- Business phone number +356 9976 9494 is on the Contact page and in the homepage's Google business info (Kyle asked for it, 30 Dec 2026; this replaces his earlier "no phone number" rule). Keep it the same as on the Google Business Profile. No WhatsApp link unless he asks.
 - Keep Facebook, Instagram and LinkedIn links (LinkedIn: https://www.linkedin.com/company/133864018/).
 - Don't change how big things look on the page without asking.
 - Ask before doing a batch of changes; list what will change first.
